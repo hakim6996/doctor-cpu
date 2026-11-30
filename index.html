@@ -300,6 +300,23 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 .toast{visibility:hidden}
 .drawer.open~.toast{bottom:120px}
 [hidden]{display:none!important}
+.rsteps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.rsteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;color:var(--mut);font-size:15.5px}
+.rsteps b{width:44px;height:44px;border-radius:12px;border:2px solid var(--cy);color:var(--cy);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
+.rsteps strong{display:block;color:var(--ink);font-weight:600}
+.rform{display:grid;gap:14px;align-content:start}
+.wallet{display:grid;gap:10px}
+.wallet:empty{display:none}
+.wallet>p{font-size:14px;color:var(--mut)}
+.coupon{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px dashed color-mix(in srgb,var(--ok) 60%,transparent);background:color-mix(in srgb,var(--ok) 8%,var(--deep));border-radius:14px;padding:12px 14px}
+.coupon .amt{font:700 22px "Space Grotesk",sans-serif;color:var(--ok);white-space:nowrap}
+.coupon b{display:block;font-family:"Space Grotesk",sans-serif;letter-spacing:.02em}
+.coupon small{color:var(--mut);font-size:13px}
+.coupon .st{font-size:13px;color:var(--ok);white-space:nowrap}
+.coupon.used{border-color:var(--line);background:var(--deep);opacity:.7}
+.coupon.used .amt,.coupon.used .st{color:var(--mut)}
+.coupon b{white-space:nowrap}
+@media(max-width:600px){.coupon{grid-template-columns:auto minmax(0,1fr);row-gap:4px}.coupon .amt{grid-row:span 2}.coupon .st{grid-column:2}}
 .tabbar,.instb{display:none}
 .mas{display:grid;gap:18px;max-width:640px}
 .inst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px}
@@ -545,13 +562,40 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-chip"/></svg></div><h3>Componentes y montaje a medida</h3><p>Te asesoramos según el uso real (hogar, gaming, oficina) para que no compres de más. Montamos tu PC y lo probamos antes de entregarlo.</p><div class="cf"><span class="chip">Montaje 39 €</span><a class="more" href="#tienda">Ver la tienda →</a></div></article>
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-home"/></svg></div><h3>Taller de alquiler</h3><p>¿Prefieres hacerlo tú? Alquila un puesto con herramientas profesionales por horas, con un técnico cerca para ayudarte.</p><div class="cf"><span class="chip">10 € la hora</span><a class="more" href="#contacto" data-subj="Reserva del taller">Reservar puesto →</a></div></article>
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-disk"/></svg></div><h3>Recuperación de datos</h3><p>Fotos y documentos de discos dañados, móviles o memorias USB. Primero el diagnóstico y después el presupuesto, sin sorpresas.</p><div class="cf"><span class="chip">Desde 79 €</span><a class="more" href="#presupuesto">Calcular precio →</a></div></article>
-      <article class="card"><div class="ico"><svg class="ic"><use href="#i-sell"/></svg></div><h3>Vende o recicla tu equipo</h3><p>Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.</p><div class="cf"><span class="chip">Tasación gratis</span><a class="more" href="#contacto" data-subj="Vender o reciclar un equipo">Pedir tasación →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-sell"/></svg></div><h3>Vende o recicla tu equipo</h3><p>Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.</p><div class="cf"><span class="chip">10 € por reciclar</span><a class="more" href="#reciclar">Ver cómo →</a></div></article>
     </div>
     <div class="brands"><span>Reparamos todas las marcas</span><b>HP</b><b>Lenovo</b><b>Asus</b><b>Acer</b><b>Dell</b><b>MSI</b><b>Apple</b><b>Samsung</b><b>Xiaomi</b><b>PlayStation</b><b>Nintendo</b></div>
   </div>
 </section>
 
-<section class="band alt" id="como" data-page="inicio">
+<section class="band alt" id="reciclar" data-page="inicio">
+  <div class="wrap split">
+    <div>
+      <span class="chip">ODS 12 · Consumo responsable</span>
+      <h2 style="margin-top:14px">Recicla tu equipo viejo y llévate 10 €</h2>
+      <p class="lead" style="margin-top:12px">Ese portátil del cajón o el móvil que ya no usas tienen premio. Por cada equipo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación.</p>
+      <ol class="rsteps">
+        <li><b>1</b><span><strong>Tráelo o te lo recogemos</strong>En la tienda o junto con tu próxima recogida a domicilio.</span></li>
+        <li><b>2</b><span><strong>Borramos tus datos</strong>Borrado seguro antes de reutilizarlo o reciclarlo con un gestor autorizado.</span></li>
+        <li><b>3</b><span><strong>Te damos 10 €</strong>Un cupón para tu próxima reparación, válido 6 meses.</span></li>
+      </ol>
+      <p class="note">Aceptamos cualquier marca, aunque no funcione. Un cupón por reparación.</p>
+    </div>
+    <div class="panel rform">
+      <h3>Consigue tu cupón</h3>
+      <label for="rc-dev">¿Qué equipo vas a reciclar?<select id="rc-dev"><option value="portatil">Portátil</option><option value="sobremesa">Sobremesa</option><option value="movil">Móvil</option><option value="tablet">Tablet</option><option value="consola">Consola</option><option value="monitor">Monitor o impresora</option><option value="otro">Otro aparato electrónico</option></select></label>
+      <div class="radios">
+        <label class="rc" for="rc-how1"><input type="radio" name="rhow" id="rc-how1" value="tienda" checked><span>Lo llevo a la tienda<small>Lehendakari Aguirre 29</small></span></label>
+        <label class="rc" for="rc-how2"><input type="radio" name="rhow" id="rc-how2" value="recogida"><span>En mi próxima recogida<small>Lo recogemos junto a tu reparación</small></span></label>
+      </div>
+      <button class="btn pri" type="button" id="rc-get">Generar mi cupón</button>
+      <div id="wallet" class="wallet"></div>
+      <p class="note" style="margin:0">Web de demostración: en la tienda real el cupón se activa cuando recibimos el equipo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como" data-page="inicio">
   <div class="wrap">
     <div class="head">
       <h2>Así cuidamos de tu equipo</h2>
@@ -676,6 +720,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
               <label class="rc" for="b-a2"><input type="checkbox" id="b-a2"><span>Correo electrónico<small>Con el detalle y el presupuesto</small></span></label>
             </div>
           </div>
+          <div class="grp"><p>Descuento por reciclaje</p><div class="radios" id="discOpts"></div></div>
           <div class="grp"><p>¿Cómo prefieres pagar? Solo pagas si aceptas el presupuesto.</p>
             <div class="radios">
               <label class="rc" for="b-p1"><input type="radio" name="pay" id="b-p1" value="Tarjeta" checked><span>Tarjeta<small>Datáfono en tienda o al repartidor</small></span></label>
@@ -710,6 +755,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
           <div><span>Devolución</span><b id="s-out">Recogida en tienda</b></div>
           <div><span>Transporte</span><b id="s-tr" class="n">0 €</b></div>
           <div><span>Precio orientativo</span><b id="s-price" class="n">—</b></div>
+          <div><span>Descuento</span><b id="s-disc" class="n">—</b></div>
           <div><span>Diagnóstico</span><b>Gratis</b></div>
         </div>
         <p class="note">No pagas nada hasta aceptar el presupuesto. Si no lo aceptas, te devolvemos el equipo y solo pagas el transporte.</p>
@@ -901,6 +947,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>Mínimo 3 meses en cada reparación. Los productos nuevos que vendemos tienen 3 años de garantía y los de segunda mano, 1 año.</p></details>
       <details><summary>¿Qué pasa con mis fotos y documentos?</summary><p>El técnico solo accede a lo necesario para la reparación, como marca el RGPD. Si el disco está dañado, intentamos recuperar los datos antes de tocar nada. Los equipos que reciclamos se borran de forma segura.</p></details>
       <details><summary>¿Cuánto tarda una reparación?</summary><p>Lo habitual es entre 24 horas y 4 días, según la pieza. Con la opción urgente lo hacemos en 24–48 h si la pieza está en stock.</p></details>
+      <details><summary>¿Cómo funciona el cupón de reciclaje?</summary><p>Por cada equipo viejo que nos entregues para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Puedes traerlo a la tienda o dárselo al repartidor en una recogida. Se aplica uno por reparación.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta (en tienda o al repartidor), en efectivo, por Bizum o, si eres empresa, por transferencia. Siempre al final y solo si has aceptado el presupuesto.</p></details>
     </div>
   </div>
@@ -929,7 +976,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <section class="band" id="cookies-s" data-page="cookies"><div class="wrap legal">
   <h2>Cookies y almacenamiento</h2>
   <p>Esta web no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador lo necesario para que funcione:</p>
-  <ul><li><b style="color:var(--ink)">dcpu-cart</b>: los productos que has reservado en la tienda.</li><li><b style="color:var(--ink)">dcpu-orders</b>: los códigos de tus solicitudes de reparación, para que puedas seguirlas.</li><li><b style="color:var(--ink)">dcpu-cookies</b>: que ya has visto este aviso.</li></ul>
+  <ul><li><b style="color:var(--ink)">dcpu-cart</b>: los productos que has reservado en la tienda.</li><li><b style="color:var(--ink)">dcpu-orders</b>: los códigos de tus solicitudes de reparación, para que puedas seguirlas.</li><li><b style="color:var(--ink)">dcpu-coupons</b>: tus cupones de reciclaje.</li><li><b style="color:var(--ink)">dcpu-cookies</b>: que ya has visto este aviso.</li></ul>
   <p>Las tipografías se cargan desde Google Fonts. Puedes borrar todo lo guardado desde la configuración de tu navegador o con este botón.</p>
   <div><button class="btn sec" type="button" id="wipe">Borrar mis datos guardados</button></div>
 </div></section>
@@ -942,6 +989,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
       <a href="#nosotros"><svg class="ic"><use href="#i-shield"/></svg><span>Nosotros</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <a href="#contacto"><svg class="ic"><use href="#i-pin"/></svg><span>Contacto y ubicación</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <a href="#faq"><svg class="ic"><use href="#i-search"/></svg><span>Preguntas frecuentes</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#reciclar"><svg class="ic"><use href="#i-recy"/></svg><span>Mis cupones de reciclaje</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <a href="#pago"><svg class="ic"><use href="#i-card"/></svg><span>Formas de pago</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <a href="#cookies"><svg class="ic"><use href="#i-doc"/></svg><span>Cookies y datos guardados</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <a href="#privacidad"><svg class="ic"><use href="#i-doc"/></svg><span>Privacidad</span><svg class="ic"><use href="#i-chev"/></svg></a>
@@ -1024,6 +1072,10 @@ const F = {
   alert:{ es:(v,c,s)=>`Tu ${v} (${c}) ha cambiado de estado: ${s}.`, eu:(v,c,s)=>`Zure ${v} (${c}) gailuaren egoera berria: ${s}.`, en:(v,c,s)=>`Your ${v} (${c}) has a new status: ${s}.` },
   mailSub:{ es:c=>`Novedades de tu reparación ${c}`, eu:c=>`${c} konponketaren berriak`, en:c=>`Update on your repair ${c}` },
   nph:{ es:n=>`${n} foto${n > 1 ? 's' : ''}`, eu:n=>`${n} argazki`, en:n=>`${n} photo${n > 1 ? 's' : ''}` },
+  valid:{ es:d=>`Válido hasta el ${d}`, eu:d=>`${d} arte baliozkoa`, en:d=>`Valid until ${d}` },
+  usedIn:{ es:c=>`Usado en ${c}`, eu:c=>`${c}-n erabilita`, en:c=>`Used on ${c}` },
+  useCoupon:{ es:c=>`Usar cupón ${c}`, eu:c=>`${c} kupoia erabili`, en:c=>`Use coupon ${c}` },
+  couponOk:{ es:c=>`Cupón ${c} de 10 € guardado`, eu:c=>`10 €-ko ${c} kupoia gordeta`, en:c=>`10 € coupon ${c} saved` },
   payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
 };
 const f = (k, ...a) => F[k][LANG](...a);
@@ -1143,6 +1195,7 @@ const sum = () => {
   $('#s-out').textContent = t(tout ? 'Entrega a domicilio' : 'Recogida en tienda');
   $('#s-tr').textContent = eur(tr);
   $('#s-price').textContent = `${a}–${b} €`;
+  $('#s-disc').textContent = discSel ? '−10 €' : '—';
   $('#addrBox').style.display = tin ? 'grid' : 'none';
   $('#apptBox').style.display = tin ? 'none' : 'grid';
   $('#s-when').textContent = tin ? (dateIn.value ? fdate(new Date(dateIn.value + 'T12:00'), false) + ' · ' + $('#b-slot').value : '—') : (appt ? fdate(new Date(appt.d + 'T12:00'), false) + ' · ' + appt.h : '—');
@@ -1190,7 +1243,14 @@ $('#bk').addEventListener('submit', e => {
   const tin = val('in') === 'casa', tout = val('out') === 'casa';
   const alerts = { sms: $('#b-a1').checked, mail: $('#b-a2').checked };
   const o = { dev: bDev.value, model: $('#b-model').value.trim(), pk: bProb.value, cur: 0, tin, tout, pay: val('pay'), pick: tin ? { d: dateIn.value, s: $('#b-slot').value } : null, appt: tin ? null : appt, note: 'Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.', dates: [0], alerts, sms: maskTel($('#b-tel').value), mail: maskMail($('#b-mail').value.trim()), log: ['sms','mail'].filter(c => alerts[c]).map(c => ({ ch: c, ts: Date.now(), st: 0, k: STEPS[0] })), photos: photos.slice() };
+  if (discSel) {
+    const c = coupons(); let code = discSel.slice(2);
+    if (discSel === 'new') { code = newCode(); c.push({ code, dev: 'visita', how: 'visita', ts: Date.now(), used: null }); }
+    const it = c.find(x => x.code === code); if (it) it.used = 'pend';
+    o.coupon = code; o.disc = 10; o._cpn = c;
+  }
   if (!tin && appt) { const tk = store.get('dcpu-slots', []); tk.push(appt.d + ' ' + appt.h); store.set('dcpu-slots', tk); }
+  if (o._cpn) { o._cpn.forEach(x => { if (x.used === 'pend') x.used = code; }); saveCoupons(o._cpn); delete o._cpn; discSel = ''; drawWallet(); drawDisc(); }
   const mine = store.get('dcpu-orders', {}); mine[code] = o; store.set('dcpu-orders', mine); ORD[code] = o; lastCode = code;
   document.querySelectorAll('#bk .fs, #stp, .nav2').forEach(x => x.style.display = 'none');
   $('#bk-code').textContent = code; okText();
@@ -1201,13 +1261,37 @@ $('#bk-track').addEventListener('click', () => { if (lastCode) { track(lastCode)
 $('#bk-new').addEventListener('click', () => {
   $('#bk').reset(); dateIn.value = dateIn.min; fillDevs(); bDev.value = 'portatil'; fillProbs(bProb, 'portatil');
   document.querySelectorAll('#bk .fs, .nav2').forEach(x => x.style.display = ''); $('#stp').style.display = '';
-  $('#bk-ok').classList.remove('show'); lastCode = null; appt = null; photos = []; drawThumbs(); drawCal(); show(0); sum();
+  $('#bk-ok').classList.remove('show'); lastCode = null; appt = null; photos = []; discSel = ''; drawDisc(); drawThumbs(); drawCal(); show(0); sum();
 });
 $('#r-go').addEventListener('click', () => {
   bDev.value = cDev; fillProbs(bProb, cDev, cProb.value);
   $('#b-in2').checked = $('#c-pick').checked; $('#b-in1').checked = !$('#c-pick').checked;
   $('#b-out2').checked = $('#c-deliv').checked; $('#b-out1').checked = !$('#c-deliv').checked;
   sum(); show(0); go('reserva'); setTimeout(() => $('#b-model').focus({ preventScroll: true }), 500);
+});
+
+/* cupones de reciclaje */
+const RDEV = { portatil:'Portátil', sobremesa:'Sobremesa', movil:'Móvil', tablet:'Tablet', consola:'Consola', monitor:'Monitor o impresora', otro:'Otro aparato electrónico', visita:'Equipo reciclado en una visita' };
+const coupons = () => store.get('dcpu-coupons', []);
+const saveCoupons = c => store.set('dcpu-coupons', c);
+const newCode = () => 'RECI-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+const until = ts => { const d = new Date(ts); d.setMonth(d.getMonth() + 6); return fdate(d, false); };
+const drawWallet = () => {
+  const c = coupons();
+  $('#wallet').innerHTML = c.length ? `<p>${esc(t('Mis cupones'))}</p>` + c.slice().reverse().map(x => `<div class="coupon${x.used ? ' used' : ''}"><span class="amt">10 €</span><span><b>${esc(x.code)}</b><small>${esc(t(RDEV[x.dev] || ''))} · ${esc(f('valid', until(x.ts)))}</small></span><span class="st">${esc(x.used ? f('usedIn', x.used) : t('Disponible'))}</span></div>`).join('') : '';
+};
+let discSel = '';
+const drawDisc = () => {
+  const avail = coupons().filter(x => !x.used);
+  if (discSel.startsWith('c:') && !avail.some(x => 'c:' + x.code === discSel)) discSel = '';
+  const opt = (v, title, small) => `<label class="rc" for="d-${esc(v || 'none').replace(/[^a-zA-Z0-9-]/g, '')}"><input type="radio" name="disc" id="d-${esc(v || 'none').replace(/[^a-zA-Z0-9-]/g, '')}" value="${esc(v)}" ${discSel === v ? 'checked' : ''}><span>${esc(title)}<small>${esc(small)}</small></span></label>`;
+  $('#discOpts').innerHTML = opt('', t('Sin descuento'), t('Pagas el precio normal')) + avail.map(x => opt('c:' + x.code, f('useCoupon', x.code), '−10 €')).join('') + opt('new', t('Reciclo un equipo en esta visita'), t('Te descontamos 10 €'));
+};
+$('#discOpts').addEventListener('change', e => { if (e.target.name === 'disc') { discSel = e.target.value; sum(); } });
+$('#rc-get').addEventListener('click', () => {
+  const c = coupons(); const code = newCode();
+  c.push({ code, dev: $('#rc-dev').value, how: val('rhow'), ts: Date.now(), used: null }); saveCoupons(c);
+  drawWallet(); drawDisc(); toast(f('couponOk', code));
 });
 
 /* fotos del equipo */
@@ -1295,7 +1379,7 @@ const advance = (o, code) => {
   else if (o.cur === 3) {
     let p = 60; try { const [a, b] = range(o.dev || 'portatil', o.pk || 'lento', false); p = Math.round((a + b) / 2); } catch (e) {}
     const lab = Math.round(p * 0.3);
-    o.quote = [['Diagnóstico', 0], ['Piezas y material', p - lab], ['Mano de obra', lab], ['Total con IVA', p]];
+    o.quote = [['Diagnóstico', 0], ['Piezas y material', p - lab], ['Mano de obra', lab]].concat(o.disc ? [['Cupón de reciclaje', -o.disc]] : [], [['Total con IVA', p - (o.disc || 0)]]);
     o.pending = true; o.note = 'Tu presupuesto está listo. Revísalo y acéptalo para que empecemos la reparación.';
   }
   else if (o.cur === 6) o.note = (o.tout || /domicilio/.test(o.how || '')) ? 'Tu equipo está listo y saldrá en el próximo reparto a domicilio.' : 'Tu equipo está listo. Puedes pasar a recogerlo por la tienda.';
@@ -1326,7 +1410,7 @@ const track = raw => {
     <ol class="tl">${li}</ol>
     <div class="msg">${esc(noteOf(o))}</div>${q}
     ${o.photos && o.photos.length ? `<div class="alerts" style="border:0;margin:0;padding-top:14px"><h4>${esc(t('Fotos que nos enviaste'))}</h4><div class="thumbs">${o.photos.map((src, i) => `<div class="th"><img src="${src}" alt="${esc(t('Foto del equipo'))} ${i + 1}" data-big="1"></div>`).join('')}</div><p class="note" style="margin:0">${esc(t('El técnico las revisa antes del diagnóstico.'))}</p></div>` : ''}
-    <div class="meta"><div>${esc(t('Técnico'))}<b>${esc(o.tech || t('Asignando…'))}</b></div><div>${esc(t('Transporte'))}<b>${esc(howOf(o))}</b></div><div>${esc(t('Forma de pago'))}<b>${esc(t(o.pay))}</b></div><div>${esc(t('Importe'))}<b>${esc(totalOf(o))}</b></div></div>
+    <div class="meta"><div>${esc(t('Técnico'))}<b>${esc(o.tech || t('Asignando…'))}</b></div><div>${esc(t('Transporte'))}<b>${esc(howOf(o))}</b></div><div>${esc(t('Forma de pago'))}<b>${esc(t(o.pay))}</b></div><div>${esc(t('Importe'))}<b>${esc(totalOf(o))}</b></div>${o.coupon ? `<div>${esc(t('Descuento'))}<b>${esc(o.coupon)} · −10 €</b></div>` : ''}</div>
     <div class="alerts"><h4>${esc(t('Avisos de esta reparación'))}</h4><p style="color:var(--mut);font-size:14.5px">${esc(t('Te avisamos en cuanto cambie el estado de tu equipo.'))}</p>
     <div class="atog"><label class="opt" for="al-sms"><span><input type="checkbox" id="al-sms" data-al="sms" ${al.sms ? 'checked' : ''}>SMS</span><em>${esc(o.sms || '')}</em></label><label class="opt" for="al-mail"><span><input type="checkbox" id="al-mail" data-al="mail" ${al.mail ? 'checked' : ''}>${esc(t('Correo electrónico'))}</span><em>${esc(o.mail || '')}</em></label></div>
     <p style="font-weight:600;font-size:15px;margin-top:4px">${esc(t('Historial de avisos'))}</p>${logHtml}
@@ -1465,7 +1549,7 @@ $('#cookieOk').addEventListener('click', () => { store.set('dcpu-cookies', true)
 const totop = $('#totop');
 addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 900), { passive: true });
 totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-$('#wipe').addEventListener('click', () => { try { ['dcpu-cart','dcpu-orders','dcpu-cookies','dcpu-lang','dcpu-slots'].forEach(k => localStorage.removeItem(k)); } catch (e) {} cart.length = 0; saveCart(); drawMine(); toast(t('Datos borrados de este navegador')); });
+$('#wipe').addEventListener('click', () => { try { ['dcpu-cart','dcpu-orders','dcpu-cookies','dcpu-lang','dcpu-slots','dcpu-coupons'].forEach(k => localStorage.removeItem(k)); } catch (e) {} cart.length = 0; saveCart(); drawMine(); drawWallet(); drawDisc(); toast(t('Datos borrados de este navegador')); });
 
 /* app instalable (PWA) */
 let deferredPrompt = null;
@@ -1515,7 +1599,7 @@ const render = () => {
   drawDevs(); fillProbs(cProb, cDev, cProb.value); calc();
   const bp = bProb.value; fillDevs(); fillProbs(bProb, bDev.value, bp); sum(); show(step);
   if (lastCode) okText();
-  drawCal(); drawThumbs(); track(curCode || 'DC-26-1042'); drawMine(); drawShop(); drawCart(); drawRevs(); drawThanks(); openStatus();
+  drawCal(); drawThumbs(); drawWallet(); drawDisc(); track(curCode || 'DC-26-1042'); drawMine(); drawShop(); drawCart(); drawRevs(); drawThanks(); openStatus();
   $('#crumbT').textContent = t(NAMES[curPage]);
   instState();
   walk(document.body);

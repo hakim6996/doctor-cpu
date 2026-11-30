@@ -2166,5 +2166,141 @@ window.I18N = {
 "Navegación de la app": [
 "Aplikazioaren nabigazioa",
 "App navigation"
+],
+"10 € por reciclar": [
+"10 € birziklatzeagatik",
+"10 € for recycling"
+],
+"Ver cómo →": [
+"Ikusi nola →",
+"See how →"
+],
+"Recicla tu equipo viejo y llévate 10 €": [
+"Birziklatu zure gailu zaharra eta eraman 10 €",
+"Recycle your old device and get 10 €"
+],
+"Ese portátil del cajón o el móvil que ya no usas tienen premio. Por cada equipo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación.": [
+"Tiraderako eramangarri horrek edo erabiltzen ez duzun mugikorrak saria dute. Birziklatzeko ekartzen diguzun gailu bakoitzeko, 10 €-ko kupoia ematen dizugu zure hurrengo konponketarako.",
+"That laptop in the drawer or the phone you no longer use is worth something. For every device you bring us to recycle, we give you a 10 € coupon for your next repair."
+],
+"Tráelo o te lo recogemos": [
+"Ekarri edo guk jasoko dugu",
+"Bring it in or we collect it"
+],
+"En la tienda o junto con tu próxima recogida a domicilio.": [
+"Dendan edo zure hurrengo etxeko jasotzearekin batera.",
+"At the shop or with your next home pickup."
+],
+"Borramos tus datos": [
+"Zure datuak ezabatzen ditugu",
+"We wipe your data"
+],
+"Borrado seguro antes de reutilizarlo o reciclarlo con un gestor autorizado.": [
+"Ezabaketa segurua, berrerabili edo kudeatzaile baimendu batekin birziklatu aurretik.",
+"Secure wipe before it is reused or recycled with an authorised manager."
+],
+"Te damos 10 €": [
+"10 € ematen dizkizugu",
+"We give you 10 €"
+],
+"Un cupón para tu próxima reparación, válido 6 meses.": [
+"Zure hurrengo konponketarako kupoia, 6 hilabeterako baliozkoa.",
+"A coupon for your next repair, valid for 6 months."
+],
+"Aceptamos cualquier marca, aunque no funcione. Un cupón por reparación.": [
+"Edozein marka onartzen dugu, ez badabil ere. Kupoi bat konponketa bakoitzeko.",
+"Any brand accepted, even if it does not work. One coupon per repair."
+],
+"Consigue tu cupón": [
+"Lortu zure kupoia",
+"Get your coupon"
+],
+"¿Qué equipo vas a reciclar?": [
+"Zer gailu birziklatuko duzu?",
+"What device will you recycle?"
+],
+"Monitor o impresora": [
+"Monitorea edo inprimagailua",
+"Monitor or printer"
+],
+"Otro aparato electrónico": [
+"Beste gailu elektroniko bat",
+"Other electronic device"
+],
+"Equipo reciclado en una visita": [
+"Bisita batean birziklatutako gailua",
+"Device recycled during a visit"
+],
+"Lehendakari Aguirre 29": [
+"Lehendakari Agirre 29",
+"Lehendakari Aguirre 29"
+],
+"En mi próxima recogida": [
+"Nire hurrengo jasotzean",
+"On my next pickup"
+],
+"Lo recogemos junto a tu reparación": [
+"Zure konponketarekin batera jasoko dugu",
+"We collect it along with your repair"
+],
+"Generar mi cupón": [
+"Sortu nire kupoia",
+"Get my coupon"
+],
+"Web de demostración: en la tienda real el cupón se activa cuando recibimos el equipo.": [
+"Erakusketa-webgunea: benetako dendan kupoia gailua jasotzen dugunean aktibatzen da.",
+"Demo website: in the real shop the coupon is activated when we receive the device."
+],
+"Mis cupones": [
+"Nire kupoiak",
+"My coupons"
+],
+"Disponible": [
+"Erabilgarri",
+"Available"
+],
+"Descuento por reciclaje": [
+"Birziklatzeagatiko deskontua",
+"Recycling discount"
+],
+"Sin descuento": [
+"Deskonturik gabe",
+"No discount"
+],
+"Pagas el precio normal": [
+"Ohiko prezioa ordaintzen duzu",
+"You pay the normal price"
+],
+"Reciclo un equipo en esta visita": [
+"Gailu bat birziklatuko dut bisita honetan",
+"I'll recycle a device on this visit"
+],
+"Te descontamos 10 €": [
+"10 € deskontatzen dizugu",
+"We take 10 € off"
+],
+"Descuento": [
+"Deskontua",
+"Discount"
+],
+"Cupón de reciclaje": [
+"Birziklatze-kupoia",
+"Recycling coupon"
+],
+"¿Cómo funciona el cupón de reciclaje?": [
+"Nola funtzionatzen du birziklatze-kupoiak?",
+"How does the recycling coupon work?"
+],
+"Por cada equipo viejo que nos entregues para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Puedes traerlo a la tienda o dárselo al repartidor en una recogida. Se aplica uno por reparación.": [
+"Birziklatzeko ematen diguzun gailu zahar bakoitzeko, 10 €-ko kupoia ematen dizugu zure hurrengo konponketarako, 6 hilabeterako baliozkoa. Dendara ekar dezakezu edo banatzaileari eman jasotze batean. Kupoi bat erabiltzen da konponketa bakoitzeko.",
+"For every old device you give us to recycle, you get a 10 € coupon for your next repair, valid for 6 months. Bring it to the shop or hand it to the courier during a pickup. One coupon per repair."
+],
+"Mis cupones de reciclaje": [
+"Nire birziklatze-kupoiak",
+"My recycling coupons"
+],
+": tus cupones de reciclaje.": [
+": zure birziklatze-kupoiak.",
+": your recycling coupons."
 ]
 };
