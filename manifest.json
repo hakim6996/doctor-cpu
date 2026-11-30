@@ -1,0 +1,22 @@
+{
+  "name": "Doctor CPU",
+  "short_name": "Doctor CPU",
+  "description": "Reparación de ordenadores, móviles y consolas en Deusto, Bilbao. Recogida a domicilio y seguimiento de tu reparación.",
+  "lang": "es",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1230",
+  "theme_color": "#0b1230",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Seguir mi reparación", "short_name": "Seguimiento", "url": "./#seguimiento", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Pedir recogida", "short_name": "Recogida", "url": "./#reserva", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tienda", "url": "./#tienda", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

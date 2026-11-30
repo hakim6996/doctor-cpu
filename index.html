@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Doctor CPU">
+<title>Doctor CPU</title>
+<meta name="description" content="Doctor CPU: reparación de ordenadores, móviles y consolas en Deusto, Bilbao. Recogida a domicilio, presupuesto gratis y seguimiento online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  web de empresa tecnológica en modo oscuro, como la plantilla "Empresa Tecnológica (Oscuro)"
+   IDEA   la ficha clínica de un equipo: el chip-paciente del logo, su latido y su historial de reparación
+   PICTURE chip con estetoscopio en la portada; seguimiento real de reparaciones; app; mapa de ALMI
+   COLOUR noche azul #0b1230, tinta clara, cian de la marca #7dd3fc, rosa #f9a8d4 solo para el "ahora"
+   TYPE   Space Grotesk titulares + Inter texto
+   LAYOUT barra superior + menú fijo; bandas a todo ancho; en móvil todo apilado */
+:root{color-scheme:dark;--bg:#0b1230;--bg2:#0f1840;--panel:#131e4d;--panel2:#18245a;--line:#24326b;--ink:#eaf1ff;--mut:#a7b5d8;--cy:#7dd3fc;--cy2:#38bdf8;--pk:#f9a8d4;--ok:#4ade80;--bad:#fda4af;--deep:#081029}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,100px) max(5vw,16px)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.head{display:grid;gap:12px;margin-bottom:clamp(30px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:15px;transition:transform .15s,background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.pri{background:var(--cy);color:var(--deep)}
+.pri:hover{background:#a5e3fd}
+.sec{border-color:var(--line);color:var(--ink);background:transparent}
+.sec:hover{border-color:var(--cy)}
+.sm{min-height:40px;padding:0 16px;font-size:14px}
+.note{color:var(--mut);font-size:13px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--cy);border:1px solid color-mix(in srgb,var(--cy) 40%,transparent);border-radius:999px;padding:3px 11px}
+/* top bar + nav */
+.top{background:var(--deep);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:8px max(5vw,16px);max-width:none}
+.top span,.top a{display:inline-flex;gap:7px;align-items:center;text-decoration:none}
+@media(max-width:600px){.top .addr,.top .trk-l{display:none}.top .r{margin:0;width:100%;justify-content:space-between}}
+.top a:hover{color:var(--cy)}
+.top .r{margin-left:auto;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);padding:0 11px;min-height:30px;font-size:13px;font-weight:600;cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{background:var(--cy);color:var(--deep)}
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Space Grotesk",sans-serif;flex:none}
+.brand svg{width:42px;height:42px}
+.links{display:flex;gap:2px;margin-left:auto;align-items:center}
+.links a{text-decoration:none;color:var(--mut);padding:9px 11px;border-radius:8px;font-size:14.5px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.acts{display:flex;gap:8px;align-items:center}
+.cartb{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cartb b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--pk);color:var(--deep);font-size:12px;display:grid;place-items:center;padding:0 5px}
+.cartb b:empty{display:none}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:12px;cursor:pointer;place-items:center}
+@media(max-width:1040px){.burger{display:grid}.acts{margin-left:auto}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;margin:0}.links.open{display:flex}.links a{padding:12px}}
+@media(max-width:520px){.acts .pri{display:none}.top .hide{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(44px,5vw,80px);background:radial-gradient(900px 520px at 78% 40%,#16307a 0%,transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,70px);margin:14px 0 18px}
+.hero h1 span{color:var(--cy)}
+.where{display:inline-flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.where i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.qt{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;max-width:520px}
+.qt label{font-size:14px;color:var(--mut)}
+.qrow{display:flex;gap:8px}
+.qrow input{flex:1}
+.scene{width:100%;aspect-ratio:6/5}
+.pulse{stroke-dasharray:640;stroke-dashoffset:640;animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{0%{stroke-dashoffset:640}55%,100%{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px;margin:0 auto}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--bg2)}
+.facts div{padding:20px max(2vw,16px);border-left:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.facts div:first-child{border-left:0}
+.facts svg{grid-row:span 2;width:26px;height:26px;color:var(--cy);margin-top:2px}
+.facts b{font:600 17px "Space Grotesk",sans-serif}
+.facts span{color:var(--mut);font-size:14px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-left:0;border-top:1px solid var(--line)}}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;gap:11px;align-content:start}
+.card p{color:var(--mut);font-size:15.5px}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--deep);border:1px solid var(--line);display:grid;place-items:center;color:var(--cy)}
+.ico .ic{width:26px;height:26px}
+.card .chip{justify-self:start}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.brands{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:34px;color:var(--mut);font:600 17px "Space Grotesk",sans-serif}
+.brands span:first-child{font:400 14px Inter,sans-serif;width:100%}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:2px;background:linear-gradient(90deg,var(--cy),var(--cy2) 70%,var(--line))}
+.steps li{position:relative;display:grid;gap:9px;align-content:start}
+.node{width:56px;height:56px;border-radius:14px;background:var(--bg2);border:2px solid var(--cy);display:grid;place-items:center;color:var(--cy)}
+.node .ic{width:26px;height:26px}
+.steps p{color:var(--mut);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:26px}.steps::before{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto;background:var(--cy)}.steps li{grid-template-columns:56px minmax(0,1fr);column-gap:18px}.steps .node{grid-row:span 2}}
+/* forms */
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;width:100%}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--cy);margin:0;flex:none}
+textarea{min-height:110px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:#34478f}
+.bad input,.bad select,.bad textarea,input.bad{border-color:var(--bad)}
+.fe{color:var(--bad);font-size:13px;min-height:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
+.check input{margin-top:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+/* quote calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}}
+.devs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.dev{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px 6px;color:var(--mut);cursor:pointer;display:grid;justify-items:center;gap:6px;font-size:14px;min-height:88px}
+.dev .ic{width:28px;height:28px}
+.dev[aria-pressed=true]{border-color:var(--cy);color:var(--ink);background:color-mix(in srgb,var(--cy) 12%,var(--deep))}
+.dev[aria-pressed=true] .ic{color:var(--cy)}
+@media(max-width:520px){.devs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opts{display:grid;gap:10px;margin-top:4px}
+.opt{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink);font-size:15px}
+.opt span{display:flex;gap:10px;align-items:center}
+.opt em{font-style:normal;color:var(--mut);font-size:14px;white-space:nowrap}
+.res{position:sticky;top:130px;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:14px}
+.res .big{font:700 clamp(36px,4.5vw,52px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.res .big small{font-size:18px;color:var(--mut);font-weight:500}
+.rows{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.rows div{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mut)}
+.rows b{color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere}
+.rows span{flex:none;max-width:50%}
+.rows b.n,.df .rows b,.res .rows b{white-space:nowrap}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:960px){.book{grid-template-columns:minmax(0,1fr)}}
+.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:24px;list-style:none;padding:0}
+.stepper li{border-top:3px solid var(--line);padding-top:10px;font-size:14px;color:var(--mut)}
+.stepper li b{display:block;color:var(--ink);font:600 15px "Space Grotesk",sans-serif}
+.stepper li.on{border-color:var(--cy)}
+.stepper li.done{border-color:color-mix(in srgb,var(--cy) 55%,var(--line))}
+.fs{display:none;gap:16px}
+.fs.on{display:grid}
+.radios{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.radios{grid-template-columns:minmax(0,1fr)}}
+.rc{display:flex;gap:12px;align-items:flex-start;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;color:var(--ink);font-size:15px}
+.rc small{display:block;color:var(--mut);font-size:13.5px}
+.rc:has(input:checked){border-color:var(--cy);background:color-mix(in srgb,var(--cy) 10%,var(--deep))}
+.rc input{margin-top:3px}
+.grp{display:grid;gap:10px}
+.grp>p{font-size:14px;color:var(--mut)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.sum{position:sticky;top:130px}
+.sum h3{margin-bottom:14px}
+.ok{background:color-mix(in srgb,var(--ok) 10%,var(--deep));border:1px solid color-mix(in srgb,var(--ok) 50%,transparent);border-radius:16px;padding:22px;display:none;gap:12px}
+.ok.show{display:grid}
+.code{font:700 28px "Space Grotesk",sans-serif;color:var(--ok);letter-spacing:.02em}
+/* tracker */
+.trk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;align-items:start}
+@media(max-width:900px){.trk{grid-template-columns:minmax(0,1fr)}}
+.demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.demo button{background:var(--deep);border:1px dashed var(--line);color:var(--mut);border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer}
+.demo button:hover{color:var(--cy);border-color:var(--cy)}
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;position:relative;padding-bottom:18px;color:var(--mut);font-size:15px}
+.tl li::before{content:"";position:absolute;left:13px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;z-index:1}
+.tl .d i{background:var(--cy);border-color:var(--cy);color:var(--deep)}
+.tl .d::before{background:var(--cy)}
+.tl .d{color:var(--ink)}
+.tl .n i{border-color:var(--pk);box-shadow:0 0 0 5px color-mix(in srgb,var(--pk) 22%,transparent)}
+.tl .n{color:var(--pk);font-weight:600}
+.tl time{font-size:13.5px;color:var(--mut);white-space:nowrap;font-weight:400}
+.tl .ic{width:15px;height:15px;stroke-width:3}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.meta div{display:grid;font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink);font-size:15px;font-weight:600}
+@media(max-width:480px){.meta{grid-template-columns:minmax(0,1fr)}}
+.msg{background:var(--deep);border-left:3px solid var(--pk);border-radius:0;padding:12px 14px;font-size:15px;margin-top:14px}
+.qtab{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.qtab td{padding:8px 0;border-bottom:1px solid var(--line)}
+.qtab td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qtab tr:last-child td{border:0;font-weight:700;color:var(--ink)}
+.empty{color:var(--mut);display:grid;gap:10px;justify-items:start}
+/* shop */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filt button{background:var(--deep);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14.5px;min-height:42px}
+.filt button[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:var(--deep);font-weight:600}
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1060px){.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shop{gap:10px}.pimg{aspect-ratio:16/11}.pimg .ic{width:44px;height:44px}.pimg .chip{font-size:12px;padding:2px 8px;left:8px;top:8px}.pb{padding:12px;gap:4px}.pb h4{font-size:15px}.pb p{font-size:13.5px}.pf{flex-wrap:wrap}.pf .btn{width:100%}.price{font-size:19px}}
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.pimg{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#1d2f73,var(--deep));display:grid;place-items:center;position:relative;color:var(--cy)}
+.pimg .ic{width:64px;height:64px;stroke-width:1.3}
+.pimg .chip{position:absolute;left:10px;top:10px;background:var(--deep)}
+.pb{padding:16px;display:flex;flex-direction:column;gap:6px}
+.pb h4{font-size:16.5px}
+.pb p{color:var(--mut);font-size:14px}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.price{font:700 21px "Space Grotesk",sans-serif;white-space:nowrap}
+.stock{font-size:13px;color:var(--ok)}
+.stock.low{color:#fcd34d}
+/* plans, courses, pay */
+.pays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.pays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.pays{grid-template-columns:minmax(0,1fr)}}
+.pay{border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;background:var(--panel)}
+.pay p{color:var(--mut);font-size:14.5px}
+/* sustain, reviews, team, faq */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.ods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.od{border-top:2px solid var(--cy);padding-top:14px;display:grid;gap:7px}
+.od b{font:600 15px "Space Grotesk",sans-serif;color:var(--cy)}
+.od p{color:var(--mut);font-size:15px}
+@media(max-width:520px){.ods{grid-template-columns:minmax(0,1fr)}}
+.revs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.revs{grid-template-columns:minmax(0,1fr)}}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;align-content:start}
+.stars{display:flex;gap:2px;color:#fcd34d}
+.stars .ic{width:17px;height:17px;fill:currentColor;stroke:none}
+.rev p{font-size:15.5px}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.who i{width:38px;height:38px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;color:var(--cy);font-style:normal;flex:none}
+.who b{display:block;color:var(--ink)}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.team{grid-template-columns:minmax(0,1fr)}}
+.mem{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:5px;align-content:start}
+.av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:700 21px "Space Grotesk",sans-serif;color:var(--deep);background:var(--cy);margin-bottom:10px}
+.mem small{color:var(--cy);font-size:14px}
+.mem p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+.faq summary{cursor:pointer;padding:17px 0;font:600 17px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--cy);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mut);padding-bottom:18px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:960px){.contact{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.info div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
+.info .ic{grid-row:span 2;color:var(--cy);width:22px;height:22px;margin-top:2px}
+.info span{color:var(--mut);font-size:14px}
+.info b{font-weight:600;font-size:15.5px}
+@media(max-width:480px){.info{grid-template-columns:minmax(0,1fr)}}
+.map{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--deep);position:relative}
+.map svg{display:block;width:100%;height:auto}
+.map .btn{position:absolute;left:12px;bottom:12px}
+/* footer, drawer, toast */
+footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(5vw,16px) 26px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.fgrid h3{font-size:15px;margin-bottom:12px}
+.fgrid a,.fgrid span{display:block;color:var(--mut);text-decoration:none;font-size:14.5px;padding:4px 0}
+.fgrid a:hover{color:var(--cy)}
+.fgrid a.brand{display:flex;color:var(--ink);font-size:19px}
+.fbot{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mut);font-size:13px}
+@media(max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.shade{position:fixed;inset:0;background:rgba(3,6,20,.6);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .25s;display:grid;grid-template-rows:auto 1fr auto;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.shade.open{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.db{overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.df{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:12px}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px}
+.ci small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button,.x{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--deep);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;z-index:50;transition:transform .25s;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast{visibility:hidden}
+.drawer.open~.toast{bottom:120px}
+[hidden]{display:none!important}
+.tabbar,.instb{display:none}
+.mas{display:grid;gap:18px;max-width:640px}
+.inst{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px}
+.inst svg{width:52px;height:52px}
+.inst b{font:600 17px "Space Grotesk",sans-serif}
+.inst p{color:var(--mut);font-size:14.5px}
+.mas .lang{align-self:start;justify-self:start}
+.mas .lang button{min-height:44px;padding:0 20px;font-size:15px}
+.mlist{display:grid;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mlist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 18px;text-decoration:none;border-top:1px solid var(--line);min-height:54px}
+.mlist a:first-child{border-top:0}
+.mlist a:hover{background:var(--panel2)}
+.mlist .ic{color:var(--cy)}
+.mlist .ic:last-child{color:var(--mut);width:16px;height:16px}
+.mas .info{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
+@media(max-width:760px){
+.top,.links,.burger,footer,#crumb{display:none!important}
+.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar a{display:grid;justify-items:center;align-content:center;gap:3px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:500;min-height:52px;border-radius:12px}
+.tabbar .ic{width:23px;height:23px}
+.tabbar a[aria-current=page]{color:var(--cy)}
+.tabbar a[aria-current=page] .ic{stroke-width:2.3}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+html body .totop{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+html body .cookie{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.instb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:16px}
+.instb svg{width:38px;height:38px}
+.instb b{display:block;font-size:14.5px;font-weight:600}
+.instb small{color:var(--mut);font-size:13px}
+.instb em{font-style:normal;color:var(--deep);background:var(--cy);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.inst{grid-template-columns:auto minmax(0,1fr)}
+.inst .btn{grid-column:1/-1}
+}
+@media(display-mode:standalone){.instb{display:none!important}.nav{padding-top:env(safe-area-inset-top,0px)}}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.drop{display:flex;gap:14px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:16px;background:var(--deep);cursor:pointer;color:var(--ink);position:relative}
+.drop:hover,.drop.over{border-color:var(--cy)}
+.drop:focus-within{outline:2px solid var(--cy);outline-offset:3px}
+.drop .ic{width:28px;height:28px;color:var(--cy)}
+.drop b{display:block;font-size:15px;font-weight:600}
+.drop small{color:var(--mut);font-size:13.5px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.thumbs:empty{display:none}
+.th{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--deep)}
+.th img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.th button{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(8,16,41,.85);color:#fff;cursor:pointer;font-size:14px}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(3,6,20,.92);display:grid;place-items:center;padding:24px}
+.lb img{max-width:100%;max-height:85vh;border-radius:12px}
+.lb .x{position:absolute;top:16px;right:16px;width:44px;height:44px;font-size:18px}
+.cal{gap:12px}
+.calh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.calh p{font-size:14px;color:var(--mut)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.day{flex:none;width:84px;scroll-snap-align:start;background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:10px 4px;color:var(--mut);cursor:pointer;display:grid;justify-items:center;gap:1px;font-size:13px}
+.day b{font:700 22px "Space Grotesk",sans-serif;color:var(--ink)}
+.day em{font-style:normal;font-size:13px;color:var(--ok);white-space:nowrap}
+.day em.full{color:var(--bad)}
+.day[aria-pressed=true]{border-color:var(--cy);background:color-mix(in srgb,var(--cy) 14%,var(--deep))}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.slot{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums}
+.slot:hover:not(:disabled){border-color:var(--cy)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--cy);color:var(--deep);border-color:var(--cy);font-weight:600}
+.nav3{width:44px;font-size:20px;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:var(--deep);margin-right:6px;vertical-align:-1px}
+.legend i.x{opacity:.35}
+.legend b{color:var(--cy);font-size:14px;margin-left:auto}
+.alerts{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;display:grid;gap:12px}
+.alerts h4{font-size:17px}
+.atog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.atog{grid-template-columns:minmax(0,1fr)}}
+.alog{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alog li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14px;color:var(--mut)}
+.alog .ic{color:var(--cy);margin-top:2px}
+.alog b{color:var(--ink);font-weight:600}
+.notif{position:fixed;top:84px;right:16px;z-index:60;width:min(360px,calc(100% - 32px));background:#eef2fb;color:#0f1a3d;border-radius:18px;padding:14px 16px;box-shadow:0 24px 48px -16px rgba(0,0,0,.6);display:grid;gap:4px;transform:translateY(-16px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;cursor:pointer}
+.notif.show{opacity:1;transform:none;visibility:visible}
+.notif .nh{display:flex;align-items:center;gap:8px;font-size:13px;color:#475569}
+.notif .nh svg{width:22px;height:22px}
+.notif b{font-size:15px}
+.notif p{font-size:14.5px;line-height:1.45}
+.links a[aria-current=page]{color:var(--ink);background:var(--panel);box-shadow:inset 0 -2px 0 var(--cy)}
+.crumb{border-bottom:1px solid var(--line);background:var(--bg2);font-size:14px;color:var(--mut)}
+.crumb .wrap{display:flex;gap:10px;align-items:center;padding:12px max(5vw,16px)}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--cy)}
+.crumb b{color:var(--ink);font-weight:600}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.more{color:var(--cy);text-decoration:none;font-weight:600;font-size:14.5px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.more:hover{text-decoration:underline}
+.ctab{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:24px;align-items:center;background:linear-gradient(120deg,#1b2f75,var(--panel));border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,44px)}
+.ctab .cta{margin:0}
+@media(max-width:860px){.ctab{grid-template-columns:minmax(0,1fr)}}
+.legal{max-width:820px;display:grid;gap:12px}
+.legal h3{margin-top:18px}
+.legal p,.legal li{color:var(--mut)}
+.legal ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:45;max-width:min(460px,calc(100% - 32px));background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:0 20px 40px -20px #000;font-size:14.5px;color:var(--mut)}
+.cookie b{color:var(--ink)}
+.totop{position:fixed;right:16px;bottom:16px;z-index:44;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+.where i.closed{background:#fcd34d}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="logo" viewBox="0 0 400 400"><circle cx="200" cy="200" r="195" fill="#0f1a3d"/><circle cx="200" cy="200" r="190" fill="none" stroke="#7dd3fc" stroke-width="10"/><g transform="translate(200,200) scale(2.1)"><rect x="-32" y="-32" width="64" height="64" rx="6" fill="none" stroke="#fff" stroke-width="4"/><path d="M-32-13h-13M-32 0h-13M-32 13h-13M32-13h13M32 0h13M32 13h13M-13-32v-13M0-32v-13M13-32v-13M-13 32v13M0 32v13M13 32v13" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/><path d="M-12 5v-11q0-12 9-12h6q9 0 9 12v11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="12" cy="10" r="5" fill="#0f1a3d" stroke="#f9a8d4" stroke-width="3.2"/><circle cx="-12" cy="8" r="4" fill="#f9a8d4"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="i-mob" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-lap" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+<symbol id="i-tab" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l.5 4a2.5 2.5 0 0 1-4.3 1.8L15.5 16h-7l-1.7 1.8A2.5 2.5 0 0 1 2.5 16L3 12a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.3-.5-.5-2.3z"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-6h6v6"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5M21 8v6"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></symbol>
+<symbol id="i-recy" viewBox="0 0 24 24"><path d="M7 19H4.5a1.5 1.5 0 0 1-1.3-2.2L5 13.5M17 19h2.5a1.5 1.5 0 0 0 1.3-2.2L19 13.5M9.5 5.5l1.2-2a1.5 1.5 0 0 1 2.6 0l2.2 3.8M7 19h10M5 13.5l-2-.5M5 13.5l.6-2M15.5 7.3l.6 1.9M15.5 7.3l-2 .4M17 19l-1.5 1.5M17 19l-1.5-1.5"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-sell" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11h.01M10 11h.01M14 11h.01M18 11h.01M7 14h10"/></symbol>
+<symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/></symbol>
+<symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><circle cx="9" cy="12" r="2.6"/><circle cx="16" cy="12" r="2.6"/><path d="M4 17v3"/></symbol>
+<symbol id="i-disk" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M6 12h6M16 12h.01M19 12h.01"/></symbol>
+</defs>
+</svg>
+
+<div class="top">
+  <div class="wrap">
+    <span class="addr"><svg class="ic"><use href="#i-pin"/></svg>Lehendakari Aguirre 29, Deusto · Bilbao</span>
+    <span class="hide"><svg class="ic"><use href="#i-clock"/></svg>L–V 10:00–14:00 y 16:30–20:00 · S 10:00–14:00</span>
+    <div class="r">
+      <div class="lang" id="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="eu" aria-pressed="false">EU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <a href="#seguimiento" class="trk-l"><svg class="ic"><use href="#i-search"/></svg>Seguir mi reparación</a>
+      <a href="#contacto"><svg class="ic"><use href="#i-phone"/></svg>944 000 000</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Doctor CPU, inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Doctor CPU</a>
+    <nav class="links" id="menu" aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#reparaciones">Reparaciones</a>
+      <a href="#seguimiento">Seguimiento</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="acts">
+      <button class="cartb" id="cartBtn" aria-label="Abrir mi reserva"><svg class="ic" style="width:21px;height:21px"><use href="#i-cart"/></svg><b id="cartN"></b></button>
+      <a class="btn pri sm" href="#reserva">Pedir recogida</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="crumb" id="crumb" hidden><div class="wrap"><a href="#inicio">Inicio</a><span aria-hidden="true">›</span><b id="crumbT"></b></div></div>
+<section class="hero" id="inicio" data-page="inicio">
+  <div class="wrap">
+    <div>
+      <a class="instb" href="#mas" id="instBanner"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Instala la app de Doctor CPU</b><small>Tu seguimiento, a un toque</small></span><em>Instalar</em></a>
+      <span class="where"><i id="openDot"></i><span id="openTxt">Tienda y taller en Deusto</span></span>
+      <h1>Tu ordenador tiene <span>arreglo</span>.</h1>
+      <p class="lead">Somos el médico de tus dispositivos. Reparamos ordenadores, portátiles, móviles y consolas, vamos a buscarlos a tu casa y te los devolvemos con garantía. Sigues todo el proceso desde el móvil.</p>
+      <div class="cta">
+        <a class="btn pri" href="#reserva"><svg class="ic"><use href="#i-truck"/></svg>Pedir recogida a domicilio</a>
+        <a class="btn sec" href="#presupuesto">Calcular presupuesto</a>
+      </div>
+      <form class="qt" id="quick">
+        <label for="q-code">¿Ya nos has dejado tu equipo? Sigue su reparación</label>
+        <div class="qrow"><input id="q-code" placeholder="DC-26-1042" autocomplete="off"><button class="btn pri sm" type="submit">Ver estado</button></div>
+      </form>
+    </div>
+    <svg class="scene" viewBox="0 0 600 500" role="img" aria-label="Chip de ordenador con un estetoscopio y la línea de un latido, el símbolo de Doctor CPU">
+      <defs>
+        <linearGradient id="chipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2f73"/><stop offset="1" stop-color="#0d1745"/></linearGradient>
+        <linearGradient id="topG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3f8f"/><stop offset="1" stop-color="#16245d"/></linearGradient>
+      </defs>
+      <path d="M0 120h110l30 30h60M0 380h90l40-40h70M600 90h-120l-30 30h-50M600 410h-110l-30-30h-60M300 0v60M300 500v-50" stroke="#24326b" stroke-width="2" fill="none"/>
+      <g fill="#24326b"><circle cx="200" cy="150" r="5"/><circle cx="200" cy="340" r="5"/><circle cx="400" cy="120" r="5"/><circle cx="400" cy="380" r="5"/></g>
+      <ellipse cx="300" cy="420" rx="170" ry="22" fill="#060c24"/>
+      <path d="M215 175h-38M215 225h-38M215 275h-38M215 325h-38M385 175h38M385 225h38M385 275h38M385 325h38M245 145v-38M300 145v-38M355 145v-38M245 355v38M300 355v38M355 355v38" stroke="#7dd3fc" stroke-width="7" stroke-linecap="round"/>
+      <g fill="#7dd3fc"><circle cx="177" cy="175" r="6"/><circle cx="177" cy="225" r="6"/><circle cx="177" cy="275" r="6"/><circle cx="177" cy="325" r="6"/><circle cx="423" cy="175" r="6"/><circle cx="423" cy="225" r="6"/><circle cx="423" cy="275" r="6"/><circle cx="423" cy="325" r="6"/></g>
+      <rect x="210" y="140" width="180" height="220" rx="18" fill="url(#chipG)" stroke="#3b56b5" stroke-width="2"/>
+      <rect x="236" y="168" width="128" height="164" rx="10" fill="url(#topG)" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+      <path class="pulse" d="M120 252h120l14-34 20 70 18-56 12 20h176" fill="none" stroke="#f9a8d4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M262 100q-10-62 38-62q48 0 38 62M338 100q8 60 64 70q50 10 50 70v46" fill="none" stroke="#e8f1ff" stroke-width="9" stroke-linecap="round"/>
+      <g fill="#e8f1ff"><circle cx="262" cy="104" r="9"/><circle cx="338" cy="104" r="9"/><circle cx="452" cy="306" r="26"/></g>
+      <circle cx="452" cy="306" r="16" fill="#0f1a3d" stroke="#f9a8d4" stroke-width="5"/>
+      <circle cx="446" cy="300" r="4" fill="#fff" opacity=".6"/>
+      <g font-family="Inter,sans-serif">
+        <rect x="14" y="16" width="206" height="62" rx="14" fill="#131e4d" stroke="#24326b"/>
+        <g transform="translate(30,35)" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 4h14v12H0zM14 8h5l4 4v4h-9"/><circle cx="5" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/></g>
+        <text x="64" y="42" fill="#a7b5d8" font-size="13">Recogida en casa</text>
+        <text x="64" y="62" fill="#eaf1ff" font-size="16" font-weight="600">Hoy, 16:30–18:30</text>
+        <rect x="388" y="424" width="200" height="62" rx="14" fill="#131e4d" stroke="#24326b"/>
+        <path d="M408 455l7 7 13-14" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="442" y="450" fill="#a7b5d8" font-size="13">Diagnóstico gratis</text>
+        <text x="442" y="470" fill="#eaf1ff" font-size="16" font-weight="600">Sin compromiso</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="facts" data-page="inicio">
+  <div><svg class="ic"><use href="#i-search"/></svg><b>Diagnóstico gratis</b><span>Presupuesto cerrado antes de tocar nada</span></div>
+  <div><svg class="ic"><use href="#i-truck"/></svg><b>Recogida y entrega</b><span>En tu casa u oficina, en toda Bizkaia</span></div>
+  <div><svg class="ic"><use href="#i-shield"/></svg><b>Garantía en todo</b><span>3 meses en reparaciones, 3 años en productos nuevos</span></div>
+  <div><svg class="ic"><use href="#i-card"/></svg><b>Pagas al final</b><span>Tarjeta, efectivo o Bizum, solo si aceptas</span></div>
+</div>
+
+<section class="band" id="servicios" data-page="inicio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Todo para tus equipos, en un solo sitio</h2>
+      <p class="lead">Desde comprar un componente hasta reciclar un ordenador viejo. Para particulares, personas mayores y pequeñas empresas de Bilbao.</p>
+    </div>
+    <div class="grid3">
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-tool"/></svg></div><h3>Reparación de hardware y software</h3><p>Portátiles, sobremesa, móviles, tablets y consolas. Pantallas, baterías, discos, virus, equipos lentos o que no arrancan.</p><div class="cf"><span class="chip">Desde 29 €</span><a class="more" href="#presupuesto">Calcular precio →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-truck"/></svg></div><h3>Recogida y entrega a domicilio</h3><p>Pasamos por tu casa u oficina en la franja que elijas y te lo devolvemos reparado. Cada movimiento queda registrado en tu seguimiento.</p><div class="cf"><span class="chip">9,90 € por trayecto</span><a class="more" href="#reserva">Pedir recogida →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-chip"/></svg></div><h3>Componentes y montaje a medida</h3><p>Te asesoramos según el uso real (hogar, gaming, oficina) para que no compres de más. Montamos tu PC y lo probamos antes de entregarlo.</p><div class="cf"><span class="chip">Montaje 39 €</span><a class="more" href="#tienda">Ver la tienda →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-home"/></svg></div><h3>Taller de alquiler</h3><p>¿Prefieres hacerlo tú? Alquila un puesto con herramientas profesionales por horas, con un técnico cerca para ayudarte.</p><div class="cf"><span class="chip">10 € la hora</span><a class="more" href="#contacto" data-subj="Reserva del taller">Reservar puesto →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-disk"/></svg></div><h3>Recuperación de datos</h3><p>Fotos y documentos de discos dañados, móviles o memorias USB. Primero el diagnóstico y después el presupuesto, sin sorpresas.</p><div class="cf"><span class="chip">Desde 79 €</span><a class="more" href="#presupuesto">Calcular precio →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-sell"/></svg></div><h3>Vende o recicla tu equipo</h3><p>Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.</p><div class="cf"><span class="chip">Tasación gratis</span><a class="more" href="#contacto" data-subj="Vender o reciclar un equipo">Pedir tasación →</a></div></article>
+    </div>
+    <div class="brands"><span>Reparamos todas las marcas</span><b>HP</b><b>Lenovo</b><b>Asus</b><b>Acer</b><b>Dell</b><b>MSI</b><b>Apple</b><b>Samsung</b><b>Xiaomi</b><b>PlayStation</b><b>Nintendo</b></div>
+  </div>
+</section>
+
+<section class="band alt" id="como" data-page="inicio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Así cuidamos de tu equipo</h2>
+      <p class="lead">Sin moverte de casa si no quieres, y sabiendo en todo momento en qué punto está.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="node"><svg class="ic"><use href="#i-doc"/></svg></span><h3>Pide cita</h3><p>En la web, la app, por teléfono o en la tienda. Recibes un código de seguimiento.</p></li>
+      <li><span class="node"><svg class="ic"><use href="#i-truck"/></svg></span><h3>Recogemos tu equipo</h3><p>En tu casa, en la franja que elijas. O tráelo tú a la tienda de Deusto.</p></li>
+      <li><span class="node"><svg class="ic"><use href="#i-search"/></svg></span><h3>Diagnóstico y presupuesto</h3><p>Gratis. Te llega el presupuesto y decides si lo aceptas, sin compromiso.</p></li>
+      <li><span class="node"><svg class="ic"><use href="#i-tool"/></svg></span><h3>Reparación</h3><p>Con piezas originales y control de calidad. Lo ves todo en tu seguimiento.</p></li>
+      <li><span class="node"><svg class="ic"><use href="#i-home"/></svg></span><h3>Entrega y pago</h3><p>Te lo llevamos a casa o pasas a por él. Pagas con tarjeta, efectivo o Bizum.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="presupuesto" data-page="reparaciones">
+  <div class="wrap">
+    <div class="head">
+      <h2>Calcula tu presupuesto en 20 segundos</h2>
+      <p class="lead">Elige tu equipo y la avería. El precio final te lo confirmamos tras el diagnóstico gratuito, y nunca reparamos sin tu permiso.</p>
+    </div>
+    <div class="calc">
+      <div class="panel" style="display:grid;gap:20px">
+        <div class="grp"><p>1. ¿Qué equipo es?</p><div class="devs" id="devs"></div></div>
+        <label for="c-prob">2. ¿Qué le pasa?<select id="c-prob"></select></label>
+        <div class="grp"><p>3. Opciones</p>
+          <div class="opts">
+            <label class="opt" for="c-pick"><span><input type="checkbox" id="c-pick">Recogida a domicilio</span><em>+9,90 €</em></label>
+            <label class="opt" for="c-deliv"><span><input type="checkbox" id="c-deliv">Entrega a domicilio</span><em>+9,90 €</em></label>
+            <label class="opt" for="c-urg"><span><input type="checkbox" id="c-urg">Urgente: en 24–48 h si hay pieza</span><em>+25 %</em></label>
+          </div>
+        </div>
+      </div>
+      <div class="res" aria-live="polite">
+        <span class="chip" id="r-dev">Portátil</span>
+        <h3 id="r-prob">Pantalla rota</h3>
+        <div class="big" id="r-price">89–189 €</div>
+        <div class="rows">
+          <div><span>Diagnóstico</span><b>Gratis</b></div>
+          <div><span>Plazo estimado</span><b id="r-time">2–4 días</b></div>
+          <div><span>Transporte</span><b id="r-trans">En tienda</b></div>
+          <div><span>Garantía</span><b>3 meses mínimo</b></div>
+        </div>
+        <button class="btn pri" id="r-go" type="button">Solicitar esta reparación</button>
+        <p class="note" style="margin:0">Precios orientativos con IVA incluido (de ejemplo).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="reserva" data-page="reparaciones">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pide tu reparación o la recogida</h2>
+      <p class="lead">Tres pasos. Al terminar te damos un código para seguir tu equipo en tiempo real.</p>
+    </div>
+    <div class="book">
+      <form class="panel" id="bk" novalidate>
+        <ol class="stepper" id="stp">
+          <li class="on"><b>1. Tu equipo</b>Qué le pasa</li>
+          <li><b>2. Recogida y entrega</b>Cómo y cuándo</li>
+          <li><b>3. Tus datos y pago</b>Para avisarte</li>
+        </ol>
+        <fieldset class="fs on" data-s="0" style="border:0;padding:0;margin:0">
+          <div class="two">
+            <label for="b-dev">Tipo de equipo<select id="b-dev"></select></label>
+            <label for="b-model">Marca y modelo<input id="b-model" placeholder="Ej.: Lenovo IdeaPad 3"></label>
+          </div>
+          <label for="b-prob">Avería principal<select id="b-prob"></select></label>
+          <label for="b-desc">Descríbela con tus palabras<textarea id="b-desc" placeholder="Ej.: se apaga a los 10 minutos y hace mucho ruido"></textarea></label>
+          <div class="grp">
+            <p>Fotos del equipo (opcional)</p>
+            <label class="drop" for="b-photos" id="drop"><input type="file" id="b-photos" class="vh" accept="image/*" multiple><svg class="ic"><use href="#i-cam"/></svg><span><b>Haz una foto o elígela de la galería</b><small>Hasta 4 fotos · JPG o PNG</small></span></label>
+            <div class="thumbs" id="thumbs"></div>
+            <p class="fe" id="ephoto"></p>
+            <p class="note" style="margin:0">Así vemos el estado antes de recogerlo y el presupuesto es más exacto.</p>
+          </div>
+          <label class="check" for="b-backup"><input type="checkbox" id="b-backup">Tengo copia de seguridad de mis datos (si no, la hacemos antes de reparar)</label>
+          <p class="fe" id="e0"></p>
+        </fieldset>
+        <fieldset class="fs" data-s="1" style="border:0;padding:0;margin:0">
+          <div class="grp"><p>¿Cómo nos lo haces llegar?</p>
+            <div class="radios">
+              <label class="rc" for="b-in1"><input type="radio" name="in" id="b-in1" value="tienda" checked><span>Lo llevo a la tienda<small>Lehendakari Aguirre 29 · gratis</small></span></label>
+              <label class="rc" for="b-in2"><input type="radio" name="in" id="b-in2" value="casa"><span>Recogida a domicilio<small>Pasamos a por él · 9,90 €</small></span></label>
+            </div>
+          </div>
+          <div class="grp cal" id="apptBox">
+            <div class="calh"><p>Elige día y hora para traer tu equipo</p><div style="display:flex;gap:6px"><button type="button" class="slot nav3" id="dPrev" aria-label="Días anteriores">‹</button><button type="button" class="slot nav3" id="dNext" aria-label="Días siguientes">›</button></div></div>
+            <div class="days" id="days" tabindex="0"></div>
+            <div class="slots" id="slots"></div>
+            <div class="legend"><span><i></i>Libre</span><span><i class="x"></i>Ocupado</span><b id="apptSel"></b></div>
+          </div>
+          <div id="addrBox" style="display:none;gap:14px">
+            <label for="b-addr">Dirección de recogida<input id="b-addr" autocomplete="street-address" placeholder="Calle, número, piso"></label>
+            <div class="two">
+              <label for="b-cp">Código postal<input id="b-cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="48014"></label>
+              <label for="b-city">Localidad<input id="b-city" value="Bilbao" autocomplete="address-level2"></label>
+            </div>
+            <div class="two">
+              <label for="b-date">Día de recogida<input type="date" id="b-date"></label>
+              <label for="b-slot">Franja horaria<select id="b-slot"><option>10:00–12:00</option><option>12:00–14:00</option><option>16:30–18:30</option><option>18:30–20:00</option></select></label>
+            </div>
+          </div>
+          <div class="grp"><p>¿Y cuando esté reparado?</p>
+            <div class="radios">
+              <label class="rc" for="b-out1"><input type="radio" name="out" id="b-out1" value="tienda" checked><span>Paso a recogerlo<small>Te avisamos cuando esté listo</small></span></label>
+              <label class="rc" for="b-out2"><input type="radio" name="out" id="b-out2" value="casa"><span>Entrega a domicilio<small>Te lo llevamos · 9,90 €</small></span></label>
+            </div>
+          </div>
+          <p class="fe" id="e1"></p>
+        </fieldset>
+        <fieldset class="fs" data-s="2" style="border:0;padding:0;margin:0">
+          <div class="two">
+            <label for="b-name">Nombre y apellidos<input id="b-name" autocomplete="name"></label>
+            <label for="b-tel">Teléfono<input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></label>
+          </div>
+          <label for="b-mail">Correo electrónico<input id="b-mail" type="email" autocomplete="email" placeholder="nombre@correo.com"></label>
+          <div class="grp"><p>¿Cómo quieres que te avisemos de cada cambio?</p>
+            <div class="radios">
+              <label class="rc" for="b-a1"><input type="checkbox" id="b-a1" checked><span>SMS<small>Al teléfono que nos des</small></span></label>
+              <label class="rc" for="b-a2"><input type="checkbox" id="b-a2"><span>Correo electrónico<small>Con el detalle y el presupuesto</small></span></label>
+            </div>
+          </div>
+          <div class="grp"><p>¿Cómo prefieres pagar? Solo pagas si aceptas el presupuesto.</p>
+            <div class="radios">
+              <label class="rc" for="b-p1"><input type="radio" name="pay" id="b-p1" value="Tarjeta" checked><span>Tarjeta<small>Datáfono en tienda o al repartidor</small></span></label>
+              <label class="rc" for="b-p2"><input type="radio" name="pay" id="b-p2" value="Efectivo"><span>Efectivo<small>En tienda o a la entrega</small></span></label>
+              <label class="rc" for="b-p3"><input type="radio" name="pay" id="b-p3" value="Bizum"><span>Bizum<small>Te enviamos la solicitud de pago</small></span></label>
+              <label class="rc" for="b-p4"><input type="radio" name="pay" id="b-p4" value="Transferencia"><span>Transferencia<small>Empresas, con factura TicketBAI</small></span></label>
+            </div>
+          </div>
+          <label class="check" for="b-rgpd"><input type="checkbox" id="b-rgpd"><span>Acepto la <a href="#privacidad">política de privacidad</a> y que el técnico acceda solo a lo necesario para la reparación (RGPD).</span></label>
+          <p class="fe" id="e2"></p>
+        </fieldset>
+        <div class="nav2">
+          <button class="btn sec" type="button" id="bk-prev" style="visibility:hidden">Atrás</button>
+          <button class="btn pri" type="submit" id="bk-next">Continuar</button>
+        </div>
+        <div class="ok" id="bk-ok" role="status">
+          <span>Solicitud registrada. Tu código de seguimiento es:</span>
+          <span class="code" id="bk-code"></span>
+          <p id="bk-txt" style="color:var(--mut)"></p>
+          <div class="cta" style="margin:0"><button class="btn pri" type="button" id="bk-track">Ver mi seguimiento</button><button class="btn sec" type="button" id="bk-new">Nueva solicitud</button></div>
+          <p class="note" style="margin:0">Web de demostración: la solicitud se guarda solo en este navegador y no se envía a nadie.</p>
+        </div>
+      </form>
+      <aside class="panel sum">
+        <h3>Resumen</h3>
+        <div class="rows" style="border:0;padding:0">
+          <div><span>Equipo</span><b id="s-dev">—</b></div>
+          <div><span>Avería</span><b id="s-prob">—</b></div>
+          <div><span>Fotos</span><b id="s-ph">Sin fotos</b></div>
+          <div><span>Llegada</span><b id="s-in">En tienda</b></div>
+          <div><span>Cuándo</span><b id="s-when">—</b></div>
+          <div><span>Devolución</span><b id="s-out">Recogida en tienda</b></div>
+          <div><span>Transporte</span><b id="s-tr" class="n">0 €</b></div>
+          <div><span>Precio orientativo</span><b id="s-price" class="n">—</b></div>
+          <div><span>Diagnóstico</span><b>Gratis</b></div>
+        </div>
+        <p class="note">No pagas nada hasta aceptar el presupuesto. Si no lo aceptas, te devolvemos el equipo y solo pagas el transporte.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="seguimiento" data-page="seguimiento">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sigue tu reparación paso a paso</h2>
+      <p class="lead">Introduce tu código y verás dónde está tu equipo, el presupuesto para aceptarlo y cuándo te lo entregamos.</p>
+    </div>
+    <div class="trk">
+      <div class="panel" style="display:grid;gap:14px">
+        <form id="tf" style="display:grid;gap:10px">
+          <label for="t-code">Código de seguimiento<input id="t-code" placeholder="DC-26-1042" autocomplete="off"></label>
+          <button class="btn pri" type="submit"><svg class="ic"><use href="#i-search"/></svg>Buscar</button>
+          <p class="fe" id="t-err"></p>
+        </form>
+        <div id="mine"></div>
+        <div><p style="font-size:14px;color:var(--mut)">Prueba con estos códigos de ejemplo:</p><div class="demo" id="demo"></div></div>
+        <p class="note" style="margin:0">Tu código está en el SMS de confirmación y en el resguardo que te damos en la tienda.</p>
+      </div>
+      <div class="panel" id="t-out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tienda" data-page="tienda">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tienda: componentes, accesorios y segunda mano</h2>
+      <p class="lead">Resérvalo aquí y recógelo en tienda o te lo llevamos. Los equipos de segunda mano salen revisados, con borrado seguro y 1 año de garantía.</p>
+    </div>
+    <div class="filt" id="filt"></div>
+    <div class="shop" id="shop"></div>
+    <p class="note">Productos y precios de ejemplo.</p>
+  </div>
+</section>
+
+
+
+<section class="band" id="pago" data-page="reparaciones">
+  <div class="wrap">
+    <div class="head">
+      <h2>Paga como prefieras, cuando esté arreglado</h2>
+      <p class="lead">El diagnóstico es gratis y no cobramos nada por adelantado. Todas las facturas cumplen TicketBAI.</p>
+    </div>
+    <div class="pays">
+      <div class="pay"><div class="ico"><svg class="ic"><use href="#i-card"/></svg></div><h3>Tarjeta</h3><p>Débito o crédito, con datáfono en la tienda y también con el repartidor en tu puerta.</p></div>
+      <div class="pay"><div class="ico"><svg class="ic"><use href="#i-cash"/></svg></div><h3>Efectivo</h3><p>En la tienda o al recibir tu equipo en casa. El repartidor lleva cambio.</p></div>
+      <div class="pay"><div class="ico"><svg class="ic"><use href="#i-mob"/></svg></div><h3>Bizum</h3><p>Te enviamos la solicitud de pago al móvil cuando aceptas el presupuesto.</p></div>
+      <div class="pay"><div class="ico"><svg class="ic"><use href="#i-bank"/></svg></div><h3>Transferencia</h3><p>Para empresas y pedidos grandes, con factura TicketBAI.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nosotros" data-page="nosotros">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Reparar antes que tirar</h2>
+        <p class="lead" style="margin-top:14px">Alargar la vida de un ordenador es lo más sostenible que puedes hacer con él. Cuidamos cada equipo durante todo su ciclo: lo que tiene arreglo se repara, lo que funciona tiene una segunda vida con borrado seguro de datos, y lo que no, se entrega a Indumetal Recycling, gestor autorizado de residuos electrónicos en Bizkaia.</p>
+      </div>
+      <svg viewBox="0 0 520 380" role="img" aria-label="Ciclo de vida de un equipo: comprar, usar, reparar, segunda vida y reciclar">
+        <circle cx="260" cy="190" r="140" fill="none" stroke="#24326b" stroke-width="18"/>
+        <circle cx="260" cy="190" r="140" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="6 10"/>
+        <circle cx="260" cy="190" r="62" fill="#131e4d" stroke="#24326b"/>
+        <use href="#logo" x="218" y="148" width="84" height="84"/>
+        <g font-family="Space Grotesk,sans-serif" font-weight="600" text-anchor="middle">
+          <g fill="#0f1840" stroke-width="3"><circle cx="260" cy="50" r="30" stroke="#7dd3fc"/><circle cx="393" cy="147" r="30" stroke="#7dd3fc"/><circle cx="342" cy="303" r="30" stroke="#f9a8d4"/><circle cx="178" cy="303" r="30" stroke="#7dd3fc"/><circle cx="127" cy="147" r="30" stroke="#7dd3fc"/></g>
+          <g font-size="20" fill="#7dd3fc"><text x="260" y="57">1</text><text x="393" y="154">2</text><text x="342" y="310" fill="#f9a8d4">3</text><text x="178" y="310">4</text><text x="127" y="154">5</text></g>
+          <g font-size="15" fill="#eaf1ff"><text x="260" y="12">Comprar</text><text x="470" y="152">Usar</text><text x="342" y="362" fill="#f9a8d4">Reparar</text><text x="178" y="362">Segunda vida</text><text x="50" y="152">Reciclar</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="ods">
+      <div class="od"><b>ODS 5 · Igualdad de género</b><p>Mismo número de mujeres que de hombres en el equipo.</p></div>
+      <div class="od"><b>ODS 8 · Trabajo decente</b><p>Montaje, cableado y logística con Lantegi Batuak, y empleo inclusivo con Fundación ONCE.</p></div>
+      <div class="od"><b>ODS 12 · Consumo responsable</b><p>Compra a medida, segunda mano y reciclaje con gestor autorizado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="resenas" data-page="inicio">
+  <div class="wrap">
+    <div class="head">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <p class="lead">Reseñas de ejemplo: aquí irán las opiniones reales de Google.</p>
+    </div>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+<section class="band alt" data-page="inicio"><div class="wrap ctab">
+  <div><h2>¿Tu equipo no va como debería?</h2><p class="lead" style="margin-top:12px">Pide la recogida hoy y mañana lo estamos revisando. El diagnóstico es gratis y no pagas nada si no aceptas el presupuesto.</p></div>
+  <div class="cta"><a class="btn pri" href="#reserva"><svg class="ic"><use href="#i-truck"/></svg>Pedir recogida</a><a class="btn sec" href="#presupuesto">Calcular presupuesto</a></div>
+</div></section>
+
+<section class="band alt" id="equipo" data-page="nosotros">
+  <div class="wrap">
+    <div class="head">
+      <h2>El equipo</h2>
+      <p class="lead">Cuatro socios formados en sistemas y desarrollo, cada uno al frente de un área.</p>
+    </div>
+    <div class="team">
+      <article class="mem"><div class="av">AM</div><h3>Alexis Montenegro</h3><small>Dirección general y RRHH</small><p>Estrategia, coordinación de las áreas y relación con proveedores y colaboradores.</p></article>
+      <article class="mem"><div class="av">AB</div><h3>Abdelhakim Braidiz</h3><small>Logística y marketing</small><p>Rutas de recogida y entrega, almacén, imagen de marca y redes sociales.</p></article>
+      <article class="mem"><div class="av">GM</div><h3>Goizalde Martin</h3><small>Finanzas y compras</small><p>Contabilidad, precios, ayudas y negociación con proveedores.</p></article>
+      <article class="mem"><div class="av">RS</div><h3>Renan Soto</h3><small>Operaciones y soporte</small><p>Taller técnico, atención al cliente y reservas.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="contacto" data-page="contacto">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ven a vernos a Deusto</h2>
+      <p class="lead">Estamos en la avenida Lehendakari Aguirre, a pocos minutos del metro. Escríbenos y te respondemos en el día.</p>
+    </div>
+    <div class="contact">
+      <div>
+        <div class="info">
+          <div><svg class="ic"><use href="#i-pin"/></svg><span>Dirección</span><b>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</b></div>
+          <div><svg class="ic"><use href="#i-clock"/></svg><span>Horario</span><b>L–V 10:00–14:00 y 16:30–20:00<br>Sábados 10:00–14:00</b></div>
+          <div><svg class="ic"><use href="#i-phone"/></svg><span>Teléfono y WhatsApp</span><b>944 000 000</b></div>
+          <div><svg class="ic"><use href="#i-mail"/></svg><span>Correo</span><b>hola@doctorcpu.eus</b></div>
+        </div>
+        <div class="map">
+          <svg viewBox="0 0 600 380" role="img" aria-label="Mapa ilustrativo de Deusto con la avenida Lehendakari Aguirre, el metro y la ría">
+            <rect width="600" height="380" fill="#0c1536"/>
+            <g stroke="#17244f" stroke-width="7" stroke-linecap="round" fill="none"><path d="M0 60h600M0 300h330M120 0v280M250 0v240M380 0v170M500 0v130M40 0l90 260M560 0l-60 180"/></g>
+            <g stroke="#17244f" stroke-width="3" fill="none"><path d="M0 110h600M0 210h420M60 0v280M190 0v260M320 0v200M440 0v150"/></g>
+            <rect x="490" y="14" width="100" height="70" rx="10" fill="#123b3a" opacity=".7"/>
+            <path d="M600 200C520 230 450 250 380 290S250 360 170 380H340C390 350 440 320 500 300S570 280 600 275Z" fill="#163a7a"/>
+            <path d="M-10 170C150 150 330 130 610 70" stroke="#2c3f84" stroke-width="20" stroke-linecap="round" fill="none"/>
+            <g font-family="Inter,sans-serif" font-size="13" fill="#a7b5d8">
+              <text x="28" y="152" fill="#eaf1ff" font-weight="600" transform="rotate(-6 28 152)">Av. Lehendakari Aguirre</text>
+              <text x="470" y="330" fill="#bae6fd">Ría de Bilbao</text>
+              <text x="540" y="54" fill="#86efac" text-anchor="middle">Parque</text>
+              <text x="24" y="36" font-size="16" font-weight="600" fill="#eaf1ff">Deusto</text>
+            </g>
+            <g font-family="Inter,sans-serif" font-size="13" fill="#a7b5d8">
+              <g transform="translate(140,240)"><circle r="12" fill="#e30613"/><text y="4.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">M</text><text x="18" y="5">Metro Deusto</text></g>
+              <g transform="translate(470,170)"><circle r="12" fill="#e30613"/><text y="4.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">M</text><text x="-18" y="30" text-anchor="middle">Metro Sarriko</text></g>
+            </g>
+            <g transform="translate(300,100)">
+              <ellipse cx="0" cy="44" rx="15" ry="5" fill="#000" opacity=".4"/>
+              <path d="M0 44C-7 29-24 16-24 -2a24 24 0 0 1 48 0C24 16 7 29 0 44z" fill="#f9a8d4"/>
+              <circle cy="-2" r="13" fill="#0f1a3d"/>
+              <use href="#logo" x="-11" y="-13" width="22" height="22"/>
+              <rect x="32" y="-28" width="150" height="46" rx="10" fill="#eaf1ff"/>
+              <text x="107" y="-8" font-family="Space Grotesk,sans-serif" font-size="15" font-weight="700" fill="#0f1a3d" text-anchor="middle">Doctor CPU</text>
+              <text x="107" y="10" font-family="Inter,sans-serif" font-size="12" fill="#334155" text-anchor="middle">Lehendakari Aguirre 29</text>
+            </g>
+          </svg>
+          <a class="btn pri sm" href="https://www.google.com/maps/search/?api=1&amp;query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+        <p class="note">Mapa ilustrativo. Para llegar, usa el botón de Google Maps.</p>
+      </div>
+      <form class="panel" id="cf" novalidate style="display:grid;gap:14px">
+        <h3>Escríbenos</h3>
+        <div class="two">
+          <label for="c-name">Nombre y apellidos *<input id="c-name" autocomplete="name"><span class="fe"></span></label>
+          <label for="c-tel">Teléfono<input id="c-tel" type="tel" autocomplete="tel" placeholder="600 000 000"><span class="fe"></span></label>
+        </div>
+        <label for="c-mail">Correo electrónico *<input id="c-mail" type="email" autocomplete="email"><span class="fe"></span></label>
+        <div class="two">
+          <label for="c-subj">Asunto *<select id="c-subj"><option value="">Elige un asunto</option><option value="Consulta sobre una reparación">Consulta sobre una reparación</option><option value="Estado de mi reparación">Estado de mi reparación</option><option value="Reserva del taller">Reserva del taller</option><option value="Vender o reciclar un equipo">Vender o reciclar un equipo</option><option value="Otro">Otro</option></select><span class="fe"></span></label>
+          <label for="c-pref">Prefiero que me contactéis por<select id="c-pref"><option value="Correo">Correo</option><option value="Teléfono">Teléfono</option><option value="WhatsApp">WhatsApp</option></select></label>
+        </div>
+        <label for="c-msg">Mensaje *<textarea id="c-msg"></textarea><span class="fe"></span></label>
+        <label class="check" for="c-rgpd"><input type="checkbox" id="c-rgpd"><span>He leído y acepto la <a href="#privacidad">política de privacidad</a>. *</span></label>
+        <span class="fe" id="c-rgpd-e"></span>
+        <button class="btn pri" type="submit">Enviar mensaje</button>
+        <div class="ok" id="c-ok" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="faq" data-page="contacto">
+  <div class="wrap">
+    <div class="head"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq">
+      <details open><summary>¿Cuánto cuesta el diagnóstico?</summary><p>Nada. Revisamos el equipo gratis y te enviamos un presupuesto cerrado. Si no lo aceptas, te lo devolvemos sin coste (solo el transporte si pediste recogida).</p></details>
+      <details><summary>¿Hasta dónde hacéis recogidas a domicilio?</summary><p>Con nuestra furgoneta cubrimos Bilbao y alrededores. Para el resto de Bizkaia y fuera de ella enviamos un mensajero. Cada trayecto cuesta 9,90 €.</p></details>
+      <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>Mínimo 3 meses en cada reparación. Los productos nuevos que vendemos tienen 3 años de garantía y los de segunda mano, 1 año.</p></details>
+      <details><summary>¿Qué pasa con mis fotos y documentos?</summary><p>El técnico solo accede a lo necesario para la reparación, como marca el RGPD. Si el disco está dañado, intentamos recuperar los datos antes de tocar nada. Los equipos que reciclamos se borran de forma segura.</p></details>
+      <details><summary>¿Cuánto tarda una reparación?</summary><p>Lo habitual es entre 24 horas y 4 días, según la pieza. Con la opción urgente lo hacemos en 24–48 h si la pieza está en stock.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta (en tienda o al repartidor), en efectivo, por Bizum o, si eres empresa, por transferencia. Siempre al final y solo si has aceptado el presupuesto.</p></details>
+    </div>
+  </div>
+</section>
+<section class="band" id="aviso-legal-s" data-page="aviso-legal"><div class="wrap legal">
+  <h2>Aviso legal</h2>
+  <p class="note" style="margin:0">Texto de ejemplo para la web de demostración de Doctor CPU.</p>
+  <h3>Titular de la web</h3>
+  <p>Doctor CPU S.L. · NIF B00000000 (de ejemplo) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 944 000 000. Inscrita en el Registro Mercantil de Bizkaia (datos de ejemplo).</p>
+  <h3>Uso de la web</h3>
+  <p>Quien navega por esta web acepta usarla de buena fe. Los precios mostrados son orientativos: el precio final de cada reparación se confirma por escrito tras el diagnóstico gratuito.</p>
+  <h3>Propiedad intelectual</h3>
+  <p>El logotipo, los textos y las ilustraciones pertenecen a Doctor CPU. Las marcas de fabricantes citadas pertenecen a sus dueños y se nombran solo para indicar qué equipos reparamos.</p>
+</div></section>
+<section class="band" id="privacidad-s" data-page="privacidad"><div class="wrap legal">
+  <h2>Política de privacidad</h2>
+  <p class="note" style="margin:0">Texto de ejemplo, basado en el RGPD y la LO 3/2018.</p>
+  <h3>Responsable</h3><p>Doctor CPU S.L., Lehendakari Aguirre etorbidea 29, 48014 Bilbao. Contacto: hola@doctorcpu.eus.</p>
+  <h3>Para qué usamos tus datos</h3>
+  <ul><li>Gestionar tus solicitudes de reparación, la recogida y la entrega a domicilio.</li><li>Enviarte el presupuesto y avisarte del estado de tu equipo.</li><li>Emitir las facturas (TicketBAI) y atender la garantía.</li><li>Responder a tus consultas.</li></ul>
+  <h3>Base legal</h3><p>La ejecución del servicio que nos pides, tu consentimiento y el cumplimiento de obligaciones legales, como las fiscales ante la Hacienda Foral de Bizkaia.</p>
+  <h3>Los datos de tu dispositivo</h3><p>El técnico solo accede a lo necesario para la reparación. No copiamos ni revisamos tus archivos. Los equipos que se reciclan o se venden de segunda mano se borran de forma segura.</p>
+  <h3>Quién más los recibe</h3><p>Solo la Hacienda Foral cuando la ley lo exige y, si pides un envío fuera de nuestra zona, la empresa de mensajería. No vendemos ni cedemos tus datos.</p>
+  <h3>Tus derechos</h3><p>Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo a hola@doctorcpu.eus. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+</div></section>
+<section class="band" id="cookies-s" data-page="cookies"><div class="wrap legal">
+  <h2>Cookies y almacenamiento</h2>
+  <p>Esta web no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador lo necesario para que funcione:</p>
+  <ul><li><b style="color:var(--ink)">dcpu-cart</b>: los productos que has reservado en la tienda.</li><li><b style="color:var(--ink)">dcpu-orders</b>: los códigos de tus solicitudes de reparación, para que puedas seguirlas.</li><li><b style="color:var(--ink)">dcpu-cookies</b>: que ya has visto este aviso.</li></ul>
+  <p>Las tipografías se cargan desde Google Fonts. Puedes borrar todo lo guardado desde la configuración de tu navegador o con este botón.</p>
+  <div><button class="btn sec" type="button" id="wipe">Borrar mis datos guardados</button></div>
+</div></section>
+<section class="band" id="mas" data-page="mas">
+  <div class="wrap mas">
+    <h2>Más</h2>
+    <div class="panel inst"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>Instala la app de Doctor CPU</b><p id="instTxt">Tenla en tu pantalla de inicio y mira tu reparación con un toque.</p></div><button class="btn pri sm" type="button" id="instBtn" hidden>Instalar</button></div>
+    <div class="grp"><p>Idioma</p><div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="eu" aria-pressed="false">EU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+    <nav class="mlist" aria-label="Más opciones">
+      <a href="#nosotros"><svg class="ic"><use href="#i-shield"/></svg><span>Nosotros</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#contacto"><svg class="ic"><use href="#i-pin"/></svg><span>Contacto y ubicación</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#faq"><svg class="ic"><use href="#i-search"/></svg><span>Preguntas frecuentes</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#pago"><svg class="ic"><use href="#i-card"/></svg><span>Formas de pago</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#cookies"><svg class="ic"><use href="#i-doc"/></svg><span>Cookies y datos guardados</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#privacidad"><svg class="ic"><use href="#i-doc"/></svg><span>Privacidad</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a href="#aviso-legal"><svg class="ic"><use href="#i-doc"/></svg><span>Aviso legal</span><svg class="ic"><use href="#i-chev"/></svg></a>
+    </nav>
+    <div class="panel info" style="margin:0">
+      <div><svg class="ic"><use href="#i-pin"/></svg><span>Dirección</span><b>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</b></div>
+      <div><svg class="ic"><use href="#i-clock"/></svg><span>Horario</span><b>L–V 10:00–14:00 y 16:30–20:00<br>Sábados 10:00–14:00</b></div>
+      <div><svg class="ic"><use href="#i-phone"/></svg><span>Teléfono y WhatsApp</span><b>944 000 000</b></div>
+      <div><svg class="ic"><use href="#i-mail"/></svg><span>Correo</span><b>hola@doctorcpu.eus</b></div>
+    </div>
+    <p class="note" style="margin:0">Web de demostración: teléfono, correo, precios y reseñas son de ejemplo.</p>
+  </div>
+</section>
+</main>
+<nav class="tabbar" id="tabbar" aria-label="Navegación de la app">
+  <a href="#inicio" data-tab="inicio"><svg class="ic"><use href="#i-home"/></svg><span>Inicio</span></a>
+  <a href="#reparaciones" data-tab="reparaciones"><svg class="ic"><use href="#i-tool"/></svg><span>Reparar</span></a>
+  <a href="#seguimiento" data-tab="seguimiento"><svg class="ic"><use href="#i-search"/></svg><span>Seguir</span></a>
+  <a href="#tienda" data-tab="tienda"><svg class="ic"><use href="#i-cart"/></svg><span>Tienda</span></a>
+  <a href="#mas" data-tab="mas"><svg class="ic"><use href="#i-more"/></svg><span>Más</span></a>
+</nav>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Doctor CPU</a>
+        <p style="color:var(--mut);font-size:14.5px;margin-top:14px;max-width:36ch">Reparación y mantenimiento de software y hardware en Bilbao. Desde 2026.</p>
+      </div>
+      <div><h3>Servicios</h3><a href="#reparaciones">Reparaciones</a><a href="#reserva">Recogida a domicilio</a><a href="#tienda">Tienda</a></div>
+      <div><h3>Ayuda</h3><a href="#seguimiento">Seguir mi reparación</a><a href="#presupuesto">Calcular presupuesto</a><a href="#pago">Formas de pago</a><a href="#faq">Preguntas frecuentes</a></div>
+      <div><h3>Contacto</h3><span>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</span><span>944 000 000</span><span>hola@doctorcpu.eus</span><span>Instagram · Facebook · WhatsApp</span></div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Doctor CPU S.L. · <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <a href="#cookies">Cookies</a></span>
+      <span>Web de demostración: teléfono, correo, precios y reseñas son de ejemplo.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Mi reserva">
+  <div class="dh"><h3>Mi reserva</h3><button class="x" id="dClose" aria-label="Cerrar">✕</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="notif" id="notif" role="status" aria-live="polite"></div>
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button class="x" type="button" id="lbX" aria-label="Cerrar">✕</button></div>
+<div class="cookie" id="cookie" hidden role="region" aria-label="Aviso de almacenamiento"><span><b>Sin cookies de publicidad.</b> Solo guardamos en tu navegador tu reserva y tus solicitudes para que la web funcione. <a href="#cookies">Más información</a></span><div><button class="btn pri sm" type="button" id="cookieOk">Entendido</button></div></div>
+<button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script src="i18n.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => { const s = n.toFixed(2).replace('.00', ''); return (LANG === 'en' ? s : s.replace('.', ',')) + ' €'; };
+const ic = (id, st='') => `<svg class="ic" ${st}><use href="#${id}"/></svg>`;
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* idiomas */
+const DICT = window.I18N || {};
+let LANG = store.get('dcpu-lang', 'es'); if (!['es','eu','en'].includes(LANG)) LANG = 'es';
+const LOC = { es:'es-ES', eu:'eu', en:'en-GB' };
+const t = s => { if (LANG === 'es') return s; const e = DICT[s]; return e ? e[LANG === 'eu' ? 0 : 1] : s; };
+const F = {
+  pickup:{ es:(w,s)=>`Recogida programada el ${w}, entre las ${s}. Te avisaremos por SMS 30 minutos antes.`, eu:(w,s)=>`Jasotzea: ${w}, ${s} bitartean. SMS bat bidaliko dizugu 30 minutu lehenago.`, en:(w,s)=>`Pickup booked for ${w}, between ${s}. We'll text you 30 minutes before.` },
+  n1042:{ es:d=>`La pantalla nueva ya ha llegado y la estamos montando. Entrega prevista el ${d}, entre las 16:30 y las 18:30.`, eu:d=>`Pantaila berria iritsi da eta muntatzen ari gara. Aurreikusitako entrega: ${d}, 16:30 eta 18:30 artean.`, en:d=>`The new screen has arrived and we're fitting it. Expected delivery: ${d}, between 16:30 and 18:30.` },
+  resOk:{ es:n=>`Reserva ${n} confirmada`, eu:n=>`${n} erreserba baieztatuta`, en:n=>`Reservation ${n} confirmed` },
+  stars:{ es:n=>`${n} de 5 estrellas`, eu:n=>`${n} izar 5etik`, en:n=>`${n} out of 5 stars` },
+  thanks:{ es:(n,p)=>[`Gracias, ${n}.`,`Te responderíamos por ${p} en el día. Web de demostración: el mensaje no se ha enviado a nadie.`], eu:(n,p)=>[`Eskerrik asko, ${n}.`,`Egun berean erantzungo genizuke (${p}). Erakusketa-webgunea da: mezua ez zaio inori bidali.`], en:(n,p)=>[`Thank you, ${n}.`,`We would reply by ${p} the same day. This is a demo website: the message has not been sent to anyone.`] },
+  open:{ es:h=>`Abierto ahora · cierra a las ${h}`, eu:h=>`Orain irekita · ${h}etan ixten dugu`, en:h=>`Open now · closes at ${h}` },
+  today:{ es:h=>`Cerrado ahora · abrimos hoy a las ${h}`, eu:h=>`Orain itxita · gaur ${h}etan irekiko dugu`, en:h=>`Closed now · opens today at ${h}` },
+  tom:{ es:h=>`Cerrado ahora · abrimos mañana a las ${h}`, eu:h=>`Orain itxita · bihar ${h}etan irekiko dugu`, en:h=>`Closed now · opens tomorrow at ${h}` },
+  on:{ es:(d,h)=>`Cerrado ahora · abrimos el ${d} a las ${h}`, eu:(d,h)=>`Orain itxita · irekiera: ${d}, ${h}`, en:(d,h)=>`Closed now · opens ${d} at ${h}` },
+  free:{ es:n=>`${n} libres`, eu:n=>`${n} libre`, en:n=>`${n} free` },
+  appt:{ es:(d,h)=>`Cita en tienda el ${d} a las ${h}. Trae tu equipo y este código a Lehendakari Aguirre 29.`, eu:(d,h)=>`Hitzordua dendan: ${d}, ${h}etan. Ekarri zure gailua eta kode hau Lehendakari Agirre 29ra.`, en:(d,h)=>`Shop appointment on ${d} at ${h}. Bring your device and this code to Lehendakari Aguirre 29.` },
+  alert:{ es:(v,c,s)=>`Tu ${v} (${c}) ha cambiado de estado: ${s}.`, eu:(v,c,s)=>`Zure ${v} (${c}) gailuaren egoera berria: ${s}.`, en:(v,c,s)=>`Your ${v} (${c}) has a new status: ${s}.` },
+  mailSub:{ es:c=>`Novedades de tu reparación ${c}`, eu:c=>`${c} konponketaren berriak`, en:c=>`Update on your repair ${c}` },
+  nph:{ es:n=>`${n} foto${n > 1 ? 's' : ''}`, eu:n=>`${n} argazki`, en:n=>`${n} photo${n > 1 ? 's' : ''}` },
+  payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
+};
+const f = (k, ...a) => F[k][LANG](...a);
+const EUW = ['igandea','astelehena','asteartea','asteazkena','osteguna','ostirala','larunbata'], EUWS = ['ig.','al.','ar.','az.','og.','or.','lr.'];
+const EUM = ['urtarrilak','otsailak','martxoak','apirilak','maiatzak','ekainak','uztailak','abuztuak','irailak','urriak','azaroak','abenduak'], EUMS = ['urt.','ots.','mar.','api.','mai.','eka.','uzt.','abu.','ira.','urr.','aza.','abe.'];
+const fdate = (d, long) => {
+  if (LANG === 'eu') return long ? `${EUW[d.getDay()]}, ${EUM[d.getMonth()]} ${d.getDate()}` : `${EUWS[d.getDay()]} ${EUMS[d.getMonth()]} ${d.getDate()}`;
+  return d.toLocaleDateString(LOC[LANG], long ? { weekday:'long', day:'numeric', month:'long' } : { weekday:'short', day:'numeric', month:'short' });
+};
+const ORIG = new WeakMap();
+const walk = root => {
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest('script,style') ? 1 : 2 });
+  let n;
+  while ((n = tw.nextNode())) {
+    let o = ORIG.get(n); if (o === undefined) { o = n.nodeValue; ORIG.set(n, o); }
+    const k = o.replace(/\s+/g, ' ').trim(); if (!k) continue;
+    const m = o.match(/^(\s*)[\s\S]*?(\s*)$/);
+    n.nodeValue = m[1] + t(k) + m[2];
+  }
+  root.querySelectorAll('[placeholder],[aria-label]').forEach(el => ['placeholder','aria-label'].forEach(a => {
+    if (!el.hasAttribute(a)) return;
+    if (!el.hasAttribute('data-o-' + a)) el.setAttribute('data-o-' + a, el.getAttribute(a));
+    el.setAttribute(a, t(el.getAttribute('data-o-' + a)));
+  }));
+};
+
+let toastT;
+const toast = m => { const x = $('#toast'); x.textContent = m; x.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => x.classList.remove('show'), 2600); };
+
+/* menú */
+const burger = $('#burger'), menu = $('#menu');
+burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o)); });
+menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+/* datos de reparaciones */
+const DEVS = [['portatil','Portátil','i-lap'],['sobremesa','Sobremesa','i-desk'],['movil','Móvil','i-mob'],['tablet','Tablet','i-tab'],['consola','Consola','i-pad']];
+const PROBS = [
+  ['pantalla','Pantalla rota o sin imagen',{portatil:[89,189],movil:[59,219],tablet:[69,169],consola:[59,129]},'2–4 días'],
+  ['bateria','La batería no dura',{portatil:[59,119],movil:[39,89],tablet:[49,99],consola:[39,69]},'1–2 días'],
+  ['lento','Va lento o tiene virus',{portatil:[39,59],sobremesa:[39,59],movil:[29,45],tablet:[29,45]},'24–48 h'],
+  ['noenc','No enciende',{portatil:[45,160],sobremesa:[45,180],movil:[45,140],tablet:[45,140],consola:[50,150]},'3–5 días'],
+  ['ssd','Mejora: SSD y memoria RAM',{portatil:[69,149],sobremesa:[69,169]},'24 h'],
+  ['datos','Recuperar datos borrados o de un disco dañado',{portatil:[79,249],sobremesa:[79,249],movil:[89,299],tablet:[89,299]},'3–7 días'],
+  ['conector','Conector de carga o puertos',{portatil:[49,99],movil:[35,69],tablet:[39,79],consola:[49,89]},'1–3 días'],
+  ['limpieza','Se calienta o hace ruido: limpieza y pasta térmica',{portatil:[35,49],sobremesa:[35,49],consola:[39,55]},'24 h'],
+  ['so','Instalar Windows o Linux y programas',{portatil:[39,49],sobremesa:[39,49]},'24 h']
+];
+const devName = k => t(DEVS.find(d => d[0] === k)[1]);
+const probOf = k => PROBS.find(p => p[0] === k);
+const probName = k => t(probOf(k)[1]);
+const probsFor = d => PROBS.filter(p => p[2][d]);
+const range = (d, p, urg) => { const r = probOf(p)[2][d]; const k = urg ? 1.25 : 1; return [Math.round(r[0]*k), Math.round(r[1]*k)]; };
+
+/* calculadora */
+let cDev = 'portatil';
+const devBox = $('#devs'), cProb = $('#c-prob');
+const fillProbs = (sel, d, keep) => { const opts = probsFor(d); sel.innerHTML = opts.map(p => `<option value="${p[0]}">${esc(t(p[1]))}</option>`).join(''); if (keep && opts.some(p => p[0] === keep)) sel.value = keep; };
+const drawDevs = () => { devBox.innerHTML = DEVS.map(d => `<button type="button" class="dev" data-d="${d[0]}" aria-pressed="${d[0]===cDev}">${ic(d[2])}${esc(t(d[1]))}</button>`).join(''); };
+const calc = () => {
+  const p = cProb.value, urg = $('#c-urg').checked, pick = $('#c-pick').checked, del = $('#c-deliv').checked;
+  const [a, b] = range(cDev, p, urg); const tr = (pick ? 9.9 : 0) + (del ? 9.9 : 0);
+  $('#r-dev').textContent = devName(cDev);
+  $('#r-prob').textContent = probName(p);
+  $('#r-price').innerHTML = `${a}–${b} €${tr ? `<small> + ${eur(tr)}</small>` : ''}`;
+  $('#r-time').textContent = t(urg ? '24–48 h' : probOf(p)[3]);
+  $('#r-trans').textContent = t(pick && del ? 'Recogida y entrega' : pick ? 'Recogida en casa' : del ? 'Entrega en casa' : 'En tienda');
+};
+devBox.addEventListener('click', e => { const b = e.target.closest('.dev'); if (!b) return; cDev = b.dataset.d; drawDevs(); fillProbs(cProb, cDev, cProb.value); calc(); });
+['#c-prob','#c-urg','#c-pick','#c-deliv'].forEach(s => $(s).addEventListener('change', calc));
+
+/* reserva en 3 pasos */
+const bDev = $('#b-dev'), bProb = $('#b-prob');
+const fillDevs = () => { const v = bDev.value || 'portatil'; bDev.innerHTML = DEVS.map(d => `<option value="${d[0]}">${esc(t(d[1]))}</option>`).join(''); bDev.value = v; };
+const dateIn = $('#b-date');
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1); if (tomorrow.getDay() === 0) tomorrow.setDate(tomorrow.getDate() + 1);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+dateIn.min = iso(tomorrow); dateIn.value = iso(tomorrow);
+/* cita en tienda: calendario */
+const WDS = { es:['dom','lun','mar','mié','jue','vie','sáb'], en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] };
+const MSS = { es:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'], en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] };
+const wdS = d => LANG === 'eu' ? EUWS[d.getDay()] : WDS[LANG][d.getDay()];
+const mS = d => LANG === 'eu' ? EUMS[d.getMonth()] : MSS[LANG][d.getMonth()];
+const SLOTS = wd => wd === 0 ? [] : ['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30'].concat(wd === 6 ? [] : ['16:30','17:00','17:30','18:00','18:30','19:00','19:30']);
+const busy = (d, h) => { if (store.get('dcpu-slots', []).includes(d + ' ' + h)) return true; let x = 7; for (const c of d + h) x = (x * 31 + c.charCodeAt(0)) % 9973; return x % 100 < 38; };
+const todayK = iso(new Date());
+const DAYS = (() => {
+  const res = [], now = new Date(), nowM = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; res.length < 10 && i < 20; i++) {
+    const d = new Date(now); d.setDate(now.getDate() + i); d.setHours(12, 0, 0, 0);
+    const sl = SLOTS(d.getDay()).filter(h => { if (i) return true; const [a, b] = h.split(':').map(Number); return a * 60 + b > nowM + 60; });
+    if (sl.length) res.push({ k: iso(d), d, sl });
+  }
+  return res;
+})();
+let appt = null, apptDay = DAYS[0] ? DAYS[0].k : null;
+const drawCal = () => {
+  $('#days').innerHTML = DAYS.map(x => { const free = x.sl.filter(h => !busy(x.k, h)).length; return `<button type="button" class="day" data-day="${x.k}" aria-pressed="${x.k === apptDay}"><small>${esc(x.k === todayK ? t('Hoy') : wdS(x.d))}</small><b>${x.d.getDate()}</b><small>${esc(mS(x.d))}</small><em class="${free ? '' : 'full'}">${esc(free ? f('free', free) : t('Completo'))}</em></button>`; }).join('');
+  const dd = DAYS.find(x => x.k === apptDay);
+  $('#slots').innerHTML = dd ? dd.sl.map(h => { const b = busy(dd.k, h); const sel = !!appt && appt.d === dd.k && appt.h === h; return `<button type="button" class="slot" data-h="${h}" ${b ? 'disabled' : ''} aria-pressed="${sel}">${h}</button>`; }).join('') : '';
+  $('#apptSel').textContent = appt ? fdate(new Date(appt.d + 'T12:00'), true) + ' · ' + appt.h : '';
+};
+$('#days').addEventListener('click', e => { const b = e.target.closest('[data-day]'); if (!b) return; apptDay = b.dataset.day; drawCal(); });
+$('#slots').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b || b.disabled) return; appt = { d: apptDay, h: b.dataset.h }; $('#e1').textContent = ''; drawCal(); sum(); });
+$('#dPrev').addEventListener('click', () => $('#days').scrollBy({ left: -280, behavior: 'smooth' }));
+$('#dNext').addEventListener('click', () => $('#days').scrollBy({ left: 280, behavior: 'smooth' }));
+$('#days').addEventListener('keydown', e => { if (e.key === 'ArrowRight') $('#days').scrollBy({ left: 92 }); if (e.key === 'ArrowLeft') $('#days').scrollBy({ left: -92 }); });
+const maskTel = s => { const d = s.replace(/\D/g, ''); return d ? d[0] + '•• ••• •' + d.slice(-2) : ''; };
+const maskMail = s => { const p = s.split('@'); return p[0] && p[1] ? p[0][0] + '•••@' + p[1] : ''; };
+let step = 0;
+const val = n => document.querySelector(`input[name=${n}]:checked`).value;
+const sum = () => {
+  const p = bProb.value, d = bDev.value, tin = val('in') === 'casa', tout = val('out') === 'casa';
+  const [a, b] = range(d, p, false); const tr = (tin ? 9.9 : 0) + (tout ? 9.9 : 0);
+  $('#s-dev').textContent = devName(d) + ($('#b-model').value.trim() ? ' · ' + $('#b-model').value.trim() : '');
+  $('#s-prob').textContent = probName(p);
+  $('#s-in').textContent = t(tin ? 'Recogida a domicilio' : 'Lo llevo a la tienda');
+  $('#s-out').textContent = t(tout ? 'Entrega a domicilio' : 'Recogida en tienda');
+  $('#s-tr').textContent = eur(tr);
+  $('#s-price').textContent = `${a}–${b} €`;
+  $('#addrBox').style.display = tin ? 'grid' : 'none';
+  $('#apptBox').style.display = tin ? 'none' : 'grid';
+  $('#s-when').textContent = tin ? (dateIn.value ? fdate(new Date(dateIn.value + 'T12:00'), false) + ' · ' + $('#b-slot').value : '—') : (appt ? fdate(new Date(appt.d + 'T12:00'), false) + ' · ' + appt.h : '—');
+};
+bDev.addEventListener('change', () => { fillProbs(bProb, bDev.value, bProb.value); sum(); });
+$('#bk').addEventListener('input', sum); $('#bk').addEventListener('change', sum);
+const show = n => {
+  step = n;
+  document.querySelectorAll('#bk .fs').forEach(x => x.classList.toggle('on', +x.dataset.s === n));
+  document.querySelectorAll('#stp li').forEach((l, i) => { l.className = i === n ? 'on' : i < n ? 'done' : ''; });
+  $('#bk-prev').style.visibility = n ? 'visible' : 'hidden';
+  $('#bk-next').textContent = t(n === 2 ? 'Confirmar solicitud' : 'Continuar');
+};
+const fail = (id, m, el) => { $(id).textContent = t(m); if (el) { el.classList.add('bad'); el.focus(); } return false; };
+const clearErr = () => { document.querySelectorAll('#bk .bad, #cf .bad').forEach(x => x.classList.remove('bad')); document.querySelectorAll('.fe').forEach(x => x.textContent = ''); };
+const check = n => {
+  clearErr();
+  if (n === 0) {
+    if (!$('#b-model').value.trim()) return fail('#e0', 'Indica la marca y el modelo (aunque sea aproximado).', $('#b-model'));
+    if ($('#b-desc').value.trim().length < 10) return fail('#e0', 'Cuéntanos un poco más qué le pasa (mínimo 10 caracteres).', $('#b-desc'));
+  }
+  if (n === 1 && val('in') === 'tienda' && !appt) return fail('#e1', 'Elige un día y una hora para tu cita en tienda.');
+  if (n === 1 && val('in') === 'casa') {
+    if (!$('#b-addr').value.trim()) return fail('#e1', 'Escribe la dirección de recogida.', $('#b-addr'));
+    if (!/^48\d{3}$/.test($('#b-cp').value.trim())) return fail('#e1', 'Recogemos en Bizkaia: el código postal empieza por 48.', $('#b-cp'));
+    if (!dateIn.value || dateIn.value < dateIn.min) return fail('#e1', 'Elige un día a partir de mañana.', dateIn);
+    if (new Date(dateIn.value + 'T12:00').getDay() === 0) return fail('#e1', 'Los domingos no hacemos recogidas. Elige otro día.', dateIn);
+  }
+  if (n === 2) {
+    if ($('#b-name').value.trim().length < 3) return fail('#e2', 'Escribe tu nombre y apellidos.', $('#b-name'));
+    if (!/^[6789]\d{8}$/.test($('#b-tel').value.replace(/[\s.-]/g, ''))) return fail('#e2', 'Escribe un teléfono de 9 cifras.', $('#b-tel'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#b-mail').value.trim())) return fail('#e2', 'Revisa el correo electrónico.', $('#b-mail'));
+    if (!$('#b-rgpd').checked) return fail('#e2', 'Necesitamos que aceptes la política de privacidad.', $('#b-rgpd'));
+  }
+  return true;
+};
+let lastCode = null;
+const okText = () => { const o = ORD[lastCode]; if (o) $('#bk-txt').textContent = noteOf(o) + ' ' + t('Recibirás el presupuesto tras el diagnóstico gratuito.'); };
+$('#bk-prev').addEventListener('click', () => show(step - 1));
+$('#bk').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!check(step)) return;
+  if (step < 2) { show(step + 1); return; }
+  const code = 'DC-26-' + (2000 + Math.floor(Math.random() * 7000));
+  const tin = val('in') === 'casa', tout = val('out') === 'casa';
+  const alerts = { sms: $('#b-a1').checked, mail: $('#b-a2').checked };
+  const o = { dev: bDev.value, model: $('#b-model').value.trim(), pk: bProb.value, cur: 0, tin, tout, pay: val('pay'), pick: tin ? { d: dateIn.value, s: $('#b-slot').value } : null, appt: tin ? null : appt, note: 'Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.', dates: [0], alerts, sms: maskTel($('#b-tel').value), mail: maskMail($('#b-mail').value.trim()), log: ['sms','mail'].filter(c => alerts[c]).map(c => ({ ch: c, ts: Date.now(), st: 0, k: STEPS[0] })), photos: photos.slice() };
+  if (!tin && appt) { const tk = store.get('dcpu-slots', []); tk.push(appt.d + ' ' + appt.h); store.set('dcpu-slots', tk); }
+  const mine = store.get('dcpu-orders', {}); mine[code] = o; store.set('dcpu-orders', mine); ORD[code] = o; lastCode = code;
+  document.querySelectorAll('#bk .fs, #stp, .nav2').forEach(x => x.style.display = 'none');
+  $('#bk-code').textContent = code; okText();
+  $('#bk-ok').classList.add('show');
+  drawMine();
+});
+$('#bk-track').addEventListener('click', () => { if (lastCode) { track(lastCode); go('seguimiento'); } });
+$('#bk-new').addEventListener('click', () => {
+  $('#bk').reset(); dateIn.value = dateIn.min; fillDevs(); bDev.value = 'portatil'; fillProbs(bProb, 'portatil');
+  document.querySelectorAll('#bk .fs, .nav2').forEach(x => x.style.display = ''); $('#stp').style.display = '';
+  $('#bk-ok').classList.remove('show'); lastCode = null; appt = null; photos = []; drawThumbs(); drawCal(); show(0); sum();
+});
+$('#r-go').addEventListener('click', () => {
+  bDev.value = cDev; fillProbs(bProb, cDev, cProb.value);
+  $('#b-in2').checked = $('#c-pick').checked; $('#b-in1').checked = !$('#c-pick').checked;
+  $('#b-out2').checked = $('#c-deliv').checked; $('#b-out1').checked = !$('#c-deliv').checked;
+  sum(); show(0); go('reserva'); setTimeout(() => $('#b-model').focus({ preventScroll: true }), 500);
+});
+
+/* fotos del equipo */
+let photos = [];
+const MAXPH = 4;
+const shrink = file => new Promise((ok, ko) => {
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => { const k = Math.min(1, 560 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.7)); };
+  img.onerror = () => { URL.revokeObjectURL(url); ko(); };
+  img.src = url;
+});
+const drawThumbs = () => {
+  $('#thumbs').innerHTML = photos.map((src, i) => `<div class="th"><img src="${src}" alt="${esc(t('Foto del equipo'))} ${i + 1}" data-big="${i}"><button type="button" data-rm="${i}" aria-label="${esc(t('Quitar foto'))}">✕</button></div>`).join('');
+  $('#drop').style.display = photos.length >= MAXPH ? 'none' : '';
+  $('#s-ph').textContent = photos.length ? f('nph', photos.length) : t('Sin fotos');
+};
+const addFiles = async files => {
+  $('#ephoto').textContent = '';
+  for (const fl of files) {
+    if (!/^image\//.test(fl.type)) { $('#ephoto').textContent = t('Solo se pueden subir imágenes.'); continue; }
+    if (photos.length >= MAXPH) { $('#ephoto').textContent = t('Máximo 4 fotos.'); break; }
+    try { photos.push(await shrink(fl)); } catch (e) { $('#ephoto').textContent = t('Solo se pueden subir imágenes.'); }
+  }
+  drawThumbs();
+};
+$('#b-photos').addEventListener('change', e => { addFiles([...e.target.files]); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles([...e.dataTransfer.files]));
+const openLb = src => { $('#lbImg').src = src; $('#lb').hidden = false; $('#lbX').focus(); };
+const closeLb = () => { $('#lb').hidden = true; $('#lbImg').src = ''; };
+$('#thumbs').addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) { photos.splice(+r.dataset.rm, 1); drawThumbs(); return; } const b = e.target.closest('[data-big]'); if (b) openLb(b.src); });
+$('#lb').addEventListener('click', e => { if (e.target.id !== 'lbImg') closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#lb').hidden) closeLb(); });
+
+/* seguimiento */
+const STEPS = ['Solicitud recibida','Equipo recogido','Diagnóstico gratuito','Presupuesto','En reparación','Control de calidad','Listo para entregar','Entregado'];
+const PEND = 'Presupuesto: pendiente de tu respuesta';
+const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return fdate(d, false); };
+const ORD = {
+  'DC-26-1042': { dev:'portatil', model:'HP 15s', issue:'Pantalla rota', cur:4, tech:'Renan', how:'Recogida y entrega a domicilio', pay:'Tarjeta al repartidor', total:'149 € (129 € + 19,80 € de transporte)', dates:[-5,-5,-4,-4,-3], fn:'n1042' },
+  'DC-26-1043': { model:'iPhone 12', issue:'La batería no dura', cur:3, pending:true, tech:'Renan', how:'Entregado en tienda · recogida en tienda', pay:'Bizum', dates:[-2,-2,-1], quote:[['Diagnóstico',0],['Batería nueva de calidad original',69],['Mano de obra',20],['Total con IVA',89]], note:'Tu presupuesto está listo. Acéptalo y lo tendrás reparado en 24 horas.' },
+  'DC-26-1044': { model:'PlayStation 5', issue:'Se calienta o hace ruido', cur:6, tech:'Renan', how:'Recogida y entrega a domicilio', pay:'Efectivo a la entrega', total:'64,80 € (45 € + 19,80 € de transporte)', dates:[-6,-6,-5,-5,-4,-2,-1], note:'Tu consola va en la furgoneta. Llegará hoy entre las 18:30 y las 20:00. Puedes pagar en efectivo o con tarjeta al repartidor.' }
+};
+const dAt = (off, h) => { const d = new Date(); d.setDate(d.getDate() + off); d.setHours(h, (h * 7) % 60, 0, 0); return +d; };
+Object.entries(ORD).forEach(([c, o]) => {
+  o.alerts = { sms: true, mail: c === 'DC-26-1042' }; o.sms = '6•• ••• •' + c.slice(-2); o.mail = 'c•••@correo.com'; o.log = [];
+  for (let i = 0; i <= o.cur; i++) { const k = i === 3 && o.pending ? PEND : STEPS[i]; const ts = dAt(o.dates[i] ?? 0, 9 + i); o.log.push({ ch:'sms', ts, st:i, k }); if (o.alerts.mail) o.log.push({ ch:'mail', ts: ts + 60000, st:i, k }); }
+});
+Object.assign(ORD, store.get('dcpu-orders', {}));
+const devOf = o => o.device ? o.device : ((o.dev ? devName(o.dev) + ' ' : '') + (o.model || '')).trim();
+const issueOf = o => o.pk ? probName(o.pk) : t(o.issue || '');
+const howOf = o => o.how ? t(o.how) : [t(o.tin ? 'Recogida a domicilio' : 'Entrega en tienda'), t(o.tout ? 'devolución a domicilio' : 'recogida en tienda')].join(' · ');
+const noteOf = o => {
+  if (o.fn === 'n1042') return f('n1042', day(2));
+  if (o.pick) return f('pickup', fdate(new Date(o.pick.d + 'T12:00'), true), o.pick.s);
+  if (o.appt) return f('appt', fdate(new Date(o.appt.d + 'T12:00'), true), o.appt.h);
+  return t(o.note || '');
+};
+const totalOf = o => typeof o.total === 'number' ? (o.total ? f('payAt', eur(o.total)) : eur(0)) : t(o.total || 'Tras el diagnóstico');
+const hhmm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+const saveOrder = code => { const m = store.get('dcpu-orders', {}); if (m[code]) { m[code] = ORD[code]; store.set('dcpu-orders', m); } };
+let notifT;
+const popup = (ch, o, code, k) => {
+  const n = $('#notif');
+  n.innerHTML = `<div class="nh"><svg aria-hidden="true"><use href="#logo"/></svg><span>${esc(ch === 'sms' ? t('Mensajes') : t('Correo'))} · ${esc(t('ahora'))}</span></div><b>${esc(ch === 'sms' ? 'Doctor CPU' : f('mailSub', code))}</b><p>${esc(f('alert', devOf(o), code, t(k)))}</p>`;
+  n.classList.add('show'); clearTimeout(notifT); notifT = setTimeout(() => n.classList.remove('show'), 6000);
+};
+$('#notif').addEventListener('click', () => $('#notif').classList.remove('show'));
+const notify = (o, code) => {
+  const k = o.cur === 3 && o.pending ? PEND : STEPS[o.cur];
+  const chs = ['sms','mail'].filter(c => o.alerts && o.alerts[c]);
+  if (!chs.length) { toast(t('Estado actualizado. Activa los avisos para enterarte al momento.')); return; }
+  o.log = o.log || [];
+  chs.forEach(c => o.log.push({ ch: c, ts: Date.now(), st: o.cur, k }));
+  popup(chs[0], o, code, k);
+};
+const NOTE = { 2:'Estamos haciendo el diagnóstico gratuito de tu equipo.', 4:'Estamos reparando tu equipo.', 5:'Tu equipo está pasando el control de calidad.', 7:'Entregado. Gracias por confiar en Doctor CPU: tu garantía de 3 meses empieza hoy.' };
+const advance = (o, code) => {
+  if (o.cur >= 7 || o.pending) return;
+  o.cur++; (o.dates = o.dates || [0]).push(0); o.fn = null; o.pick = null; o.appt = null; if (o.cur >= 2 && !o.tech) o.tech = 'Renan';
+  const shop = o.tin === false || /Entregado en tienda/.test(o.how || '');
+  if (o.cur === 1) o.note = shop ? 'Hemos recibido tu equipo en la tienda. Empezamos con el diagnóstico gratuito.' : 'Hemos recogido tu equipo. Empezamos con el diagnóstico gratuito.';
+  else if (o.cur === 3) {
+    let p = 60; try { const [a, b] = range(o.dev || 'portatil', o.pk || 'lento', false); p = Math.round((a + b) / 2); } catch (e) {}
+    const lab = Math.round(p * 0.3);
+    o.quote = [['Diagnóstico', 0], ['Piezas y material', p - lab], ['Mano de obra', lab], ['Total con IVA', p]];
+    o.pending = true; o.note = 'Tu presupuesto está listo. Revísalo y acéptalo para que empecemos la reparación.';
+  }
+  else if (o.cur === 6) o.note = (o.tout || /domicilio/.test(o.how || '')) ? 'Tu equipo está listo y saldrá en el próximo reparto a domicilio.' : 'Tu equipo está listo. Puedes pasar a recogerlo por la tienda.';
+  else o.note = NOTE[o.cur];
+  notify(o, code); saveOrder(code); track(code);
+};
+const out = $('#t-out');
+let curCode = null;
+const track = raw => {
+  const code = raw.trim().toUpperCase().replace(/\s+/g, '');
+  curCode = code;
+  $('#t-code').value = code; $('#t-err').textContent = '';
+  const o = ORD[code];
+  if (!o) { out.innerHTML = `<div class="empty"><h3>${esc(t('No encontramos ese código'))}</h3><p>${esc(t('Revisa que tenga el formato DC-26-0000. Si acabas de pedir la reparación en otro dispositivo, llámanos al 944 000 000.'))}</p></div>`; return; }
+  const dates = o.dates || [0];
+  const li = STEPS.map((s, i) => {
+    const cls = i < o.cur ? 'd' : i === o.cur ? 'n' : '';
+    const when = i <= o.cur ? (dates[i] !== undefined ? day(dates[i]) : t('hoy')) : '';
+    const label = i === 3 && o.pending ? PEND : i === 3 && o.declined ? 'Presupuesto rechazado' : s;
+    return `<li class="${cls}"><i>${i < o.cur ? ic('i-check') : ''}</i><span>${esc(t(label))}</span><time>${esc(when)}</time></li>`;
+  }).join('');
+  const q = o.pending ? `<table class="qtab">${o.quote.map(r => `<tr><td>${esc(t(r[0]))}</td><td>${esc(typeof r[1] === 'number' ? eur(r[1]) : r[1])}</td></tr>`).join('')}</table>
+    <div class="cta" style="margin-top:14px"><button class="btn pri" data-act="ok">${esc(t('Aceptar presupuesto'))}</button><button class="btn sec" data-act="no">${esc(t('Rechazar'))}</button></div>` : '';
+  const al = o.alerts || {}; const logs = []; (o.log || []).forEach(l => { const last = logs[logs.length - 1]; if (last && last.k === l.k && Math.abs(last.ts - l.ts) < 120000) { if (!last.chs.includes(l.ch)) last.chs.push(l.ch); } else logs.push({ ts: l.ts, k: l.k, chs: [l.ch] }); }); logs.reverse(); logs.splice(6);
+  const logHtml = logs.length ? `<ol class="alog">${logs.map(l => { const d = new Date(l.ts); return `<li>${ic(l.chs[0] === 'sms' ? 'i-mob' : 'i-mail')}<span><b>${esc(l.chs.map(c => c === 'sms' ? 'SMS' : t('Correo')).join(' + '))}</b> · ${esc(fdate(d, false) + ' ' + hhmm(d))}<br>${esc(t(l.k))}</span></li>`; }).join('')}</ol>` : `<p class="note" style="margin:0">${esc(t('Todavía no te hemos enviado ningún aviso.'))}</p>`;
+  out.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>${esc(devOf(o))}</h3><span class="chip">${esc(code)}</span></div>
+    <p style="color:var(--mut);margin-top:4px">${esc(issueOf(o))}</p>
+    <ol class="tl">${li}</ol>
+    <div class="msg">${esc(noteOf(o))}</div>${q}
+    ${o.photos && o.photos.length ? `<div class="alerts" style="border:0;margin:0;padding-top:14px"><h4>${esc(t('Fotos que nos enviaste'))}</h4><div class="thumbs">${o.photos.map((src, i) => `<div class="th"><img src="${src}" alt="${esc(t('Foto del equipo'))} ${i + 1}" data-big="1"></div>`).join('')}</div><p class="note" style="margin:0">${esc(t('El técnico las revisa antes del diagnóstico.'))}</p></div>` : ''}
+    <div class="meta"><div>${esc(t('Técnico'))}<b>${esc(o.tech || t('Asignando…'))}</b></div><div>${esc(t('Transporte'))}<b>${esc(howOf(o))}</b></div><div>${esc(t('Forma de pago'))}<b>${esc(t(o.pay))}</b></div><div>${esc(t('Importe'))}<b>${esc(totalOf(o))}</b></div></div>
+    <div class="alerts"><h4>${esc(t('Avisos de esta reparación'))}</h4><p style="color:var(--mut);font-size:14.5px">${esc(t('Te avisamos en cuanto cambie el estado de tu equipo.'))}</p>
+    <div class="atog"><label class="opt" for="al-sms"><span><input type="checkbox" id="al-sms" data-al="sms" ${al.sms ? 'checked' : ''}>SMS</span><em>${esc(o.sms || '')}</em></label><label class="opt" for="al-mail"><span><input type="checkbox" id="al-mail" data-al="mail" ${al.mail ? 'checked' : ''}>${esc(t('Correo electrónico'))}</span><em>${esc(o.mail || '')}</em></label></div>
+    <p style="font-weight:600;font-size:15px;margin-top:4px">${esc(t('Historial de avisos'))}</p>${logHtml}
+    ${o.cur < 7 && !o.pending ? `<div><button class="btn sec sm" type="button" data-act="next">${esc(t('Demo: avanzar al siguiente estado'))}</button></div>` : ''}
+    <p class="note" style="margin:0">${esc(t('Botón de demostración: simula que el técnico actualiza la reparación. No se envía ningún SMS ni correo real.'))}</p></div>`;
+  out.querySelectorAll('[data-big]').forEach(im => im.addEventListener('click', () => openLb(im.src)));
+  out.querySelectorAll('[data-al]').forEach(c => c.addEventListener('change', () => { o.alerts = Object.assign({}, o.alerts, { [c.dataset.al]: c.checked }); saveOrder(code); toast(t('Avisos actualizados')); }));
+  out.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.act;
+    if (a === 'next') { advance(o, code); return; }
+    o.dates = o.dates || [0];
+    if (a === 'ok') { o.pending = false; o.cur = 4; o.dates.push(0); o.total = o.quote[o.quote.length - 1][1]; o.note = code === 'DC-26-1043' ? 'Presupuesto aceptado. Estamos cambiando la batería: podrás recogerlo mañana a partir de las 11:00.' : 'Presupuesto aceptado. Ya estamos con la reparación y te avisaremos cuando esté lista.'; }
+    else { o.pending = false; o.declined = true; o.cur = 6; o.dates.push(0, 0, 0); o.total = 0; o.note = code === 'DC-26-1043' ? 'Has rechazado el presupuesto. Tu móvil está listo para recoger sin coste.' : 'Has rechazado el presupuesto. Tu equipo está listo para devolverlo sin coste de reparación.'; }
+    o.fn = null; o.pick = null; o.appt = null;
+    notify(o, code); saveOrder(code); track(code);
+  }));
+};
+$('#demo').innerHTML = ['DC-26-1042','DC-26-1043','DC-26-1044'].map(c => `<button type="button">${c}</button>`).join('');
+$('#demo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) track(b.textContent); });
+$('#tf').addEventListener('submit', e => { e.preventDefault(); if (!$('#t-code').value.trim()) { $('#t-err').textContent = t('Escribe tu código de seguimiento.'); return; } track($('#t-code').value); });
+$('#quick').addEventListener('submit', e => { e.preventDefault(); track($('#q-code').value || 'DC-26-1042'); go('seguimiento'); });
+const drawMine = () => { const m = store.get('dcpu-orders', {}); const ks = Object.keys(m); $('#mine').innerHTML = ks.length ? `<p style="font-size:14px;color:var(--mut)">${esc(t('Tus solicitudes en este navegador:'))}</p><div class="demo">${ks.map(k => `<button type="button" data-code="${esc(k)}">${esc(k)} · ${esc(devOf(m[k]))}</button>`).join('')}</div>` : ''; };
+$('#mine').addEventListener('click', e => { const b = e.target.closest('[data-code]'); if (b) track(b.dataset.code); });
+
+/* tienda + reserva */
+const PRODS = [
+  ['ssd','Componentes','SSD NVMe 1 TB','Hasta 3.500 MB/s. Tu equipo arranca en segundos.',69,'i-disk',''],
+  ['ram','Componentes','Memoria RAM DDR4 16 GB','Kit 2 × 8 GB a 3200 MHz para portátil o sobremesa.',45,'i-chip',''],
+  ['gpu','Componentes','Tarjeta gráfica RTX 4060 8 GB','Para jugar en 1080p y edición de vídeo.',319,'i-gpu','low'],
+  ['psu','Componentes','Fuente 650 W 80 Plus Bronze','Silenciosa y con protecciones completas.',59,'i-plug',''],
+  ['kb','Accesorios','Teclado mecánico','Switches rojos, retroiluminado, distribución española.',59,'i-key',''],
+  ['ms','Accesorios','Ratón inalámbrico','Silencioso, receptor USB y Bluetooth.',19,'i-mouse',''],
+  ['usb','Accesorios','Cargador USB-C 65 W','Carga portátil, tablet y móvil con un solo cargador.',29,'i-plug',''],
+  ['tp','Segunda mano','Lenovo ThinkPad T480','i5, 16 GB RAM, SSD 512 GB. Revisado y con 1 año de garantía.',289,'i-lap','low'],
+  ['hp','Segunda mano','HP EliteDesk 800 G4','i5, 8 GB RAM, SSD 256 GB. Perfecto para oficina.',219,'i-desk',''],
+  ['ip','Segunda mano','iPhone 12 · 128 GB','Batería al 90 % o más. Revisado y con 1 año de garantía.',329,'i-mob','']
+];
+let filt = 'Todo';
+const cart = store.get('dcpu-cart', []);
+const drawShop = () => {
+  $('#filt').innerHTML = ['Todo','Componentes','Accesorios','Segunda mano'].map(x => `<button type="button" data-f="${x}" aria-pressed="${x===filt}">${esc(t(x))}</button>`).join('');
+  $('#shop').innerHTML = PRODS.filter(p => filt === 'Todo' || p[1] === filt).map(p => `<article class="prod"><div class="pimg">${p[1]==='Segunda mano' ? `<span class="chip">${esc(t('Reacondicionado'))}</span>` : ''}${ic(p[5])}</div>
+    <div class="pb"><h4>${esc(t(p[2]))}</h4><p>${esc(t(p[3]))}</p><span class="stock ${p[6]}">${esc(t(p[6] ? 'Últimas unidades' : 'Disponible en tienda'))}</span>
+    <div class="pf"><span class="price">${eur(p[4])}</span><button class="btn pri sm" type="button" data-add="${p[0]}">${esc(t('Reservar'))}</button></div></div></article>`).join('');
+};
+$('#filt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filt = b.dataset.f; drawShop(); } });
+$('#shop').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const it = cart.find(c => c.id === b.dataset.add); if (it) it.q++; else cart.push({ id: b.dataset.add, q: 1 }); saveCart(); toast(t('Añadido a tu reserva')); });
+let ship = 'tienda', resDone = null;
+const saveCart = () => { store.set('dcpu-cart', cart); $('#cartN').textContent = cart.reduce((a, c) => a + c.q, 0) || ''; resDone = null; drawCart(); };
+const drawCart = () => {
+  const body = $('#dBody'), foot = $('#dFoot');
+  if (resDone) { foot.innerHTML = ''; body.innerHTML = `<div class="ok show"><span>${esc(f('resOk', resDone))}</span><p style="color:var(--mut)">${esc(t(ship === 'casa' ? 'Te la llevamos en 24–48 h.' : 'La tendrás preparada en tienda en 24 h.'))} ${esc(t('Te avisaremos por SMS.'))}</p><p class="note" style="margin:0">${esc(t('Web de demostración: no se ha enviado ningún pedido.'))}</p></div>`; return; }
+  if (!cart.length) { body.innerHTML = `<div class="empty"><p>${esc(t('Todavía no has reservado nada.'))}</p><a class="btn sec sm" href="#tienda" data-close>${esc(t('Ver la tienda'))}</a></div>`; foot.innerHTML = ''; return; }
+  let sub = 0;
+  body.innerHTML = cart.map(c => { const p = PRODS.find(x => x[0] === c.id); sub += p[4] * c.q; return `<div class="ci"><span>${esc(t(p[2]))}<br><small>${eur(p[4])} ${esc(t('/ ud.'))}</small></span><b>${eur(p[4] * c.q)}</b><div class="qty"><button data-q="-1" data-id="${c.id}" aria-label="${esc(t('Quitar uno'))}">−</button><span>${c.q}</span><button data-q="1" data-id="${c.id}" aria-label="${esc(t('Añadir uno'))}">+</button></div></div>`; }).join('');
+  const sh = ship === 'casa' ? 4.9 : 0;
+  foot.innerHTML = `<div class="radios"><label class="rc" for="sh1"><input type="radio" name="ship" id="sh1" value="tienda" ${ship==='tienda'?'checked':''}><span>${esc(t('Recoger en tienda'))}<small>${esc(t('Gratis · en 24 h'))}</small></span></label><label class="rc" for="sh2"><input type="radio" name="ship" id="sh2" value="casa" ${ship==='casa'?'checked':''}><span>${esc(t('A domicilio'))}<small>4,90 € · Bizkaia</small></span></label></div>
+    <div class="rows" style="border:0;padding:0"><div><span>${esc(t('Subtotal'))}</span><b>${eur(sub)}</b></div><div><span>${esc(t('Envío'))}</span><b>${eur(sh)}</b></div><div style="font-size:17px"><span>${esc(t('Total con IVA'))}</span><b>${eur(sub + sh)}</b></div></div>
+    <p style="color:var(--mut);font-size:14px">${esc(t('Pagas al recogerlo o al recibirlo: tarjeta, efectivo o Bizum.'))}</p>
+    <button class="btn pri" type="button" id="confirm">${esc(t('Confirmar reserva'))}</button>`;
+};
+$('#drawer').addEventListener('click', e => {
+  const q = e.target.closest('[data-q]');
+  if (q) { const it = cart.find(c => c.id === q.dataset.id); it.q += +q.dataset.q; if (it.q < 1) cart.splice(cart.indexOf(it), 1); saveCart(); return; }
+  if (e.target.closest('[data-close]')) closeCart();
+  if (e.target.id === 'confirm') { cart.length = 0; store.set('dcpu-cart', cart); $('#cartN').textContent = ''; resDone = 'R-' + (100 + Math.floor(Math.random() * 900)); drawCart(); }
+});
+$('#drawer').addEventListener('change', e => { if (e.target.name === 'ship') { ship = e.target.value; drawCart(); } });
+const openCart = () => { drawCart(); $('#drawer').classList.add('open'); $('#shade').classList.add('open'); $('#dClose').focus(); };
+const closeCart = () => { $('#drawer').classList.remove('open'); $('#shade').classList.remove('open'); };
+$('#cartBtn').addEventListener('click', openCart);
+$('#dClose').addEventListener('click', closeCart);
+$('#shade').addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+/* reseñas de ejemplo */
+const REVS = [
+  ['Miren A.','Deusto','Me recogieron el portátil en casa por la tarde y en tres días lo tenía de vuelta con la pantalla nueva. Muy cómodo ver cada paso en el móvil.',5,'Reparación con recogida'],
+  ['Leire M.','Deusto','Compré un ThinkPad reacondicionado para la universidad. Funciona como nuevo y me lo dieron con un año de garantía.',5,'Tienda de segunda mano'],
+  ['Iñaki R.','Abando','Se me estropeó el disco del portátil con las fotos de diez años. Recuperaron casi todo y me explicaron cada paso.',5,'Recuperación de datos'],
+  ['Unai G.','Indautxu','Monté mi primer PC en su taller con ayuda de un técnico. Me aconsejaron no gastar de más en la gráfica y acertaron.',4,'Taller de alquiler']
+];
+const stars = n => Array.from({ length: 5 }, (_, i) => `<svg class="ic" style="${i < n ? '' : 'opacity:.25'}"><use href="#i-star"/></svg>`).join('');
+const drawRevs = () => { $('#revs').innerHTML = REVS.map(r => `<article class="rev"><div class="stars" role="img" aria-label="${esc(f('stars', r[3]))}">${stars(r[3])}</div><p>“${esc(t(r[2]))}”</p><div class="who"><i>${esc(r[0].split(' ').map(w => w[0]).join('').slice(0,2))}</i><span><b>${esc(r[0])}</b>${esc(t(r[4]))} · ${esc(r[1])}</span></div></article>`).join(''); };
+
+/* contacto */
+document.querySelectorAll('[data-subj]').forEach(a => a.addEventListener('click', () => { $('#c-subj').value = a.dataset.subj; }));
+let thanksName = null;
+const drawThanks = () => { if (!thanksName) return; const [h, b] = f('thanks', thanksName, $('#c-pref').selectedOptions[0].textContent.toLowerCase()); $('#c-ok').innerHTML = `<b>${esc(h)}</b><span style="color:var(--mut)">${esc(b)}</span>`; };
+$('#cf').addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+  const setE = (el, m) => { const s = el.parentElement.querySelector('.fe'); s.textContent = m ? t(m) : ''; el.classList.toggle('bad', !!m); if (m && ok) { el.focus(); ok = false; } };
+  setE($('#c-name'), $('#c-name').value.trim().length < 3 ? 'Escribe tu nombre.' : '');
+  const tel = $('#c-tel').value.replace(/[\s.-]/g, '');
+  setE($('#c-tel'), tel && !/^[6789]\d{8}$/.test(tel) ? 'El teléfono debe tener 9 cifras.' : '');
+  setE($('#c-mail'), !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#c-mail').value.trim()) ? 'Revisa el correo electrónico.' : '');
+  setE($('#c-subj'), !$('#c-subj').value ? 'Elige un asunto.' : '');
+  setE($('#c-msg'), $('#c-msg').value.trim().length < 10 ? 'Escribe tu mensaje (mínimo 10 caracteres).' : '');
+  $('#c-rgpd-e').textContent = $('#c-rgpd').checked ? '' : t('Debes aceptar la política de privacidad.');
+  if (!$('#c-rgpd').checked) ok = false;
+  if (!ok) return;
+  thanksName = $('#c-name').value.trim().split(' ')[0]; drawThanks();
+  $('#c-ok').classList.add('show');
+  $('#cf').querySelectorAll('input:not([type=checkbox]),textarea').forEach(x => x.value = ''); $('#c-subj').value = ''; $('#c-rgpd').checked = false;
+});
+$('#cf').addEventListener('input', e => { const s = e.target.parentElement.querySelector('.fe'); if (s) s.textContent = ''; e.target.classList.remove('bad'); });
+
+/* horario: abierto / cerrado ahora (hora de Bilbao) */
+const openStatus = () => {
+  const H = { 1:[[600,840],[990,1200]], 2:[[600,840],[990,1200]], 3:[[600,840],[990,1200]], 4:[[600,840],[990,1200]], 5:[[600,840],[990,1200]], 6:[[600,840]], 0:[] };
+  const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  try {
+    const pt = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Madrid', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(pt.weekday), now = (+pt.hour) * 60 + (+pt.minute);
+    const open = H[wd].find(r => now >= r[0] && now < r[1]);
+    let txt;
+    if (open) txt = f('open', hm(open[1]));
+    else {
+      const later = H[wd].find(r => r[0] > now);
+      if (later) txt = f('today', hm(later[0]));
+      else {
+        let k = 1; while (!H[(wd + k) % 7].length) k++;
+        const d = (wd + k) % 7, ref = new Date(2026, 10, 1 + d);
+        txt = k === 1 ? f('tom', hm(H[d][0][0])) : f('on', LANG === 'eu' ? EUW[d] : ref.toLocaleDateString(LOC[LANG], { weekday:'long' }), hm(H[d][0][0]));
+      }
+    }
+    $('#openDot').classList.toggle('closed', !open);
+    $('#openTxt').textContent = txt + ' · Deusto';
+  } catch (e) {}
+};
+
+/* aviso de almacenamiento, volver arriba, borrar datos */
+if (!store.get('dcpu-cookies', false)) $('#cookie').hidden = false;
+$('#cookieOk').addEventListener('click', () => { store.set('dcpu-cookies', true); $('#cookie').hidden = true; });
+const totop = $('#totop');
+addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 900), { passive: true });
+totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+$('#wipe').addEventListener('click', () => { try { ['dcpu-cart','dcpu-orders','dcpu-cookies','dcpu-lang','dcpu-slots'].forEach(k => localStorage.removeItem(k)); } catch (e) {} cart.length = 0; saveCart(); drawMine(); toast(t('Datos borrados de este navegador')); });
+
+/* app instalable (PWA) */
+let deferredPrompt = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const instState = () => {
+  const btn = $('#instBtn'), txt = $('#instTxt');
+  if (standalone()) { btn.hidden = true; txt.textContent = t('Ya tienes la app instalada.'); return; }
+  if (deferredPrompt) { btn.hidden = false; txt.textContent = t('Tenla en tu pantalla de inicio y mira tu reparación con un toque.'); return; }
+  btn.hidden = true;
+  txt.textContent = t(isIOS ? 'En iPhone: pulsa Compartir y después «Añadir a pantalla de inicio».' : 'Abre la web en el navegador de tu móvil y elige «Instalar app» o «Añadir a pantalla de inicio» en el menú.');
+};
+const doInstall = async () => { if (!deferredPrompt) return false; deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) {} deferredPrompt = null; instState(); return true; };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; instState(); });
+addEventListener('appinstalled', () => { deferredPrompt = null; instState(); toast(t('App instalada')); });
+$('#instBtn').addEventListener('click', doInstall);
+$('#instBanner').addEventListener('click', e => { if (deferredPrompt) { e.preventDefault(); doInstall(); } });
+try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+
+/* páginas */
+const NAMES = { inicio:'Inicio', reparaciones:'Reparaciones', seguimiento:'Seguimiento', tienda:'Tienda', nosotros:'Nosotros', contacto:'Contacto y ayuda', mas:'Más', 'aviso-legal':'Aviso legal', privacidad:'Política de privacidad', cookies:'Cookies' };
+let curPage = 'inicio';
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+  let page = NAMES[h] ? h : null, target = null;
+  if (!page) { const el = document.getElementById(h); const pg = el && el.closest('[data-page]'); if (pg) { page = pg.dataset.page; target = el; } else page = 'inicio'; }
+  curPage = page;
+  document.querySelectorAll('[data-page]').forEach(x => { x.hidden = x.dataset.page !== page; });
+  menu.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const tab = ['inicio','reparaciones','seguimiento','tienda'].includes(page) ? page : 'mas';
+  document.querySelectorAll('#tabbar a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#crumb').hidden = page === 'inicio'; $('#crumbT').textContent = t(NAMES[page]);
+  menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); closeCart();
+  const first = document.querySelector(`[data-page="${page}"]`);
+  if (target && target !== first) target.scrollIntoView({ behavior: 'instant', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' });
+};
+const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
+addEventListener('hashchange', route);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('load', () => setTimeout(route, 0));
+
+/* pintar todo en el idioma elegido */
+const render = () => {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === LANG)));
+  drawDevs(); fillProbs(cProb, cDev, cProb.value); calc();
+  const bp = bProb.value; fillDevs(); fillProbs(bProb, bDev.value, bp); sum(); show(step);
+  if (lastCode) okText();
+  drawCal(); drawThumbs(); track(curCode || 'DC-26-1042'); drawMine(); drawShop(); drawCart(); drawRevs(); drawThanks(); openStatus();
+  $('#crumbT').textContent = t(NAMES[curPage]);
+  instState();
+  walk(document.body);
+};
+document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; LANG = b.dataset.l; store.set('dcpu-lang', LANG); clearErr(); render(); }));
+route(); render(); saveCart();
+}
+</script>
+</body>
+</html>

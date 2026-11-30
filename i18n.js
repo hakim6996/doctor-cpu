@@ -1,0 +1,2170 @@
+window.I18N = {
+"Lehendakari Aguirre 29, Deusto · Bilbao": [
+"Lehendakari Agirre 29, Deusto · Bilbo",
+"Lehendakari Aguirre 29, Deusto · Bilbao"
+],
+"Idioma": [
+"Hizkuntza",
+"Language"
+],
+"Seguir mi reparación": [
+"Nire konponketaren jarraipena",
+"Track my repair"
+],
+"Área empresas": [
+"Enpresentzako gunea",
+"Business area"
+],
+"Doctor CPU, inicio": [
+"Doctor CPU, hasiera",
+"Doctor CPU, home"
+],
+"Principal": [
+"Nagusia",
+"Main"
+],
+"Inicio": [
+"Hasiera",
+"Home"
+],
+"Reparaciones": [
+"Konponketak",
+"Repairs"
+],
+"Seguimiento": [
+"Jarraipena",
+"Tracking"
+],
+"Tienda": [
+"Denda",
+"Shop"
+],
+"Empresas": [
+"Enpresak",
+"Business"
+],
+"Cursos": [
+"Ikastaroak",
+"Courses"
+],
+"Nosotros": [
+"Guri buruz",
+"About us"
+],
+"Contacto": [
+"Harremana",
+"Contact"
+],
+"Abrir mi reserva": [
+"Nire erreserba ireki",
+"Open my reservation"
+],
+"Pedir recogida": [
+"Jasotzea eskatu",
+"Book a pickup"
+],
+"Abrir menú": [
+"Menua ireki",
+"Open menu"
+],
+"Tienda y taller en Deusto": [
+"Denda eta tailerra Deustun",
+"Shop and workshop in Deusto"
+],
+"Tu ordenador tiene": [
+"Zure ordenagailuak",
+"Your computer can be"
+],
+"arreglo": [
+"konponbidea du",
+"fixed"
+],
+"Somos el médico de tus dispositivos. Reparamos ordenadores, portátiles, móviles y consolas, vamos a buscarlos a tu casa y te los devolvemos con garantía. Sigues todo el proceso desde el móvil.": [
+"Zure gailuen medikua gara. Ordenagailuak, eramangarriak, mugikorrak eta kontsolak konpontzen ditugu, zure etxera joaten gara haien bila eta bermearekin itzultzen dizkizugu. Prozesu osoa mugikorretik jarraitzen duzu.",
+"We are your devices' doctor. We repair computers, laptops, phones and consoles, collect them from your home and return them with a warranty. You follow the whole process from your phone."
+],
+"Pedir recogida a domicilio": [
+"Etxean jasotzea eskatu",
+"Book a home pickup"
+],
+"Calcular presupuesto": [
+"Aurrekontua kalkulatu",
+"Get a quote"
+],
+"¿Ya nos has dejado tu equipo? Sigue su reparación": [
+"Gailua utzi diguzu jada? Jarraitu bere konponketa",
+"Already left your device with us? Track its repair"
+],
+"Ver estado": [
+"Egoera ikusi",
+"Check status"
+],
+"Chip de ordenador con un estetoscopio y la línea de un latido, el símbolo de Doctor CPU": [
+"Ordenagailu-txip bat estetoskopio batekin eta taupada-lerro batekin, Doctor CPUren ikurra",
+"A computer chip with a stethoscope and a heartbeat line, the Doctor CPU symbol"
+],
+"Recogida en casa": [
+"Etxean jasotzea",
+"Home pickup"
+],
+"Hoy, 16:30–18:30": [
+"Gaur, 16:30–18:30",
+"Today, 16:30–18:30"
+],
+"Diagnóstico gratis": [
+"Doako diagnostikoa",
+"Free diagnosis"
+],
+"Sin compromiso": [
+"Konpromisorik gabe",
+"No commitment"
+],
+"Presupuesto cerrado antes de tocar nada": [
+"Aurrekontu itxia, ezer ukitu aurretik",
+"A fixed quote before we touch anything"
+],
+"Recogida y entrega": [
+"Jasotzea eta entrega",
+"Pickup and delivery"
+],
+"En tu casa u oficina, en toda Bizkaia": [
+"Zure etxean edo bulegoan, Bizkaia osoan",
+"At your home or office, anywhere in Bizkaia"
+],
+"Garantía en todo": [
+"Bermea guztian",
+"Warranty on everything"
+],
+"3 meses en reparaciones, 3 años en productos nuevos": [
+"3 hilabete konponketetan, 3 urte produktu berrietan",
+"3 months on repairs, 3 years on new products"
+],
+"Pagas al final": [
+"Amaieran ordaintzen duzu",
+"You pay at the end"
+],
+"Tarjeta, efectivo o Bizum, solo si aceptas": [
+"Txartela, eskudirua edo Bizum, onartzen baduzu bakarrik",
+"Card, cash or Bizum, only if you accept"
+],
+"Todo para tus equipos, en un solo sitio": [
+"Zure gailuentzako guztia, leku bakarrean",
+"Everything for your devices, in one place"
+],
+"Desde comprar un componente hasta reciclar un ordenador viejo. Para particulares, personas mayores y pequeñas empresas de Bilbao.": [
+"Osagai bat erostetik ordenagailu zahar bat birziklatzera arte. Partikularrentzat, adinekoentzat eta Bilboko enpresa txikientzat.",
+"From buying a component to recycling an old computer. For individuals, older people and small businesses in Bilbao."
+],
+"Reparación de hardware y software": [
+"Hardware eta software konponketa",
+"Hardware and software repair"
+],
+"Portátiles, sobremesa, móviles, tablets y consolas. Pantallas, baterías, discos, virus, equipos lentos o que no arrancan.": [
+"Eramangarriak, mahaigainekoak, mugikorrak, tabletak eta kontsolak. Pantailak, bateriak, diskoak, birusak, motel doazen edo pizten ez diren gailuak.",
+"Laptops, desktops, phones, tablets and consoles. Screens, batteries, drives, viruses, slow devices or ones that won't start."
+],
+"Desde 29 €": [
+"29 €-tik aurrera",
+"From 29 €"
+],
+"Calcular precio →": [
+"Prezioa kalkulatu →",
+"Work out the price →"
+],
+"Recogida y entrega a domicilio": [
+"Etxean jaso eta entregatzea",
+"Home pickup and delivery"
+],
+"Pasamos por tu casa u oficina en la franja que elijas y te lo devolvemos reparado. Cada movimiento queda registrado en tu seguimiento.": [
+"Zuk aukeratutako ordutegian pasatzen gara zure etxetik edo bulegotik, eta konponduta itzultzen dizugu. Mugimendu bakoitza zure jarraipenean erregistratzen da.",
+"We come to your home or office in the time slot you choose and bring it back repaired. Every move is logged in your tracking."
+],
+"9,90 € por trayecto": [
+"9,90 € bidaia bakoitzeko",
+"9.90 € per trip"
+],
+"Pedir recogida →": [
+"Jasotzea eskatu →",
+"Book a pickup →"
+],
+"Componentes y montaje a medida": [
+"Osagaiak eta neurrira muntatzea",
+"Components and custom builds"
+],
+"Te asesoramos según el uso real (hogar, gaming, oficina) para que no compres de más. Montamos tu PC y lo probamos antes de entregarlo.": [
+"Benetako erabileraren arabera aholkatzen dizugu (etxea, gaming, bulegoa), behar baino gehiago eros ez dezazun. Zure ordenagailua muntatu eta probatu egiten dugu entregatu aurretik.",
+"We advise you based on real use (home, gaming, office) so you don't overspend. We build your PC and test it before handing it over."
+],
+"Montaje 39 €": [
+"Muntaketa 39 €",
+"Assembly 39 €"
+],
+"Ver la tienda →": [
+"Denda ikusi →",
+"Visit the shop →"
+],
+"Taller de alquiler": [
+"Tailerra alokatzeko",
+"Workshop rental"
+],
+"¿Prefieres hacerlo tú? Alquila un puesto con herramientas profesionales por horas, con un técnico cerca para ayudarte.": [
+"Zuk zeuk egin nahi duzu? Alokatu postu bat tresna profesionalekin orduka, laguntzeko teknikari bat ondoan duzula.",
+"Prefer to do it yourself? Rent a bench with professional tools by the hour, with a technician nearby to help."
+],
+"10 € la hora": [
+"10 € orduko",
+"10 € per hour"
+],
+"Reservar puesto →": [
+"Postua erreserbatu →",
+"Book a bench →"
+],
+"Formación digital": [
+"Prestakuntza digitala",
+"Digital skills training"
+],
+"Cursos de nivel cero a avanzado: del primer móvil a montar tu propio PC, pasando por la cita médica online o el certificado Izenpe.": [
+"Hasierako mailatik maila aurreratura arteko ikastaroak: lehen mugikorretik zure ordenagailua muntatzera arte, mediku-hitzordua sarean edo Izenpe ziurtagiria barne.",
+"Courses from beginner to advanced: from your first phone to building your own PC, including online doctor's appointments and the Izenpe certificate."
+],
+"Grupos de 8 personas": [
+"8 laguneko taldeak",
+"Groups of 8 people"
+],
+"Ver cursos →": [
+"Ikastaroak ikusi →",
+"See courses →"
+],
+"Vende o recicla tu equipo": [
+"Saldu edo birziklatu zure gailua",
+"Sell or recycle your device"
+],
+"Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.": [
+"Oraindik dabilena erosten dizugu bigarren bizitza bat emateko, zure datuak modu seguruan ezabatuta. Konponbiderik ez duena kudeatzaile baimendu batera doa.",
+"We buy what still works to give it a second life, with your data securely wiped. Anything beyond repair goes to an authorised waste manager."
+],
+"Tasación gratis": [
+"Doako balorazioa",
+"Free valuation"
+],
+"Pedir tasación →": [
+"Balorazioa eskatu →",
+"Ask for a valuation →"
+],
+"Reparamos todas las marcas": [
+"Marka guztiak konpontzen ditugu",
+"We repair all brands"
+],
+"Así cuidamos de tu equipo": [
+"Horrela zaintzen dugu zure gailua",
+"How we look after your device"
+],
+"Sin moverte de casa si no quieres, y sabiendo en todo momento en qué punto está.": [
+"Etxetik mugitu gabe nahi baduzu, eta une oro jakinda non dagoen.",
+"Without leaving home if you prefer, and always knowing where it is."
+],
+"Pide cita": [
+"Eskatu hitzordua",
+"Book an appointment"
+],
+"En la web, la app, por teléfono o en la tienda. Recibes un código de seguimiento.": [
+"Webean, aplikazioan, telefonoz edo dendan. Jarraipen-kode bat jasoko duzu.",
+"Online, in the app, by phone or in the shop. You get a tracking code."
+],
+"Recogemos tu equipo": [
+"Zure gailua jasotzen dugu",
+"We collect your device"
+],
+"En tu casa, en la franja que elijas. O tráelo tú a la tienda de Deusto.": [
+"Zure etxean, aukeratzen duzun ordutegian. Edo ekarri zuk zeuk Deustuko dendara.",
+"At your home, in the slot you choose. Or bring it to our Deusto shop."
+],
+"Diagnóstico y presupuesto": [
+"Diagnostikoa eta aurrekontua",
+"Diagnosis and quote"
+],
+"Gratis. Te llega el presupuesto y decides si lo aceptas, sin compromiso.": [
+"Doan. Aurrekontua jasotzen duzu eta zuk erabakitzen duzu onartu ala ez, konpromisorik gabe.",
+"Free. You get the quote and decide whether to accept it, with no commitment."
+],
+"Reparación": [
+"Konponketa",
+"Repair"
+],
+"Con piezas originales y control de calidad. Lo ves todo en tu seguimiento.": [
+"Jatorrizko piezekin eta kalitate-kontrolarekin. Dena ikusten duzu zure jarraipenean.",
+"With original parts and quality control. You see everything in your tracking."
+],
+"Entrega y pago": [
+"Entrega eta ordainketa",
+"Delivery and payment"
+],
+"Te lo llevamos a casa o pasas a por él. Pagas con tarjeta, efectivo o Bizum.": [
+"Etxera eramaten dizugu edo zu etortzen zara bila. Txartelarekin, eskudiruz edo Bizum bidez ordaintzen duzu.",
+"We bring it to your home or you collect it. Pay by card, cash or Bizum."
+],
+"Calcula tu presupuesto en 20 segundos": [
+"Kalkulatu zure aurrekontua 20 segundotan",
+"Get your quote in 20 seconds"
+],
+"Elige tu equipo y la avería. El precio final te lo confirmamos tras el diagnóstico gratuito, y nunca reparamos sin tu permiso.": [
+"Aukeratu zure gailua eta matxura. Azken prezioa doako diagnostikoaren ondoren berresten dizugu, eta ez dugu inoiz konpontzen zure baimenik gabe.",
+"Choose your device and the fault. We confirm the final price after the free diagnosis, and we never repair without your permission."
+],
+"1. ¿Qué equipo es?": [
+"1. Zer gailu da?",
+"1. What device is it?"
+],
+"2. ¿Qué le pasa?": [
+"2. Zer gertatzen zaio?",
+"2. What's wrong with it?"
+],
+"3. Opciones": [
+"3. Aukerak",
+"3. Options"
+],
+"Recogida a domicilio": [
+"Etxean jasotzea",
+"Home pickup"
+],
+"Entrega a domicilio": [
+"Etxera entregatzea",
+"Home delivery"
+],
+"Urgente: en 24–48 h si hay pieza": [
+"Presazkoa: 24–48 ordutan, pieza badago",
+"Urgent: in 24–48 h if the part is in stock"
+],
+"Portátil": [
+"Eramangarria",
+"Laptop"
+],
+"Pantalla rota": [
+"Pantaila apurtuta",
+"Broken screen"
+],
+"Diagnóstico": [
+"Diagnostikoa",
+"Diagnosis"
+],
+"Gratis": [
+"Doan",
+"Free"
+],
+"Plazo estimado": [
+"Gutxi gorabeherako epea",
+"Estimated time"
+],
+"2–4 días": [
+"2–4 egun",
+"2–4 days"
+],
+"Transporte": [
+"Garraioa",
+"Transport"
+],
+"En tienda": [
+"Dendan",
+"In store"
+],
+"Garantía": [
+"Bermea",
+"Warranty"
+],
+"3 meses mínimo": [
+"Gutxienez 3 hilabete",
+"3 months minimum"
+],
+"Solicitar esta reparación": [
+"Konponketa hau eskatu",
+"Request this repair"
+],
+"Precios orientativos con IVA incluido (de ejemplo).": [
+"Prezio gutxi gorabeherakoak, BEZa barne (adibidezkoak).",
+"Guide prices including VAT (sample)."
+],
+"Pide tu reparación o la recogida": [
+"Eskatu zure konponketa edo jasotzea",
+"Request your repair or a pickup"
+],
+"Tres pasos. Al terminar te damos un código para seguir tu equipo en tiempo real.": [
+"Hiru urrats. Amaitzean kode bat emango dizugu zure gailua denbora errealean jarraitzeko.",
+"Three steps. At the end we give you a code to track your device in real time."
+],
+"1. Tu equipo": [
+"1. Zure gailua",
+"1. Your device"
+],
+"Qué le pasa": [
+"Zer gertatzen zaion",
+"What's wrong"
+],
+"2. Recogida y entrega": [
+"2. Jasotzea eta entrega",
+"2. Pickup and delivery"
+],
+"Cómo y cuándo": [
+"Nola eta noiz",
+"How and when"
+],
+"3. Tus datos y pago": [
+"3. Zure datuak eta ordainketa",
+"3. Your details and payment"
+],
+"Para avisarte": [
+"Zuri abisatzeko",
+"So we can update you"
+],
+"Tipo de equipo": [
+"Gailu mota",
+"Device type"
+],
+"Marca y modelo": [
+"Marka eta modeloa",
+"Brand and model"
+],
+"Ej.: Lenovo IdeaPad 3": [
+"Adib.: Lenovo IdeaPad 3",
+"E.g. Lenovo IdeaPad 3"
+],
+"Avería principal": [
+"Matxura nagusia",
+"Main fault"
+],
+"Descríbela con tus palabras": [
+"Deskribatu zure hitzekin",
+"Describe it in your own words"
+],
+"Ej.: se apaga a los 10 minutos y hace mucho ruido": [
+"Adib.: 10 minuturen buruan itzaltzen da eta zarata handia ateratzen du",
+"E.g. it switches off after 10 minutes and is very noisy"
+],
+"Tengo copia de seguridad de mis datos (si no, la hacemos antes de reparar)": [
+"Nire datuen segurtasun-kopia badut (bestela, konpondu aurretik egiten dugu)",
+"I have a backup of my data (if not, we make one before repairing)"
+],
+"¿Cómo nos lo haces llegar?": [
+"Nola helaraziko diguzu?",
+"How will you get it to us?"
+],
+"Lo llevo a la tienda": [
+"Dendara eramango dut",
+"I'll bring it to the shop"
+],
+"Lehendakari Aguirre 29 · gratis": [
+"Lehendakari Agirre 29 · doan",
+"Lehendakari Aguirre 29 · free"
+],
+"Pasamos a por él · 9,90 €": [
+"Bila joaten gara · 9,90 €",
+"We collect it · 9.90 €"
+],
+"Dirección de recogida": [
+"Jasotzeko helbidea",
+"Pickup address"
+],
+"Calle, número, piso": [
+"Kalea, zenbakia, solairua",
+"Street, number, floor"
+],
+"Código postal": [
+"Posta-kodea",
+"Postcode"
+],
+"Localidad": [
+"Herria",
+"Town"
+],
+"Día de recogida": [
+"Jasotze-eguna",
+"Pickup day"
+],
+"Franja horaria": [
+"Ordutegia",
+"Time slot"
+],
+"¿Y cuando esté reparado?": [
+"Eta konponduta dagoenean?",
+"And once it's repaired?"
+],
+"Paso a recogerlo": [
+"Ni joango naiz bila",
+"I'll pick it up"
+],
+"Te avisamos cuando esté listo": [
+"Prest dagoenean abisatuko dizugu",
+"We'll let you know when it's ready"
+],
+"Te lo llevamos · 9,90 €": [
+"Guk eramango dizugu · 9,90 €",
+"We bring it to you · 9.90 €"
+],
+"Nombre y apellidos": [
+"Izen-abizenak",
+"Full name"
+],
+"Teléfono": [
+"Telefonoa",
+"Phone"
+],
+"Correo electrónico": [
+"Posta elektronikoa",
+"Email"
+],
+"nombre@correo.com": [
+"izena@posta.eus",
+"name@email.com"
+],
+"¿Cómo prefieres pagar? Solo pagas si aceptas el presupuesto.": [
+"Nola ordaindu nahi duzu? Aurrekontua onartzen baduzu bakarrik ordainduko duzu.",
+"How would you like to pay? You only pay if you accept the quote."
+],
+"Tarjeta": [
+"Txartela",
+"Card"
+],
+"Datáfono en tienda o al repartidor": [
+"Datafonoa dendan edo banatzailearekin",
+"Card reader in store or with the courier"
+],
+"Efectivo": [
+"Eskudirua",
+"Cash"
+],
+"En tienda o a la entrega": [
+"Dendan edo entregatzean",
+"In store or on delivery"
+],
+"Te enviamos la solicitud de pago": [
+"Ordainketa-eskaera bidaliko dizugu",
+"We send you a payment request"
+],
+"Transferencia": [
+"Transferentzia",
+"Bank transfer"
+],
+"Empresas, con factura TicketBAI": [
+"Enpresak, TicketBAI fakturarekin",
+"Businesses, with a TicketBAI invoice"
+],
+"Acepto la": [
+"Onartzen dut",
+"I accept the"
+],
+"política de privacidad": [
+"pribatutasun-politika",
+"privacy policy"
+],
+"y que el técnico acceda solo a lo necesario para la reparación (RGPD).": [
+"eta teknikariak konponketarako behar duena soilik ikustea (DBEO).",
+"and that the technician only accesses what is needed for the repair (GDPR)."
+],
+"Atrás": [
+"Atzera",
+"Back"
+],
+"Continuar": [
+"Jarraitu",
+"Continue"
+],
+"Solicitud registrada. Tu código de seguimiento es:": [
+"Eskaera erregistratuta. Hau da zure jarraipen-kodea:",
+"Request registered. Your tracking code is:"
+],
+"Ver mi seguimiento": [
+"Nire jarraipena ikusi",
+"View my tracking"
+],
+"Nueva solicitud": [
+"Eskaera berria",
+"New request"
+],
+"Web de demostración: la solicitud se guarda solo en este navegador y no se envía a nadie.": [
+"Erakusketa-webgunea: eskaera nabigatzaile honetan bakarrik gordetzen da eta ez zaio inori bidaltzen.",
+"Demo website: the request is stored only in this browser and is not sent to anyone."
+],
+"Resumen": [
+"Laburpena",
+"Summary"
+],
+"Equipo": [
+"Gailua",
+"Device"
+],
+"Avería": [
+"Matxura",
+"Fault"
+],
+"Llegada": [
+"Iristea",
+"Drop-off"
+],
+"Devolución": [
+"Itzulera",
+"Return"
+],
+"Recogida en tienda": [
+"Dendan jasotzea",
+"Collect in store"
+],
+"Precio orientativo": [
+"Gutxi gorabeherako prezioa",
+"Guide price"
+],
+"No pagas nada hasta aceptar el presupuesto. Si no lo aceptas, te devolvemos el equipo y solo pagas el transporte.": [
+"Ez duzu ezer ordaintzen aurrekontua onartu arte. Onartzen ez baduzu, gailua itzultzen dizugu eta garraioa bakarrik ordaintzen duzu.",
+"You pay nothing until you accept the quote. If you don't, we return the device and you only pay for transport."
+],
+"Sigue tu reparación paso a paso": [
+"Jarraitu zure konponketa urratsez urrats",
+"Track your repair step by step"
+],
+"Introduce tu código y verás dónde está tu equipo, el presupuesto para aceptarlo y cuándo te lo entregamos.": [
+"Sartu zure kodea eta ikusiko duzu non dagoen zure gailua, onartzeko aurrekontua eta noiz entregatuko dizugun.",
+"Enter your code to see where your device is, the quote to accept and when we'll deliver it."
+],
+"Código de seguimiento": [
+"Jarraipen-kodea",
+"Tracking code"
+],
+"Buscar": [
+"Bilatu",
+"Search"
+],
+"Prueba con estos códigos de ejemplo:": [
+"Probatu adibidezko kode hauekin:",
+"Try these sample codes:"
+],
+"Tu código está en el SMS de confirmación y en el resguardo que te damos en la tienda.": [
+"Zure kodea baieztapen-SMSan eta dendan ematen dizugun egiaztagirian dago.",
+"Your code is in the confirmation text message and on the receipt we give you in the shop."
+],
+"Tienda: componentes, accesorios y segunda mano": [
+"Denda: osagaiak, osagarriak eta bigarren eskukoak",
+"Shop: components, accessories and second-hand"
+],
+"Resérvalo aquí y recógelo en tienda o te lo llevamos. Los equipos de segunda mano salen revisados, con borrado seguro y 1 año de garantía.": [
+"Erreserbatu hemen eta jaso dendan, edo guk eramango dizugu. Bigarren eskuko gailuak berrikusita, datuak modu seguruan ezabatuta eta urtebeteko bermearekin ateratzen dira.",
+"Reserve it here and collect it in store, or we'll bring it to you. Second-hand devices are checked, securely wiped and come with a 1-year warranty."
+],
+"Productos y precios de ejemplo.": [
+"Adibidezko produktuak eta prezioak.",
+"Sample products and prices."
+],
+"Tu departamento de informática, sin contratarlo": [
+"Zure informatika-saila, kontratatu gabe",
+"Your IT department, without hiring one"
+],
+"Para comercios, gestorías y despachos de la zona. Soporte remoto seguro por VPN, visitas programadas y copias de seguridad, con un técnico que ya conoce tus equipos.": [
+"Inguruko dendentzat, gestorientzat eta bulegoentzat. VPN bidezko urruneko laguntza segurua, programatutako bisitak eta segurtasun-kopiak, zure gailuak dagoeneko ezagutzen dituen teknikari batekin.",
+"For shops, agencies and offices in the area. Secure remote support over VPN, scheduled visits and backups, with a technician who already knows your devices."
+],
+"Básico": [
+"Oinarrizkoa",
+"Basic"
+],
+"/ mes": [
+"/ hilean",
+"/ month"
+],
+"Para negocios pequeños.": [
+"Negozio txikientzat.",
+"For small businesses."
+],
+"Hasta 5 equipos": [
+"5 gailu arte",
+"Up to 5 devices"
+],
+"Soporte remoto de lunes a viernes": [
+"Urruneko laguntza astelehenetik ostiralera",
+"Remote support Monday to Friday"
+],
+"Revisión preventiva trimestral": [
+"Hiru hilean behingo prebentziozko berrikuspena",
+"Quarterly preventive check"
+],
+"10 % de descuento en reparaciones": [
+"% 10eko deskontua konponketetan",
+"10 % off repairs"
+],
+"Me interesa": [
+"Interesatzen zait",
+"I'm interested"
+],
+"El más elegido": [
+"Aukeratuena",
+"Most popular"
+],
+"Profesional": [
+"Profesionala",
+"Professional"
+],
+"Oficinas con varios puestos.": [
+"Hainbat postuko bulegoak.",
+"Offices with several workstations."
+],
+"Hasta 15 equipos": [
+"15 gailu arte",
+"Up to 15 devices"
+],
+"Soporte remoto prioritario": [
+"Lehentasunezko urruneko laguntza",
+"Priority remote support"
+],
+"Visita mensual in situ": [
+"Hileko bisita bertan",
+"Monthly on-site visit"
+],
+"Copias de seguridad gestionadas": [
+"Kudeatutako segurtasun-kopiak",
+"Managed backups"
+],
+"Equipo de sustitución si hay avería": [
+"Ordezko gailua matxura badago",
+"Replacement device if something breaks"
+],
+"A medida": [
+"Neurrira",
+"Custom"
+],
+"Consultar": [
+"Galdetu",
+"Ask us"
+],
+"Más de 15 equipos o servidores.": [
+"15 gailu baino gehiago edo zerbitzariak.",
+"More than 15 devices or servers."
+],
+"Redes, VLAN y firewall": [
+"Sareak, VLANak eta suebakia",
+"Networks, VLANs and firewall"
+],
+"Servidores y copias en la nube": [
+"Zerbitzariak eta hodeiko kopiak",
+"Servers and cloud backups"
+],
+"Respuesta en 4 horas": [
+"Erantzuna 4 ordutan",
+"Response within 4 hours"
+],
+"Facturación TicketBAI": [
+"TicketBAI fakturazioa",
+"TicketBAI invoicing"
+],
+"Pedir propuesta": [
+"Proposamena eskatu",
+"Request a proposal"
+],
+"Precios de ejemplo, sin IVA.": [
+"Adibidezko prezioak, BEZik gabe.",
+"Sample prices, excluding VAT."
+],
+"Cursos para que nadie se quede atrás": [
+"Inor atzean gera ez dadin ikastaroak",
+"Courses so nobody gets left behind"
+],
+"Grupos pequeños, lenguaje claro y práctica con tu propio dispositivo. Colaboramos con los centros de mayores y asociaciones vecinales de Deusto.": [
+"Talde txikiak, hizkera argia eta praktika zure gailuarekin. Deustuko adinekoen zentroekin eta auzo-elkarteekin elkarlanean aritzen gara.",
+"Small groups, plain language and practice on your own device. We work with Deusto's senior centres and neighbourhood associations."
+],
+"Nivel 0": [
+"0 maila",
+"Level 0"
+],
+"Mi primer móvil": [
+"Nire lehen mugikorra",
+"My first smartphone"
+],
+"Llamadas, WhatsApp, fotos y videollamadas con la familia. Y cómo evitar estafas.": [
+"Deiak, WhatsApp, argazkiak eta bideodeiak familiarekin. Eta iruzurrak nola saihestu.",
+"Calls, WhatsApp, photos and video calls with family. And how to avoid scams."
+],
+"4 sesiones · martes": [
+"4 saio · asteartea",
+"4 sessions · Tuesday"
+],
+"Trámites online sin miedo": [
+"Izapideak sarean, beldurrik gabe",
+"Online paperwork without fear"
+],
+"Cita médica en la Carpeta de Salud, certificado Izenpe y gestiones en el SEPE.": [
+"Mediku-hitzordua Osasun Karpetan, Izenpe ziurtagiria eta SEPEko izapideak.",
+"Doctor's appointments in the Carpeta de Salud, the Izenpe certificate and SEPE procedures."
+],
+"3 sesiones · jueves": [
+"3 saio · osteguna",
+"3 sessions · Thursday"
+],
+"Intermedio": [
+"Erdi-maila",
+"Intermediate"
+],
+"Ofimática y nube": [
+"Ofimatika eta hodeia",
+"Office software and cloud"
+],
+"Documentos, hojas de cálculo, correo y copias de seguridad para mejorar tu empleabilidad.": [
+"Dokumentuak, kalkulu-orriak, posta eta segurtasun-kopiak, zure enplegagarritasuna hobetzeko.",
+"Documents, spreadsheets, email and backups to boost your employability."
+],
+"6 sesiones · lunes": [
+"6 saio · astelehena",
+"6 sessions · Monday"
+],
+"Avanzado": [
+"Aurreratua",
+"Advanced"
+],
+"Monta tu propio PC": [
+"Muntatu zure ordenagailua",
+"Build your own PC"
+],
+"Elige componentes, móntalo en nuestro taller e instala el sistema operativo.": [
+"Aukeratu osagaiak, muntatu gure tailerrean eta instalatu sistema eragilea.",
+"Choose components, build it in our workshop and install the operating system."
+],
+"2 sesiones · sábado": [
+"2 saio · larunbata",
+"2 sessions · Saturday"
+],
+"Alquila el taller:": [
+"Alokatu tailerra:",
+"Rent the workshop:"
+],
+"puesto con estación de soldadura, kit de destornilladores de precisión, pulsera antiestática y software de diagnóstico. 10 € la hora o bono de 5 horas por 40 €.": [
+"soldadura-estazioa, doitasunezko torloju-kita, eskumuturreko antiestatikoa eta diagnostiko-softwarea dituen postua. 10 € orduko edo 5 orduko bonua 40 €-an.",
+"a bench with a soldering station, precision screwdriver kit, anti-static wrist strap and diagnostic software. 10 € per hour or a 5-hour pass for 40 €."
+],
+"Reservar puesto": [
+"Postua erreserbatu",
+"Book a bench"
+],
+"Paga como prefieras, cuando esté arreglado": [
+"Ordaindu nahi duzun moduan, konponduta dagoenean",
+"Pay however you like, once it's fixed"
+],
+"El diagnóstico es gratis y no cobramos nada por adelantado. Todas las facturas cumplen TicketBAI.": [
+"Diagnostikoa doakoa da eta ez dugu ezer kobratzen aldez aurretik. Faktura guztiek TicketBAI betetzen dute.",
+"The diagnosis is free and we charge nothing up front. All invoices comply with TicketBAI."
+],
+"Débito o crédito, con datáfono en la tienda y también con el repartidor en tu puerta.": [
+"Zordunketa edo kreditua, datafonoarekin dendan eta baita banatzailearekin zure atean ere.",
+"Debit or credit, with a card reader in the shop and also with the courier at your door."
+],
+"En la tienda o al recibir tu equipo en casa. El repartidor lleva cambio.": [
+"Dendan edo zure gailua etxean jasotzean. Banatzaileak txanpon-aldaketa darama.",
+"In the shop or when you receive your device at home. The courier carries change."
+],
+"Te enviamos la solicitud de pago al móvil cuando aceptas el presupuesto.": [
+"Ordainketa-eskaera mugikorrera bidaltzen dizugu aurrekontua onartzen duzunean.",
+"We send a payment request to your phone when you accept the quote."
+],
+"Para empresas con contrato de mantenimiento, con factura mensual.": [
+"Mantentze-kontratua duten enpresentzat, hileko fakturarekin.",
+"For businesses with a maintenance contract, with a monthly invoice."
+],
+"Reparar antes que tirar": [
+"Konpondu bota baino lehen",
+"Repair before you throw away"
+],
+"Alargar la vida de un ordenador es lo más sostenible que puedes hacer con él. Cuidamos cada equipo durante todo su ciclo: lo que tiene arreglo se repara, lo que funciona tiene una segunda vida con borrado seguro de datos, y lo que no, se entrega a Indumetal Recycling, gestor autorizado de residuos electrónicos en Bizkaia.": [
+"Ordenagailu baten bizitza luzatzea da harekin egin dezakezun gauzarik jasangarriena. Gailu bakoitza bere ziklo osoan zaintzen dugu: konponbidea duena konpondu egiten da, dabilenak bigarren bizitza bat du datuak modu seguruan ezabatuta, eta gainerakoa Indumetal Recycling-i ematen zaio, Bizkaiko hondakin elektronikoen kudeatzaile baimenduari.",
+"Extending a computer's life is the most sustainable thing you can do with it. We look after every device through its whole life cycle: what can be fixed is repaired, what works gets a second life with its data securely wiped, and the rest goes to Indumetal Recycling, an authorised e-waste manager in Bizkaia."
+],
+"Ciclo de vida de un equipo: comprar, usar, reparar, segunda vida y reciclar": [
+"Gailu baten bizi-zikloa: erosi, erabili, konpondu, bigarren bizitza eta birziklatu",
+"A device's life cycle: buy, use, repair, second life and recycle"
+],
+"Comprar": [
+"Erosi",
+"Buy"
+],
+"Usar": [
+"Erabili",
+"Use"
+],
+"Reparar": [
+"Konpondu",
+"Repair"
+],
+"Segunda vida": [
+"Bigarren bizitza",
+"Second life"
+],
+"Reciclar": [
+"Birziklatu",
+"Recycle"
+],
+"ODS 4 · Educación de calidad": [
+"GJH 4 · Kalitatezko hezkuntza",
+"SDG 4 · Quality education"
+],
+"Cursos para mejorar la empleabilidad y facilitar los trámites con la administración.": [
+"Enplegagarritasuna hobetzeko eta administrazioarekiko izapideak errazteko ikastaroak.",
+"Courses that boost employability and make dealing with public services easier."
+],
+"ODS 5 · Igualdad de género": [
+"GJH 5 · Genero-berdintasuna",
+"SDG 5 · Gender equality"
+],
+"Mismo número de mujeres que de hombres en el equipo.": [
+"Emakume eta gizon kopuru bera taldean.",
+"The same number of women and men on the team."
+],
+"ODS 8 · Trabajo decente": [
+"GJH 8 · Lan duina",
+"SDG 8 · Decent work"
+],
+"Montaje, cableado y logística con Lantegi Batuak, y empleo inclusivo con Fundación ONCE.": [
+"Muntaketa, kableatzea eta logistika Lantegi Batuakekin, eta enplegu inklusiboa ONCE Fundazioarekin.",
+"Assembly, cabling and logistics with Lantegi Batuak, and inclusive employment with Fundación ONCE."
+],
+"ODS 12 · Consumo responsable": [
+"GJH 12 · Kontsumo arduratsua",
+"SDG 12 · Responsible consumption"
+],
+"Compra a medida, segunda mano y reciclaje con gestor autorizado.": [
+"Neurrirako erosketa, bigarren eskukoa eta birziklapena kudeatzaile baimenduarekin.",
+"Buying only what you need, second-hand and recycling with an authorised manager."
+],
+"Lo que dicen nuestros clientes": [
+"Gure bezeroek diotena",
+"What our customers say"
+],
+"Reseñas de ejemplo para el proyecto: aquí irían las opiniones reales de Google.": [
+"Proiekturako adibidezko iritziak: hemen Googleko benetako iritziak egongo lirateke.",
+"Sample reviews for the project: real Google reviews would go here."
+],
+"¿Tu equipo no va como debería?": [
+"Zure gailuak ez du behar bezala funtzionatzen?",
+"Is your device not working as it should?"
+],
+"Pide la recogida hoy y mañana lo estamos revisando. El diagnóstico es gratis y no pagas nada si no aceptas el presupuesto.": [
+"Eskatu jasotzea gaur eta bihar berrikusten ariko gara. Diagnostikoa doakoa da eta ez duzu ezer ordainduko aurrekontua onartzen ez baduzu.",
+"Book a pickup today and we'll be checking it tomorrow. The diagnosis is free and you pay nothing if you don't accept the quote."
+],
+"El equipo": [
+"Taldea",
+"The team"
+],
+"Cuatro socios formados en sistemas y desarrollo, cada uno al frente de un área.": [
+"Sistemetan eta garapenean prestatutako lau bazkide, bakoitza arlo baten buru.",
+"Four partners trained in systems and development, each leading one area."
+],
+"Dirección general y RRHH": [
+"Zuzendaritza nagusia eta GGBB",
+"General management and HR"
+],
+"Estrategia, coordinación de las áreas y relación con proveedores y colaboradores.": [
+"Estrategia, arloen koordinazioa eta hornitzaile eta kolaboratzaileekiko harremana.",
+"Strategy, coordinating the areas and relations with suppliers and partners."
+],
+"Logística y marketing": [
+"Logistika eta marketina",
+"Logistics and marketing"
+],
+"Rutas de recogida y entrega, almacén, imagen de marca y redes sociales.": [
+"Jasotze- eta entrega-ibilbideak, biltegia, marka-irudia eta sare sozialak.",
+"Pickup and delivery routes, warehouse, brand image and social media."
+],
+"Finanzas y compras": [
+"Finantzak eta erosketak",
+"Finance and purchasing"
+],
+"Contabilidad, precios, ayudas y negociación con proveedores.": [
+"Kontabilitatea, prezioak, laguntzak eta hornitzaileekiko negoziazioa.",
+"Accounting, pricing, grants and negotiating with suppliers."
+],
+"Operaciones y soporte": [
+"Eragiketak eta laguntza teknikoa",
+"Operations and support"
+],
+"Taller técnico, atención al cliente, reservas y cursos.": [
+"Tailer teknikoa, bezeroarentzako arreta, erreserbak eta ikastaroak.",
+"Technical workshop, customer service, bookings and courses."
+],
+"Ven a vernos a Deusto": [
+"Etorri gu ikustera Deustura",
+"Come and see us in Deusto"
+],
+"Estamos en la avenida Lehendakari Aguirre, a pocos minutos del metro. Escríbenos y te respondemos en el día.": [
+"Lehendakari Agirre etorbidean gaude, metrotik minutu gutxira. Idatzi iezaguzu eta egun berean erantzungo dizugu.",
+"We're on Avenida Lehendakari Aguirre, a few minutes from the metro. Write to us and we'll reply the same day."
+],
+"Dirección": [
+"Helbidea",
+"Address"
+],
+"Horario": [
+"Ordutegia",
+"Opening hours"
+],
+"Sábados 10:00–14:00": [
+"Larunbatak 10:00–14:00",
+"Saturdays 10:00–14:00"
+],
+"Teléfono y WhatsApp": [
+"Telefonoa eta WhatsApp",
+"Phone and WhatsApp"
+],
+"Correo": [
+"Posta",
+"Email"
+],
+"Mapa ilustrativo de Deusto con la avenida Lehendakari Aguirre, el metro y la ría": [
+"Deustuko mapa ilustratua, Lehendakari Agirre etorbidea, metroa eta itsasadarra",
+"Illustrated map of Deusto with Avenida Lehendakari Aguirre, the metro and the estuary"
+],
+"Av. Lehendakari Aguirre": [
+"Lehendakari Agirre etorb.",
+"Lehendakari Aguirre Ave."
+],
+"Ría de Bilbao": [
+"Bilboko itsasadarra",
+"Bilbao Estuary"
+],
+"Parque": [
+"Parkea",
+"Park"
+],
+"Abrir en Google Maps": [
+"Google Mapsen ireki",
+"Open in Google Maps"
+],
+"Mapa ilustrativo. Para llegar, usa el botón de Google Maps.": [
+"Mapa ilustratua. Iristeko, erabili Google Mapsen botoia.",
+"Illustrated map. To get here, use the Google Maps button."
+],
+"Escríbenos": [
+"Idatzi iezaguzu",
+"Write to us"
+],
+"Nombre y apellidos *": [
+"Izen-abizenak *",
+"Full name *"
+],
+"Correo electrónico *": [
+"Posta elektronikoa *",
+"Email *"
+],
+"Asunto *": [
+"Gaia *",
+"Subject *"
+],
+"Elige un asunto": [
+"Aukeratu gai bat",
+"Choose a subject"
+],
+"Consulta sobre una reparación": [
+"Konponketa bati buruzko kontsulta",
+"Question about a repair"
+],
+"Estado de mi reparación": [
+"Nire konponketaren egoera",
+"Status of my repair"
+],
+"Plan Básico para empresas": [
+"Enpresentzako Oinarrizko plana",
+"Basic plan for businesses"
+],
+"Plan Profesional para empresas": [
+"Enpresentzako plan profesionala",
+"Professional plan for businesses"
+],
+"Plan a medida para empresas": [
+"Enpresentzako neurrirako plana",
+"Custom plan for businesses"
+],
+"Cursos de formación": [
+"Prestakuntza-ikastaroak",
+"Training courses"
+],
+"Reserva del taller": [
+"Tailerraren erreserba",
+"Workshop booking"
+],
+"Vender o reciclar un equipo": [
+"Gailu bat saldu edo birziklatu",
+"Sell or recycle a device"
+],
+"Otro": [
+"Besterik",
+"Other"
+],
+"Prefiero que me contactéis por": [
+"Nahiago dut bide honetatik harremanetan jartzea",
+"I'd rather you contact me by"
+],
+"Mensaje *": [
+"Mezua *",
+"Message *"
+],
+"He leído y acepto la": [
+"Irakurri eta onartzen dut",
+"I have read and accept the"
+],
+"Enviar mensaje": [
+"Mezua bidali",
+"Send message"
+],
+"Preguntas frecuentes": [
+"Ohiko galderak",
+"Frequently asked questions"
+],
+"¿Cuánto cuesta el diagnóstico?": [
+"Zenbat balio du diagnostikoak?",
+"How much does the diagnosis cost?"
+],
+"Nada. Revisamos el equipo gratis y te enviamos un presupuesto cerrado. Si no lo aceptas, te lo devolvemos sin coste (solo el transporte si pediste recogida).": [
+"Ezer ez. Gailua doan berrikusten dugu eta aurrekontu itxia bidaltzen dizugu. Onartzen ez baduzu, kosturik gabe itzultzen dizugu (jasotzea eskatu bazenuen, garraioa bakarrik).",
+"Nothing. We check the device for free and send you a fixed quote. If you don't accept it, we return it at no cost (only transport if you asked for a pickup)."
+],
+"¿Hasta dónde hacéis recogidas a domicilio?": [
+"Noraino egiten dituzue etxeko jasotzeak?",
+"How far do you do home pickups?"
+],
+"Con nuestra furgoneta cubrimos Bilbao y alrededores. Para el resto de Bizkaia y fuera de ella enviamos un mensajero. Cada trayecto cuesta 9,90 €.": [
+"Gure furgonetarekin Bilbo eta inguruak hartzen ditugu. Bizkaiko gainerako lekuetara eta kanpora mezulari bat bidaltzen dugu. Bidaia bakoitzak 9,90 € balio du.",
+"Our van covers Bilbao and the surrounding area. For the rest of Bizkaia and beyond we send a courier. Each trip costs 9.90 €."
+],
+"¿Qué garantía tienen las reparaciones?": [
+"Zer berme dute konponketek?",
+"What warranty do repairs have?"
+],
+"Mínimo 3 meses en cada reparación. Los productos nuevos que vendemos tienen 3 años de garantía y los de segunda mano, 1 año.": [
+"Gutxienez 3 hilabete konponketa bakoitzean. Saltzen ditugun produktu berriek 3 urteko bermea dute eta bigarren eskukoek, urtebetekoa.",
+"At least 3 months on every repair. New products we sell have a 3-year warranty, and second-hand ones 1 year."
+],
+"¿Qué pasa con mis fotos y documentos?": [
+"Zer gertatzen da nire argazki eta dokumentuekin?",
+"What happens to my photos and documents?"
+],
+"El técnico solo accede a lo necesario para la reparación, como marca el RGPD. Si el disco está dañado, intentamos recuperar los datos antes de tocar nada. Los equipos que reciclamos se borran de forma segura.": [
+"Teknikariak konponketarako behar duena soilik ikusten du, DBEOk agintzen duen bezala. Diskoa kaltetuta badago, datuak berreskuratzen saiatzen gara ezer ukitu aurretik. Birziklatzen ditugun gailuak modu seguruan ezabatzen dira.",
+"The technician only accesses what the repair needs, as the GDPR requires. If the drive is damaged, we try to recover the data before touching anything. Devices we recycle are securely wiped."
+],
+"¿Cuánto tarda una reparación?": [
+"Zenbat irauten du konponketa batek?",
+"How long does a repair take?"
+],
+"Lo habitual es entre 24 horas y 4 días, según la pieza. Con la opción urgente lo hacemos en 24–48 h si la pieza está en stock.": [
+"Ohikoena 24 ordu eta 4 egun artean da, piezaren arabera. Presazko aukerarekin 24–48 ordutan egiten dugu, pieza stockean badago.",
+"Usually between 24 hours and 4 days, depending on the part. With the urgent option we do it in 24–48 h if the part is in stock."
+],
+"¿Cómo puedo pagar?": [
+"Nola ordain dezaket?",
+"How can I pay?"
+],
+"Con tarjeta (en tienda o al repartidor), en efectivo, por Bizum o, si eres empresa, por transferencia. Siempre al final y solo si has aceptado el presupuesto.": [
+"Txartelarekin (dendan edo banatzailearekin), eskudiruz, Bizum bidez edo, enpresa bazara, transferentziaz. Beti amaieran eta aurrekontua onartu baduzu bakarrik.",
+"By card (in store or with the courier), cash, Bizum or, for businesses, bank transfer. Always at the end and only if you have accepted the quote."
+],
+"Aviso legal": [
+"Lege-oharra",
+"Legal notice"
+],
+"Texto de ejemplo para un proyecto académico. Doctor CPU es una empresa ficticia.": [
+"Proiektu akademiko baterako adibidezko testua. Doctor CPU enpresa fiktizioa da.",
+"Sample text for an academic project. Doctor CPU is a fictional company."
+],
+"Titular de la web": [
+"Webgunearen titularra",
+"Website owner"
+],
+"Doctor CPU S.L. · NIF B00000000 (de ejemplo) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 944 000 000. Inscrita en el Registro Mercantil de Bizkaia (datos de ejemplo).": [
+"Doctor CPU S.L. · IFZ B00000000 (adibidezkoa) · Lehendakari Agirre etorbidea 29, 48014 Bilbo · hola@doctorcpu.eus · 944 000 000. Bizkaiko Merkataritza Erregistroan inskribatua (adibidezko datuak).",
+"Doctor CPU S.L. · Tax ID B00000000 (sample) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 944 000 000. Registered in the Bizkaia Companies Register (sample details)."
+],
+"Uso de la web": [
+"Webgunearen erabilera",
+"Use of the website"
+],
+"Quien navega por esta web acepta usarla de buena fe. Los precios mostrados son orientativos: el precio final de cada reparación se confirma por escrito tras el diagnóstico gratuito.": [
+"Webgune honetan nabigatzen duenak fede onez erabiltzea onartzen du. Erakutsitako prezioak gutxi gorabeherakoak dira: konponketa bakoitzaren azken prezioa idatziz berresten da doako diagnostikoaren ondoren.",
+"Anyone browsing this website agrees to use it in good faith. Prices shown are a guide: the final price of each repair is confirmed in writing after the free diagnosis."
+],
+"Propiedad intelectual": [
+"Jabetza intelektuala",
+"Intellectual property"
+],
+"El logotipo, los textos y las ilustraciones pertenecen a Doctor CPU. Las marcas de fabricantes citadas pertenecen a sus dueños y se nombran solo para indicar qué equipos reparamos.": [
+"Logotipoa, testuak eta ilustrazioak Doctor CPUrenak dira. Aipatutako fabrikatzaileen markak beren jabeenak dira, eta zer gailu konpontzen ditugun adierazteko soilik aipatzen dira.",
+"The logo, texts and illustrations belong to Doctor CPU. Manufacturers' brands mentioned belong to their owners and are named only to show which devices we repair."
+],
+"Política de privacidad": [
+"Pribatutasun-politika",
+"Privacy policy"
+],
+"Texto de ejemplo para un proyecto académico, basado en el RGPD y la LO 3/2018.": [
+"Proiektu akademiko baterako adibidezko testua, DBEOn eta 3/2018 LOn oinarritua.",
+"Sample text for an academic project, based on the GDPR and Spain's LO 3/2018."
+],
+"Responsable": [
+"Arduraduna",
+"Data controller"
+],
+"Doctor CPU S.L., Lehendakari Aguirre etorbidea 29, 48014 Bilbao. Contacto: hola@doctorcpu.eus.": [
+"Doctor CPU S.L., Lehendakari Agirre etorbidea 29, 48014 Bilbo. Harremana: hola@doctorcpu.eus.",
+"Doctor CPU S.L., Lehendakari Aguirre etorbidea 29, 48014 Bilbao. Contact: hola@doctorcpu.eus."
+],
+"Para qué usamos tus datos": [
+"Zertarako erabiltzen ditugu zure datuak",
+"What we use your data for"
+],
+"Gestionar tus solicitudes de reparación, la recogida y la entrega a domicilio.": [
+"Zure konponketa-eskaerak, jasotzea eta etxeko entrega kudeatzeko.",
+"To manage your repair requests, pickup and home delivery."
+],
+"Enviarte el presupuesto y avisarte del estado de tu equipo.": [
+"Aurrekontua bidaltzeko eta zure gailuaren egoeraren berri emateko.",
+"To send you the quote and keep you updated on your device."
+],
+"Emitir las facturas (TicketBAI) y atender la garantía.": [
+"Fakturak egiteko (TicketBAI) eta bermea betetzeko.",
+"To issue invoices (TicketBAI) and handle the warranty."
+],
+"Responder a tus consultas y gestionar tu inscripción en cursos.": [
+"Zure kontsultei erantzuteko eta ikastaroetako izen-ematea kudeatzeko.",
+"To answer your questions and manage course enrolment."
+],
+"Base legal": [
+"Lege-oinarria",
+"Legal basis"
+],
+"La ejecución del servicio que nos pides, tu consentimiento y el cumplimiento de obligaciones legales, como las fiscales ante la Hacienda Foral de Bizkaia.": [
+"Zuk eskatzen diguzun zerbitzua betetzea, zure baimena eta lege-betebeharrak betetzea, hala nola Bizkaiko Foru Ogasunarekiko zerga-betebeharrak.",
+"Carrying out the service you ask for, your consent and compliance with legal obligations, such as tax obligations to the Bizkaia Provincial Treasury."
+],
+"Los datos de tu dispositivo": [
+"Zure gailuko datuak",
+"The data on your device"
+],
+"El técnico solo accede a lo necesario para la reparación. No copiamos ni revisamos tus archivos. Los equipos que se reciclan o se venden de segunda mano se borran de forma segura.": [
+"Teknikariak konponketarako behar duena soilik ikusten du. Ez ditugu zure fitxategiak kopiatzen ez berrikusten. Birziklatzen edo bigarren eskuan saltzen diren gailuak modu seguruan ezabatzen dira.",
+"The technician only accesses what the repair needs. We don't copy or look through your files. Devices that are recycled or sold second-hand are securely wiped."
+],
+"Quién más los recibe": [
+"Nork jasotzen ditu gainera",
+"Who else receives it"
+],
+"Solo la Hacienda Foral cuando la ley lo exige y, si pides un envío fuera de nuestra zona, la empresa de mensajería. No vendemos ni cedemos tus datos.": [
+"Foru Ogasunak bakarrik, legeak hala eskatzen duenean, eta, gure eremutik kanpoko bidalketa bat eskatzen baduzu, mezularitza-enpresak. Ez ditugu zure datuak saltzen ez lagatzen.",
+"Only the Provincial Treasury when the law requires it and, if you ask for a delivery outside our area, the courier company. We don't sell or share your data."
+],
+"Tus derechos": [
+"Zure eskubideak",
+"Your rights"
+],
+"Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo a hola@doctorcpu.eus. También puedes reclamar ante la Agencia Española de Protección de Datos.": [
+"Zure datuetarako sarbidea, zuzenketa, ezabatzea, aurkaratzea, mugatzea edo eramangarritasuna eska ditzakezu hola@doctorcpu.eus helbidera idatzita. Datuak Babesteko Espainiako Agentzian ere erreklamazioa jar dezakezu.",
+"You can request access, rectification, erasure, objection, restriction or portability of your data by writing to hola@doctorcpu.eus. You can also complain to the Spanish Data Protection Agency (AEPD)."
+],
+"Cookies y almacenamiento": [
+"Cookieak eta biltegiratzea",
+"Cookies and storage"
+],
+"Esta web no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador lo necesario para que funcione:": [
+"Webgune honek ez du publizitate- edo jarraipen-cookierik erabiltzen. Funtzionatzeko behar duena soilik gordetzen du zure nabigatzailean:",
+"This website uses no advertising or tracking cookies. It only stores what it needs to work in your browser:"
+],
+": los productos que has reservado en la tienda.": [
+": dendan erreserbatu dituzun produktuak.",
+": the products you've reserved in the shop."
+],
+": los códigos de tus solicitudes de reparación, para que puedas seguirlas.": [
+": zure konponketa-eskaeren kodeak, haien jarraipena egin ahal izateko.",
+": the codes of your repair requests, so you can track them."
+],
+": que ya has visto este aviso.": [
+": ohar hau ikusi duzula.",
+": that you've already seen this notice."
+],
+"Las tipografías se cargan desde Google Fonts. Puedes borrar todo lo guardado desde la configuración de tu navegador o con este botón.": [
+"Letra-tipoak Google Fontsetik kargatzen dira. Gordetako guztia ezaba dezakezu zure nabigatzailearen ezarpenetatik edo botoi honekin.",
+"Fonts are loaded from Google Fonts. You can delete everything stored from your browser settings or with this button."
+],
+"Borrar mis datos guardados": [
+"Nire gordetako datuak ezabatu",
+"Delete my stored data"
+],
+"Reparación y mantenimiento de software y hardware en Bilbao. Desde 2026.": [
+"Software eta hardware konponketa eta mantentze-lanak Bilbon. 2026tik.",
+"Software and hardware repair and maintenance in Bilbao. Since 2026."
+],
+"Servicios": [
+"Zerbitzuak",
+"Services"
+],
+"Cursos y taller": [
+"Ikastaroak eta tailerra",
+"Courses and workshop"
+],
+"Ayuda": [
+"Laguntza",
+"Help"
+],
+"Formas de pago": [
+"Ordainketa-moduak",
+"Payment methods"
+],
+"Privacidad": [
+"Pribatutasuna",
+"Privacy"
+],
+"Cookies": [
+"Cookieak",
+"Cookies"
+],
+"Proyecto académico de DAM + ASIR, Centro de Estudios ALMI. Empresa ficticia: teléfono, correo, precios y reseñas son de ejemplo.": [
+"DAM + ASIR proiektu akademikoa, ALMI Ikasketa Zentroa. Enpresa fiktizioa: telefonoa, posta, prezioak eta iritziak adibidezkoak dira.",
+"DAM + ASIR academic project, Centro de Estudios ALMI. Fictional company: phone, email, prices and reviews are samples."
+],
+"Mi reserva": [
+"Nire erreserba",
+"My reservation"
+],
+"Cerrar": [
+"Itxi",
+"Close"
+],
+"Aviso de almacenamiento": [
+"Biltegiratze-oharra",
+"Storage notice"
+],
+"Sin cookies de publicidad.": [
+"Publizitate-cookierik gabe.",
+"No advertising cookies."
+],
+"Solo guardamos en tu navegador tu reserva y tus solicitudes para que la web funcione.": [
+"Zure erreserba eta eskaerak bakarrik gordetzen ditugu zure nabigatzailean, webguneak funtziona dezan.",
+"We only store your reservation and requests in your browser so the website works."
+],
+"Más información": [
+"Informazio gehiago",
+"More information"
+],
+"Entendido": [
+"Ulertuta",
+"Got it"
+],
+"Volver arriba": [
+"Gora itzuli",
+"Back to top"
+],
+"Sobremesa": [
+"Mahaigainekoa",
+"Desktop"
+],
+"Móvil": [
+"Mugikorra",
+"Phone"
+],
+"Tablet": [
+"Tableta",
+"Tablet"
+],
+"Consola": [
+"Kontsola",
+"Console"
+],
+"Pantalla rota o sin imagen": [
+"Pantaila apurtuta edo irudirik gabe",
+"Broken screen or no picture"
+],
+"La batería no dura": [
+"Bateriak ez du irauten",
+"Battery doesn't last"
+],
+"1–2 días": [
+"1–2 egun",
+"1–2 days"
+],
+"Va lento o tiene virus": [
+"Motel doa edo birusa du",
+"Slow or has a virus"
+],
+"No enciende": [
+"Ez da pizten",
+"Won't turn on"
+],
+"3–5 días": [
+"3–5 egun",
+"3–5 days"
+],
+"Mejora: SSD y memoria RAM": [
+"Hobekuntza: SSDa eta RAM memoria",
+"Upgrade: SSD and RAM"
+],
+"Recuperar datos borrados o de un disco dañado": [
+"Ezabatutako datuak edo kaltetutako disko batekoak berreskuratu",
+"Recover deleted data or data from a damaged drive"
+],
+"3–7 días": [
+"3–7 egun",
+"3–7 days"
+],
+"Conector de carga o puertos": [
+"Karga-konektorea edo atakak",
+"Charging port or other ports"
+],
+"1–3 días": [
+"1–3 egun",
+"1–3 days"
+],
+"Se calienta o hace ruido: limpieza y pasta térmica": [
+"Berotu egiten da edo zarata ateratzen du: garbiketa eta pasta termikoa",
+"Overheats or is noisy: cleaning and thermal paste"
+],
+"Instalar Windows o Linux y programas": [
+"Windows edo Linux eta programak instalatu",
+"Install Windows or Linux and software"
+],
+"Entrega en casa": [
+"Etxean entregatzea",
+"Home delivery"
+],
+"Confirmar solicitud": [
+"Eskaera berretsi",
+"Confirm request"
+],
+"Indica la marca y el modelo (aunque sea aproximado).": [
+"Adierazi marka eta modeloa (gutxi gorabehera bada ere).",
+"Enter the brand and model (even roughly)."
+],
+"Cuéntanos un poco más qué le pasa (mínimo 10 caracteres).": [
+"Kontatu pixka bat gehiago zer gertatzen zaion (gutxienez 10 karaktere).",
+"Tell us a bit more about what's wrong (at least 10 characters)."
+],
+"Escribe la dirección de recogida.": [
+"Idatzi jasotzeko helbidea.",
+"Enter the pickup address."
+],
+"Recogemos en Bizkaia: el código postal empieza por 48.": [
+"Bizkaian jasotzen dugu: posta-kodea 48rekin hasten da.",
+"We collect in Bizkaia: the postcode starts with 48."
+],
+"Elige un día a partir de mañana.": [
+"Aukeratu bihartik aurrerako egun bat.",
+"Choose a day from tomorrow onwards."
+],
+"Los domingos no hacemos recogidas. Elige otro día.": [
+"Igandeetan ez dugu jasotzerik egiten. Aukeratu beste egun bat.",
+"We don't do pickups on Sundays. Choose another day."
+],
+"Escribe tu nombre y apellidos.": [
+"Idatzi zure izen-abizenak.",
+"Enter your full name."
+],
+"Escribe un teléfono de 9 cifras.": [
+"Idatzi 9 digituko telefono bat.",
+"Enter a 9-digit phone number."
+],
+"Revisa el correo electrónico.": [
+"Berrikusi posta elektronikoa.",
+"Check your email address."
+],
+"Necesitamos que aceptes la política de privacidad.": [
+"Pribatutasun-politika onartu behar duzu.",
+"You need to accept the privacy policy."
+],
+"Recibirás el presupuesto tras el diagnóstico gratuito.": [
+"Aurrekontua doako diagnostikoaren ondoren jasoko duzu.",
+"You'll get the quote after the free diagnosis."
+],
+"Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.": [
+"Dendan itxaroten zaitugu, Lehendakari Agirre 29an, zure gailuarekin eta kode honekin.",
+"We'll see you at the shop at Lehendakari Aguirre 29 with your device and this code."
+],
+"Solicitud recibida": [
+"Eskaera jasota",
+"Request received"
+],
+"Equipo recogido": [
+"Gailua jasota",
+"Device collected"
+],
+"Diagnóstico gratuito": [
+"Doako diagnostikoa",
+"Free diagnosis"
+],
+"Presupuesto": [
+"Aurrekontua",
+"Quote"
+],
+"En reparación": [
+"Konpontzen",
+"Being repaired"
+],
+"Control de calidad": [
+"Kalitate-kontrola",
+"Quality check"
+],
+"Listo para entregar": [
+"Entregatzeko prest",
+"Ready for delivery"
+],
+"Entregado": [
+"Entregatuta",
+"Delivered"
+],
+"Tarjeta al repartidor": [
+"Txartela banatzaileari",
+"Card to the courier"
+],
+"149 € (129 € + 19,80 € de transporte)": [
+"149 € (129 € + 19,80 € garraioa)",
+"149 € (129 € + 19.80 € transport)"
+],
+"Entregado en tienda · recogida en tienda": [
+"Dendan utzita · dendan jasotzea",
+"Dropped off in store · collect in store"
+],
+"Batería nueva de calidad original": [
+"Jatorrizko kalitateko bateria berria",
+"New original-quality battery"
+],
+"Mano de obra": [
+"Eskulana",
+"Labour"
+],
+"Total con IVA": [
+"Guztira, BEZa barne",
+"Total incl. VAT"
+],
+"Tu presupuesto está listo. Acéptalo y lo tendrás reparado en 24 horas.": [
+"Zure aurrekontua prest dago. Onartu eta 24 ordutan konponduta izango duzu.",
+"Your quote is ready. Accept it and it'll be repaired within 24 hours."
+],
+"Se calienta o hace ruido": [
+"Berotu egiten da edo zarata ateratzen du",
+"Overheats or is noisy"
+],
+"Efectivo a la entrega": [
+"Eskudirua entregatzean",
+"Cash on delivery"
+],
+"64,80 € (45 € + 19,80 € de transporte)": [
+"64,80 € (45 € + 19,80 € garraioa)",
+"64.80 € (45 € + 19.80 € transport)"
+],
+"Tu consola va en la furgoneta. Llegará hoy entre las 18:30 y las 20:00. Puedes pagar en efectivo o con tarjeta al repartidor.": [
+"Zure kontsola furgonetan doa. Gaur iritsiko da 18:30 eta 20:00 artean. Eskudiruz edo txartelarekin ordain diezaiokezu banatzaileari.",
+"Your console is in the van. It'll arrive today between 18:30 and 20:00. You can pay the courier in cash or by card."
+],
+"Entrega en tienda": [
+"Dendan utzita",
+"Dropped off in store"
+],
+"devolución a domicilio": [
+"etxera itzultzea",
+"returned to your home"
+],
+"recogida en tienda": [
+"dendan jasotzea",
+"collect in store"
+],
+"No encontramos ese código": [
+"Ez dugu kode hori aurkitu",
+"We can't find that code"
+],
+"Revisa que tenga el formato DC-26-0000. Si acabas de pedir la reparación en otro dispositivo, llámanos al 944 000 000.": [
+"Egiaztatu DC-26-0000 formatua duela. Konponketa beste gailu batetik eskatu berri baduzu, deitu 944 000 000 zenbakira.",
+"Check it follows the format DC-26-0000. If you just requested the repair from another device, call us on 944 000 000."
+],
+"Presupuesto: pendiente de tu respuesta": [
+"Aurrekontua: zure erantzunaren zain",
+"Quote: awaiting your reply"
+],
+"Presupuesto rechazado": [
+"Aurrekontua baztertuta",
+"Quote declined"
+],
+"Aceptar presupuesto": [
+"Aurrekontua onartu",
+"Accept quote"
+],
+"Rechazar": [
+"Baztertu",
+"Decline"
+],
+"Técnico": [
+"Teknikaria",
+"Technician"
+],
+"Asignando…": [
+"Esleitzen…",
+"Assigning…"
+],
+"Forma de pago": [
+"Ordainketa-modua",
+"Payment method"
+],
+"Importe": [
+"Zenbatekoa",
+"Amount"
+],
+"Tras el diagnóstico": [
+"Diagnostikoaren ondoren",
+"After the diagnosis"
+],
+"89 € al recoger": [
+"89 € jasotzean",
+"89 € on collection"
+],
+"Presupuesto aceptado. Estamos cambiando la batería: podrás recogerlo mañana a partir de las 11:00.": [
+"Aurrekontua onartuta. Bateria aldatzen ari gara: bihar 11:00etatik aurrera jaso ahal izango duzu.",
+"Quote accepted. We're replacing the battery: you can collect it tomorrow from 11:00."
+],
+"Presupuesto aceptado": [
+"Aurrekontua onartuta",
+"Quote accepted"
+],
+"Has rechazado el presupuesto. Tu móvil está listo para recoger sin coste.": [
+"Aurrekontua baztertu duzu. Zure mugikorra kosturik gabe jasotzeko prest dago.",
+"You declined the quote. Your phone is ready to collect at no cost."
+],
+"Escribe tu código de seguimiento.": [
+"Idatzi zure jarraipen-kodea.",
+"Enter your tracking code."
+],
+"Tus solicitudes en este navegador:": [
+"Zure eskaerak nabigatzaile honetan:",
+"Your requests in this browser:"
+],
+"Componentes": [
+"Osagaiak",
+"Components"
+],
+"Hasta 3.500 MB/s. Tu equipo arranca en segundos.": [
+"3.500 MB/s arte. Zure ordenagailua segundo gutxitan abiarazten da.",
+"Up to 3,500 MB/s. Your computer boots in seconds."
+],
+"Memoria RAM DDR4 16 GB": [
+"RAM memoria DDR4 16 GB",
+"DDR4 RAM 16 GB"
+],
+"Kit 2 × 8 GB a 3200 MHz para portátil o sobremesa.": [
+"2 × 8 GB-ko kita 3200 MHz-etan, eramangarri edo mahaigainekorako.",
+"2 × 8 GB kit at 3200 MHz for laptop or desktop."
+],
+"Tarjeta gráfica RTX 4060 8 GB": [
+"RTX 4060 8 GB txartel grafikoa",
+"RTX 4060 8 GB graphics card"
+],
+"Para jugar en 1080p y edición de vídeo.": [
+"1080p-n jokatzeko eta bideoak editatzeko.",
+"For 1080p gaming and video editing."
+],
+"Fuente 650 W 80 Plus Bronze": [
+"650 W-ko elikatze-iturria, 80 Plus Bronze",
+"650 W 80 Plus Bronze power supply"
+],
+"Silenciosa y con protecciones completas.": [
+"Isila eta babes osoarekin.",
+"Quiet, with full protections."
+],
+"Accesorios": [
+"Osagarriak",
+"Accessories"
+],
+"Teclado mecánico": [
+"Teklatu mekanikoa",
+"Mechanical keyboard"
+],
+"Switches rojos, retroiluminado, distribución española.": [
+"Etengailu gorriak, atzeko argiztapena, espainiar banaketa.",
+"Red switches, backlit, Spanish layout."
+],
+"Ratón inalámbrico": [
+"Hari gabeko sagua",
+"Wireless mouse"
+],
+"Silencioso, receptor USB y Bluetooth.": [
+"Isila, USB hargailua eta Bluetootha.",
+"Silent, USB receiver and Bluetooth."
+],
+"Cargador USB-C 65 W": [
+"65 W-ko USB-C kargagailua",
+"65 W USB-C charger"
+],
+"Carga portátil, tablet y móvil con un solo cargador.": [
+"Kargatu eramangarria, tableta eta mugikorra kargagailu bakarrarekin.",
+"Charge your laptop, tablet and phone with one charger."
+],
+"Segunda mano": [
+"Bigarren eskukoa",
+"Second-hand"
+],
+"i5, 16 GB RAM, SSD 512 GB. Revisado y con 1 año de garantía.": [
+"i5, 16 GB RAM, SSD 512 GB. Berrikusia eta urtebeteko bermearekin.",
+"i5, 16 GB RAM, 512 GB SSD. Checked, with a 1-year warranty."
+],
+"i5, 8 GB RAM, SSD 256 GB. Perfecto para oficina.": [
+"i5, 8 GB RAM, SSD 256 GB. Bulegorako ezin hobea.",
+"i5, 8 GB RAM, 256 GB SSD. Perfect for the office."
+],
+"Batería al 90 % o más. Revisado y con 1 año de garantía.": [
+"Bateria % 90ean edo gehiago. Berrikusia eta urtebeteko bermearekin.",
+"Battery at 90 % or more. Checked, with a 1-year warranty."
+],
+"Todo": [
+"Guztia",
+"All"
+],
+"Reacondicionado": [
+"Birgaitua",
+"Refurbished"
+],
+"Últimas unidades": [
+"Azken unitateak",
+"Last units"
+],
+"Disponible en tienda": [
+"Dendan eskuragarri",
+"Available in store"
+],
+"Reservar": [
+"Erreserbatu",
+"Reserve"
+],
+"Añadido a tu reserva": [
+"Zure erreserbara gehituta",
+"Added to your reservation"
+],
+"Te la llevamos en 24–48 h.": [
+"24–48 ordutan eramango dizugu.",
+"We'll deliver it in 24–48 h."
+],
+"La tendrás preparada en tienda en 24 h.": [
+"24 ordutan prest izango duzu dendan.",
+"It'll be ready in store in 24 h."
+],
+"Te avisaremos por SMS.": [
+"SMS bidez abisatuko dizugu.",
+"We'll text you."
+],
+"Web de demostración: no se ha enviado ningún pedido.": [
+"Erakusketa-webgunea: ez da eskaerarik bidali.",
+"Demo website: no order has been sent."
+],
+"Todavía no has reservado nada.": [
+"Oraindik ez duzu ezer erreserbatu.",
+"You haven't reserved anything yet."
+],
+"Ver la tienda": [
+"Denda ikusi",
+"Visit the shop"
+],
+"/ ud.": [
+"/ unit.",
+"/ unit"
+],
+"Quitar uno": [
+"Bat kendu",
+"Remove one"
+],
+"Añadir uno": [
+"Bat gehitu",
+"Add one"
+],
+"Recoger en tienda": [
+"Dendan jaso",
+"Collect in store"
+],
+"Gratis · en 24 h": [
+"Doan · 24 ordutan",
+"Free · within 24 h"
+],
+"A domicilio": [
+"Etxera",
+"Home delivery"
+],
+"Subtotal": [
+"Azpitotala",
+"Subtotal"
+],
+"Envío": [
+"Bidalketa",
+"Delivery"
+],
+"Pagas al recogerlo o al recibirlo: tarjeta, efectivo o Bizum.": [
+"Jasotzean edo hartzean ordaintzen duzu: txartela, eskudirua edo Bizum.",
+"Pay when you collect or receive it: card, cash or Bizum."
+],
+"Confirmar reserva": [
+"Erreserba berretsi",
+"Confirm reservation"
+],
+"Me recogieron el portátil en casa por la tarde y en tres días lo tenía de vuelta con la pantalla nueva. Muy cómodo ver cada paso en el móvil.": [
+"Arratsaldean etxean jaso zidaten eramangarria eta hiru egunera pantaila berriarekin itzuli zidaten. Oso erosoa urrats bakoitza mugikorrean ikustea.",
+"They collected my laptop from home in the afternoon and three days later I had it back with a new screen. Seeing every step on my phone was really handy."
+],
+"Reparación con recogida": [
+"Konponketa, etxean jasota",
+"Repair with pickup"
+],
+"Con 74 años no me aclaraba con la cita del médico por internet. En el curso me lo explicaron con mucha paciencia y ahora lo hago yo solo.": [
+"74 urterekin ez nintzen moldatzen mediku-hitzordua internet bidez eskatzen. Ikastaroan pazientzia handiz azaldu zidaten eta orain neuk egiten dut.",
+"At 74 I couldn't manage booking the doctor online. On the course they explained it very patiently and now I do it myself."
+],
+"Curso de trámites online": [
+"Sareko izapideen ikastaroa",
+"Online paperwork course"
+],
+"Tenemos el plan profesional para nuestros 9 equipos. Cuando algo falla se conectan en remoto y lo arreglan en el momento.": [
+"Plan profesionala dugu gure 9 gailuentzat. Zerbait huts egiten duenean, urrunetik konektatu eta unean bertan konpontzen dute.",
+"We have the professional plan for our 9 computers. When something fails they connect remotely and fix it on the spot."
+],
+"Mantenimiento para empresas": [
+"Enpresentzako mantentze-lanak",
+"Business maintenance"
+],
+"Monté mi primer PC en su taller con ayuda de un técnico. Me aconsejaron no gastar de más en la gráfica y acertaron.": [
+"Nire lehen ordenagailua haien tailerrean muntatu nuen teknikari baten laguntzaz. Txartel grafikoan gehiegi ez gastatzeko aholkatu zidaten, eta asmatu zuten.",
+"I built my first PC in their workshop with help from a technician. They advised me not to overspend on the graphics card, and they were right."
+],
+"Escribe tu nombre.": [
+"Idatzi zure izena.",
+"Enter your name."
+],
+"El teléfono debe tener 9 cifras.": [
+"Telefonoak 9 digitu izan behar ditu.",
+"The phone number must have 9 digits."
+],
+"Elige un asunto.": [
+"Aukeratu gai bat.",
+"Choose a subject."
+],
+"Escribe tu mensaje (mínimo 10 caracteres).": [
+"Idatzi zure mezua (gutxienez 10 karaktere).",
+"Write your message (at least 10 characters)."
+],
+"Debes aceptar la política de privacidad.": [
+"Pribatutasun-politika onartu behar duzu.",
+"You must accept the privacy policy."
+],
+"Datos borrados de este navegador": [
+"Datuak nabigatzaile honetatik ezabatuta",
+"Data deleted from this browser"
+],
+"Contacto y ayuda": [
+"Harremana eta laguntza",
+"Contact and help"
+],
+"L–V 10:00–14:00 y 16:30–20:00 · S 10:00–14:00": [
+"Al–Or 10:00–14:00 eta 16:30–20:00 · La 10:00–14:00",
+"Mon–Fri 10:00–14:00 and 16:30–20:00 · Sat 10:00–14:00"
+],
+"L–V 10:00–14:00 y 16:30–20:00": [
+"Al–Or 10:00–14:00 eta 16:30–20:00",
+"Mon–Fri 10:00–14:00 and 16:30–20:00"
+],
+"hoy": [
+"gaur",
+"today"
+],
+"Elige día y hora para traer tu equipo": [
+"Aukeratu eguna eta ordua zure gailua ekartzeko",
+"Choose a day and time to bring in your device"
+],
+"Días anteriores": [
+"Aurreko egunak",
+"Previous days"
+],
+"Días siguientes": [
+"Hurrengo egunak",
+"Next days"
+],
+"Libre": [
+"Libre",
+"Available"
+],
+"Ocupado": [
+"Okupatuta",
+"Booked"
+],
+"Completo": [
+"Beteta",
+"Full"
+],
+"Hoy": [
+"Gaur",
+"Today"
+],
+"Cuándo": [
+"Noiz",
+"When"
+],
+"Elige un día y una hora para tu cita en tienda.": [
+"Aukeratu egun bat eta ordu bat dendako hitzordurako.",
+"Choose a day and time for your shop appointment."
+],
+"¿Cómo quieres que te avisemos de cada cambio?": [
+"Nola nahi duzu aldaketa bakoitzaren berri ematea?",
+"How should we notify you of each change?"
+],
+"Al teléfono que nos des": [
+"Ematen diguzun telefonora",
+"To the phone number you give us"
+],
+"Con el detalle y el presupuesto": [
+"Xehetasunekin eta aurrekontuarekin",
+"With the details and the quote"
+],
+"Avisos de esta reparación": [
+"Konponketa honen abisuak",
+"Notifications for this repair"
+],
+"Te avisamos en cuanto cambie el estado de tu equipo.": [
+"Zure gailuaren egoera aldatu bezain laster abisatzen dizugu.",
+"We notify you as soon as your device's status changes."
+],
+"Historial de avisos": [
+"Abisuen historia",
+"Notification history"
+],
+"Todavía no te hemos enviado ningún aviso.": [
+"Oraindik ez dizugu abisurik bidali.",
+"We haven't sent you any notifications yet."
+],
+"Demo: avanzar al siguiente estado": [
+"Demo: hurrengo egoerara aurreratu",
+"Demo: move to the next status"
+],
+"Botón de demostración: simula que el técnico actualiza la reparación. No se envía ningún SMS ni correo real.": [
+"Erakusketa-botoia: teknikariak konponketa eguneratzen duela simulatzen du. Ez da benetako SMS edo mezurik bidaltzen.",
+"Demo button: it simulates the technician updating the repair. No real text message or email is sent."
+],
+"Avisos actualizados": [
+"Abisuak eguneratuta",
+"Notifications updated"
+],
+"Estado actualizado. Activa los avisos para enterarte al momento.": [
+"Egoera eguneratuta. Aktibatu abisuak berehala jakiteko.",
+"Status updated. Turn on notifications to hear about it straight away."
+],
+"Piezas y material": [
+"Piezak eta materiala",
+"Parts and materials"
+],
+"Tu presupuesto está listo. Revísalo y acéptalo para que empecemos la reparación.": [
+"Zure aurrekontua prest dago. Berrikusi eta onartu konponketarekin has gaitezen.",
+"Your quote is ready. Review and accept it so we can start the repair."
+],
+"Presupuesto aceptado. Ya estamos con la reparación y te avisaremos cuando esté lista.": [
+"Aurrekontua onartuta. Konponketarekin hasi gara eta prest dagoenean abisatuko dizugu.",
+"Quote accepted. We're on the repair and will let you know when it's ready."
+],
+"Has rechazado el presupuesto. Tu equipo está listo para devolverlo sin coste de reparación.": [
+"Aurrekontua baztertu duzu. Zure gailua konponketa-kosturik gabe itzultzeko prest dago.",
+"You declined the quote. Your device is ready to be returned with no repair charge."
+],
+"Hemos recibido tu equipo en la tienda. Empezamos con el diagnóstico gratuito.": [
+"Zure gailua dendan jaso dugu. Doako diagnostikoarekin hasiko gara.",
+"We've received your device in the shop. We're starting the free diagnosis."
+],
+"Hemos recogido tu equipo. Empezamos con el diagnóstico gratuito.": [
+"Zure gailua jaso dugu. Doako diagnostikoarekin hasiko gara.",
+"We've collected your device. We're starting the free diagnosis."
+],
+"Estamos haciendo el diagnóstico gratuito de tu equipo.": [
+"Zure gailuaren doako diagnostikoa egiten ari gara.",
+"We're carrying out the free diagnosis of your device."
+],
+"Estamos reparando tu equipo.": [
+"Zure gailua konpontzen ari gara.",
+"We're repairing your device."
+],
+"Tu equipo está pasando el control de calidad.": [
+"Zure gailua kalitate-kontrola pasatzen ari da.",
+"Your device is going through quality control."
+],
+"Tu equipo está listo y saldrá en el próximo reparto a domicilio.": [
+"Zure gailua prest dago eta hurrengo etxez etxeko banaketan aterako da.",
+"Your device is ready and will go out on the next home delivery run."
+],
+"Tu equipo está listo. Puedes pasar a recogerlo por la tienda.": [
+"Zure gailua prest dago. Dendara etor zaitezke jasotzera.",
+"Your device is ready. You can collect it from the shop."
+],
+"Entregado. Gracias por confiar en Doctor CPU: tu garantía de 3 meses empieza hoy.": [
+"Entregatuta. Eskerrik asko Doctor CPUn konfiantza izateagatik: zure 3 hilabeteko bermea gaur hasten da.",
+"Delivered. Thank you for trusting Doctor CPU: your 3-month warranty starts today."
+],
+"Mensajes": [
+"Mezuak",
+"Messages"
+],
+"ahora": [
+"orain",
+"now"
+],
+"¿Tienes un negocio?": [
+"Negozio bat duzu?",
+"Run a business?"
+],
+"Planes de mantenimiento para comercios y oficinas desde 49 € al mes.": [
+"Denda eta bulegoentzako mantentze-planak, hilean 49 €-tik aurrera.",
+"Maintenance plans for shops and offices from 49 € a month."
+],
+"Ver planes para empresas →": [
+"Ikusi enpresentzako planak →",
+"See business plans →"
+],
+"Recuperación de datos": [
+"Datuak berreskuratzea",
+"Data recovery"
+],
+"Fotos y documentos de discos dañados, móviles o memorias USB. Primero el diagnóstico y después el presupuesto, sin sorpresas.": [
+"Argazkiak eta dokumentuak disko kaltetuetatik, mugikorretatik edo USB memorietatik. Lehenengo diagnostikoa eta gero aurrekontua, ezustekorik gabe.",
+"Photos and documents from damaged drives, phones or USB sticks. Diagnosis first, then the quote, with no surprises."
+],
+"Desde 79 €": [
+"79 €-tik aurrera",
+"From 79 €"
+],
+"Para empresas y pedidos grandes, con factura TicketBAI.": [
+"Enpresentzat eta eskaera handientzat, TicketBAI fakturarekin.",
+"For businesses and large orders, with a TicketBAI invoice."
+],
+"Taller técnico, atención al cliente y reservas.": [
+"Tailer teknikoa, bezeroarentzako arreta eta erreserbak.",
+"Technical workshop, customer service and bookings."
+],
+"Responder a tus consultas.": [
+"Zure kontsultei erantzuteko.",
+"To answer your questions."
+],
+"Compré un ThinkPad reacondicionado para la universidad. Funciona como nuevo y me lo dieron con un año de garantía.": [
+"ThinkPad birgaitu bat erosi nuen unibertsitaterako. Berria bezala dabil eta urtebeteko bermearekin eman zidaten.",
+"I bought a refurbished ThinkPad for university. It works like new and came with a one-year warranty."
+],
+"Tienda de segunda mano": [
+"Bigarren eskuko denda",
+"Second-hand shop"
+],
+"Se me estropeó el disco del portátil con las fotos de diez años. Recuperaron casi todo y me explicaron cada paso.": [
+"Eramangarriaren diskoa hondatu zitzaidan hamar urteko argazkiekin. Ia dena berreskuratu zuten eta urrats bakoitza azaldu zidaten.",
+"My laptop drive died with ten years of photos on it. They recovered almost everything and explained every step."
+],
+"Fotos del equipo (opcional)": [
+"Gailuaren argazkiak (aukerakoa)",
+"Photos of the device (optional)"
+],
+"Haz una foto o elígela de la galería": [
+"Atera argazki bat edo aukeratu galeriatik",
+"Take a photo or pick one from your gallery"
+],
+"Hasta 4 fotos · JPG o PNG": [
+"Gehienez 4 argazki · JPG edo PNG",
+"Up to 4 photos · JPG or PNG"
+],
+"Así vemos el estado antes de recogerlo y el presupuesto es más exacto.": [
+"Horrela, jaso aurretik egoera ikusten dugu eta aurrekontua zehatzagoa da.",
+"That way we can see its condition beforehand and the quote is more accurate."
+],
+"Fotos": [
+"Argazkiak",
+"Photos"
+],
+"Sin fotos": [
+"Argazkirik gabe",
+"No photos"
+],
+"Quitar foto": [
+"Argazkia kendu",
+"Remove photo"
+],
+"Foto del equipo": [
+"Gailuaren argazkia",
+"Photo of the device"
+],
+"Solo se pueden subir imágenes.": [
+"Irudiak bakarrik igo daitezke.",
+"Only images can be uploaded."
+],
+"Máximo 4 fotos.": [
+"Gehienez 4 argazki.",
+"Maximum 4 photos."
+],
+"Fotos que nos enviaste": [
+"Bidali dizkiguzun argazkiak",
+"Photos you sent us"
+],
+"El técnico las revisa antes del diagnóstico.": [
+"Teknikariak diagnostikoaren aurretik berrikusten ditu.",
+"The technician reviews them before the diagnosis."
+],
+"Web de demostración: teléfono, correo, precios y reseñas son de ejemplo.": [
+"Erakusketa-webgunea: telefonoa, posta, prezioak eta iritziak adibidezkoak dira.",
+"Demo website: phone, email, prices and reviews are samples."
+],
+"Texto de ejemplo para la web de demostración de Doctor CPU.": [
+"Doctor CPUren erakusketa-webgunerako adibidezko testua.",
+"Sample text for the Doctor CPU demo website."
+],
+"Texto de ejemplo, basado en el RGPD y la LO 3/2018.": [
+"Adibidezko testua, DBEOn eta 3/2018 LOn oinarritua.",
+"Sample text, based on the GDPR and Spain's LO 3/2018."
+],
+"Reseñas de ejemplo: aquí irán las opiniones reales de Google.": [
+"Adibidezko iritziak: hemen Googleko benetako iritziak egongo dira.",
+"Sample reviews: real Google reviews will go here."
+],
+"Más": [
+"Gehiago",
+"More"
+],
+"Seguir": [
+"Jarraitu",
+"Track"
+],
+"Instala la app de Doctor CPU": [
+"Instalatu Doctor CPU aplikazioa",
+"Install the Doctor CPU app"
+],
+"Tu seguimiento, a un toque": [
+"Zure jarraipena, ukitu batera",
+"Your tracking, one tap away"
+],
+"Instalar": [
+"Instalatu",
+"Install"
+],
+"Tenla en tu pantalla de inicio y mira tu reparación con un toque.": [
+"Izan ezazu hasierako pantailan eta ikusi zure konponketa ukitu batekin.",
+"Keep it on your home screen and check your repair with one tap."
+],
+"Ya tienes la app instalada.": [
+"Aplikazioa instalatuta duzu jada.",
+"You already have the app installed."
+],
+"En iPhone: pulsa Compartir y después «Añadir a pantalla de inicio».": [
+"iPhonean: sakatu Partekatu eta gero «Gehitu hasierako pantailan».",
+"On iPhone: tap Share and then \"Add to Home Screen\"."
+],
+"Abre la web en el navegador de tu móvil y elige «Instalar app» o «Añadir a pantalla de inicio» en el menú.": [
+"Ireki webgunea mugikorreko nabigatzailean eta aukeratu menuan «Instalatu aplikazioa» edo «Gehitu hasierako pantailan».",
+"Open the website in your phone's browser and choose \"Install app\" or \"Add to Home Screen\" from the menu."
+],
+"App instalada": [
+"Aplikazioa instalatuta",
+"App installed"
+],
+"Más opciones": [
+"Aukera gehiago",
+"More options"
+],
+"Contacto y ubicación": [
+"Harremana eta kokapena",
+"Contact and location"
+],
+"Cookies y datos guardados": [
+"Cookieak eta gordetako datuak",
+"Cookies and stored data"
+],
+"Navegación de la app": [
+"Aplikazioaren nabigazioa",
+"App navigation"
+]
+};
