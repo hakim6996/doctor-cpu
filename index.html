@@ -563,6 +563,55 @@ html{scrollbar-color:#2c3d85 #081029}
 .tabbar a[aria-current=page]::before{content:"";position:absolute;top:4px;left:50%;width:44px;height:30px;transform:translateX(-50%);border-radius:12px;background:rgba(125,211,252,.14);box-shadow:0 0 18px rgba(125,211,252,.35);z-index:-1}
 .tl li.n i{box-shadow:0 0 0 6px rgba(249,168,212,.15),0 0 16px rgba(249,168,212,.6)}
 @media(prefers-reduced-motion:reduce){.aurora i,.flow,.hero h1 span,.hero .pri::after,.ctab .pri::after,.marq .trk2,.rform::before,.res::before,.ctab .wm,.hero .wrap>div>*,.hero .scene{animation:none!important}}
+
+/* chat de ayuda */
+.chatfab{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#06213a;background:linear-gradient(135deg,#8fdcfd,#38bdf8 60%,#a5b4fc);box-shadow:0 14px 34px -10px rgba(56,189,248,.8);transition:transform .2s}
+.chatfab:hover{transform:scale(1.06)}
+.chatfab .ic{width:28px;height:28px;stroke-width:2}
+.chatfab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #7dd3fc;animation:fabring 2.8s ease-out infinite;pointer-events:none}
+@keyframes fabring{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.45);opacity:0}}
+.chatfab[aria-expanded=true]::after{display:none}
+html body .totop{bottom:92px}
+.chat{position:fixed;right:20px;bottom:92px;z-index:40;width:min(390px,calc(100vw - 40px));height:min(620px,calc(100dvh - 140px));display:grid;grid-template-rows:auto 1fr auto auto auto;background:linear-gradient(180deg,#121d4b,#0c1538);border:1px solid rgba(125,211,252,.25);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;animation:chatin .22s ease-out}
+@keyframes chatin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.chath{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(120deg,rgba(56,189,248,.18),rgba(165,180,252,.12));border-bottom:1px solid var(--line)}
+.chath b{display:block;font:600 16px "Space Grotesk",sans-serif}
+.chath small{color:var(--mut);font-size:12.5px}
+.chath>div{flex:1}
+.chatav{position:relative;width:40px;height:40px;flex:none}
+.chatav svg{width:40px;height:40px}
+.chatav i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #121d4b}
+.chatx{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.chatx:hover{border-color:var(--cy)}
+.chatlog{overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.bub{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.bub.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,#7dd3fc,#38bdf8);color:#06213a;border-bottom-right-radius:5px;font-weight:500}
+.bub .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+.bub .acts a,.bub .acts button{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:var(--cy);background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.35);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer}
+.bub .acts a:hover,.bub .acts button:hover{background:rgba(125,211,252,.2)}
+.bub.typing{display:flex;gap:5px;padding:14px}
+.bub.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dot 1.2s infinite}
+.bub.typing i:nth-child(2){animation-delay:.15s}.bub.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.chatchips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.chatchips:empty{display:none}
+.chatchips button{flex:none;font:500 13px Inter,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chatchips button:hover{border-color:var(--cy);color:var(--cy)}
+.chatf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:rgba(8,16,41,.6)}
+.chatf input{flex:1;min-height:44px;border-radius:999px;padding:0 16px;font-size:15px}
+.chatsend{width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,#8fdcfd,#38bdf8);color:#06213a}
+.chatsend:disabled{opacity:.5;cursor:default}
+.chatn{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--mut);text-align:center;background:rgba(8,16,41,.6)}
+@media(max-width:760px){
+  html body .chatfab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:14px;width:54px;height:54px}
+  html body .totop{bottom:calc(148px + env(safe-area-inset-bottom,0px))}
+  #cookie:not([hidden]) ~ .chatfab{display:none}
+  html body .chat{inset:0;width:auto;height:100dvh;border-radius:0;border:0;z-index:70;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .chath{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+  .bub{max-width:90%}
+}
+@media(prefers-reduced-motion:reduce){.chatfab::after,.chat,.bub.typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -591,7 +640,7 @@ html{scrollbar-color:#2c3d85 #081029}
 <symbol id="i-recy" viewBox="0 0 24 24"><path d="M7 19H4.5a1.5 1.5 0 0 1-1.3-2.2L5 13.5M17 19h2.5a1.5 1.5 0 0 0 1.3-2.2L19 13.5M9.5 5.5l1.2-2a1.5 1.5 0 0 1 2.6 0l2.2 3.8M7 19h10M5 13.5l-2-.5M5 13.5l.6-2M15.5 7.3l.6 1.9M15.5 7.3l-2 .4M17 19l-1.5 1.5M17 19l-1.5-1.5"/></symbol>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
@@ -1195,6 +1244,14 @@ html{scrollbar-color:#2c3d85 #081029}
 <div class="lb" id="lb" hidden><img id="lbImg" alt=""><button class="x" type="button" id="lbX" aria-label="Cerrar">✕</button></div>
 <button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
+<button class="chatfab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="sr">Abrir el chat de ayuda</span></button>
+<section class="chat" id="chat" role="dialog" aria-labelledby="chatT" hidden>
+  <div class="chath"><span class="chatav" aria-hidden="true"><svg><use href="#logo"/></svg><i></i></span><div><b id="chatT">Asistente Doctor CPU</b><small id="chatS">En línea · responde al momento</small></div><button class="chatx" id="chatX" type="button" aria-label="Cerrar el chat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="chatlog" id="chatLog" role="log" aria-live="polite" translate="no"></div>
+  <div class="chatchips" id="chatChips" translate="no"></div>
+  <form class="chatf" id="chatF" novalidate><label class="sr" for="chatIn">Escribe tu pregunta</label><input id="chatIn" autocomplete="off" maxlength="400" placeholder="Escribe tu pregunta…"><button class="chatsend" type="submit" aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button></form>
+  <p class="chatn" id="chatN" translate="no"></p>
+</section>
 <script src="i18n.js"></script>
 <script>
 {
@@ -1234,6 +1291,11 @@ const F = {
   invSent:{ es:m=>`Factura enviada a ${m}`, eu:m=>`Faktura bidalita: ${m}`, en:m=>`Invoice sent to ${m}` },
   invMail:{ es:d=>`Te adjuntamos la factura de la reparación de tu ${d}. ¡Gracias por confiar en Doctor CPU!`, eu:d=>`Zure ${d} gailuaren konponketaren faktura erantsita doa. Eskerrik asko Doctor CPUn konfiantza izateagatik!`, en:d=>`Please find attached the invoice for the repair of your ${d}. Thank you for trusting Doctor CPU!` },
   invWarr:{ es:d=>`Tu reparación tiene garantía hasta el ${d} (RD 58/1988). Guarda esta factura: la necesitarás si tienes que hacer cualquier reclamación.`, eu:d=>`Zure konponketak ${d} arte du bermea (58/1988 EED). Gorde faktura hau: edozein erreklamazio egiteko beharko duzu.`, en:d=>`Your repair is under warranty until ${d} (Royal Decree 58/1988). Keep this invoice: you will need it for any claim.` },
+  chatStatus:{ es:(d,c,st)=>`Tu ${d} (${c}) está en: ${st}.`, eu:(d,c,st)=>`Zure ${d} (${c}) egoera: ${st}.`, en:(d,c,st)=>`Your ${d} (${c}) is at: ${st}.` },
+  chatNoCode:{ es:c=>`No encuentro el código ${c}. Revisa que esté bien escrito (formato DC-26-0000) o prueba con DC-26-1042, que es de ejemplo.`, eu:c=>`Ez dut ${c} kodea aurkitzen. Egiaztatu ondo idatzita dagoela (DC-26-0000 formatua) edo probatu DC-26-1042 adibidearekin.`, en:c=>`I can't find code ${c}. Check it is typed correctly (format DC-26-0000) or try the sample code DC-26-1042.` },
+  chatPrice:{ es:(p,d,a,b,tm)=>`${p} en ${d}: entre ${a} y ${b} €, en ${tm}. El diagnóstico es gratis y no pagas nada hasta aceptar el presupuesto.`, eu:(p,d,a,b,tm)=>`${p} (${d}): ${a} eta ${b} € artean, ${tm}. Diagnostikoa doakoa da eta ez duzu ezer ordaintzen aurrekontua onartu arte.`, en:(p,d,a,b,tm)=>`${p} on a ${d}: between ${a} and ${b} €, in ${tm}. The diagnosis is free and you pay nothing until you accept the quote.` },
+  chatNA:{ es:(p,d)=>`No tenemos un precio fijo para «${p}» en ${d}. Tráelo y te hacemos un diagnóstico gratis con presupuesto cerrado.`, eu:(p,d)=>`Ez dugu prezio finkorik «${p}» konponketarako (${d}). Ekarri eta doako diagnostikoa egingo dizugu, aurrekontu itxiarekin.`, en:(p,d)=>`We don't have a fixed price for "${p}" on a ${d}. Bring it in and we'll do a free diagnosis with a fixed quote.` },
+  chatWhatProb:{ es:d=>`Vale, un ${d}. ¿Qué le pasa?`, eu:d=>`Ados, ${d} bat. Zer gertatzen zaio?`, en:d=>`OK, a ${d}. What's wrong with it?` },
   payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
 };
 const f = (k, ...a) => F[k][LANG](...a);
@@ -1245,7 +1307,7 @@ const fdate = (d, long) => {
 };
 const ORIG = new WeakMap();
 const walk = root => {
-  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest('script,style') ? 1 : 2 });
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest('script,style,[translate="no"]') ? 1 : 2 });
   let n;
   while ((n = tw.nextNode())) {
     let o = ORIG.get(n); if (o === undefined) { o = n.nodeValue; ORIG.set(n, o); }
@@ -1947,6 +2009,190 @@ addEventListener('hashchange', route);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('load', () => setTimeout(route, 0));
 
+/* chat de ayuda: asistente propio + IA de Claude cuando la web se abre desde Claude */
+const chatEl = $('#chat'), chatLog = $('#chatLog'), chatIn = $('#chatIn'), chatFab = $('#chatFab');
+const CH = { msgs: [], chips: 'main', ctx: {}, hist: [], ai: null, busy: false, opened: false };
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then(sm => { CH.ai = sm || null; if (CH.opened) drawChat(); }, () => {}); } catch (e) {}
+const nrm = x => ' ' + String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ\- ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+const hasW = (x, ws) => ws.some(w => x.includes(' ' + w));
+const KDEV = { portatil:['portatil','laptop','eramangarri','notebook','macbook','ultrabook'], sobremesa:['sobremesa','pc ','torre','desktop','ordenador de mesa','mahaigain','sobremesas'], movil:['movil','moviles','iphone','samsung','xiaomi','telefono','phone','mugikor','smartphone','android','pixel','redmi'], tablet:['tablet','ipad','tableta'], consola:['consola','ps5','ps4','playstation','xbox','switch','nintendo','kontsola','console','play '] };
+const KPROB = { bateria:['bateria','battery','dura poco','se descarga'], lento:['lento','lenta','virus','slow','motel','malware','tarda en arrancar'], noenc:['no enciende','no arranca','no se enciende','wont turn on','won t turn on','doesnt turn on','ez da pizten','ez du pizten','no funciona','muerto'], ssd:['ssd','ram ','memoria','mejorar','mejora','upgrade','ampliar'], datos:['recuperar','recover','datos borrados','datos perdidos','he perdido','fotos borradas','disco danado','berreskura'], conector:['conector','puerto','no carga','charging','kargatu','enchufe'], limpieza:['calienta','ruido','ventilador','limpieza','limpiar','overheat','noise','fan ','berotu','zarata','garbi'], so:['windows','linux','formatear','sistema operativo','reinstal','format '], pantalla:['pantalla','screen','pantail','display','cristal','cracked','apurtu'] };
+const KINT = [
+  ['greet',['hola','buenas','buenos dias','kaixo','egun on','arratsalde on','hello','hi ','hey ','good morning']],
+  ['thanks',['gracias','eskerrik','mila esker','thank','thanks','genial','perfecto']],
+  ['human',['persona','humano','hablar con','llamar','telefono','whatsapp','contacto','contactar','human','person','call','phone number','contact','pertsona','deitu','harreman']],
+  ['track',['seguimiento','seguir','estado','donde esta mi','donde esta el','como va','mi reparacion','track','status','where is','jarraipen','egoera','nola doa']],
+  ['time',['cuanto tarda','cuanto tiempo','tarda','dias','horas','urgente','rapido','how long','urgent','fast','denbora','luze','presazko']],
+  ['hours',['horario','a que hora','abierto','abris','abre ','cerrais','cierra','open','hours','closing','ordutegi','ireki','itxi']],
+  ['pickup',['recogida','recoger','domicilio','a casa','mi casa','furgoneta','envio','pickup','pick up','collect','delivery','etxe','jaso','bidal']],
+  ['address',['direccion','donde estais','ubicacion','como llego','metro','mapa','address','where are','location','helbide','non zaudete','kokapen']],
+  ['warranty',['garantia','warranty','guarantee','berme']],
+  ['pay',['pago','pagar','con tarjeta','tarjeta de credito','datafono','bizum','efectivo','transferencia','payment','pay ','card ','cash','ordain','txartel']],
+  ['coupon',['cupon','reciclar','reciclaje','recicla','viejo','recycle','coupon','kupoi','birziklat','zahar']],
+  ['privacy',['privacidad','mis datos personales','borrado','seguro mis','privacy','pribatutasun','rgpd']],
+  ['shop',['tienda','comprar','segunda mano','reacondicionado','componente','grafica','accesorio','shop','buy','refurbished','denda','erosi','bigarren']],
+  ['invoice',['factura','ticketbai','invoice','faktura','justificante','recibo']],
+  ['workshop',['taller','alquilar','alquiler','montar yo','workshop','rent','tailer','alokatu']],
+  ['book',['cita','reservar','reserva','pedir','book','appointment','hitzordu','erreserb','eskatu']],
+  ['diag',['diagnostico','diagnosis','diagnostiko','presupuesto gratis','revisar']],
+  ['price',['precio','cuesta','cuanto','coste','barato','price','cost','how much','prezio','zenbat','kostatu','aurrekontu','presupuesto']]
+];
+const ACT = { book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
+const RULE = {
+  greet:{ t:'¡Hola! Soy el asistente de Doctor CPU. Pregúntame lo que quieras: precios, recogidas, el estado de tu reparación, horarios…' },
+  thanks:{ t:'¡A ti! Si necesitas algo más, aquí estoy.' },
+  pickup:{ t:'Recogemos y entregamos en tu casa u oficina en Bilbao y alrededores por 9,90 € cada trayecto. Eliges el día y la franja al hacer la reserva y lo sigues todo desde el móvil.', a:['book'] },
+  trackAsk:{ t:'Escríbeme tu código de seguimiento (por ejemplo DC-26-1042) y te digo cómo va.' },
+  hours:{ t:'Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.', a:['map'] },
+  address:{ t:'Estamos en Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto), a pocos minutos del metro.', a:['map','contact'] },
+  warranty:{ t:'Todas las reparaciones tienen 3 meses de garantía y los productos nuevos, 3 años. Los equipos de segunda mano llevan 1 año.' },
+  pay:{ t:'Puedes pagar con tarjeta, efectivo, Bizum o transferencia. Solo pagas cuando aceptas el presupuesto: el diagnóstico es gratis.' },
+  coupon:{ t:'Por cada equipo viejo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Aceptamos cualquier marca, aunque no funcione.', a:['recycle'] },
+  privacy:{ t:'Tus datos están seguros: no miramos tus archivos y, si un equipo se recicla o se vende, hacemos antes un borrado seguro. Te recomendamos hacer una copia de seguridad antes de traerlo.' },
+  time:{ t:'Depende de la avería: una limpieza o instalar Windows, unas 24 h; una pantalla, 2–4 días; recuperar datos, 3–7 días. Con la opción urgente lo intentamos en 24–48 h (+25 %).', a:['quote'] },
+  shop:{ t:'En la tienda tenemos componentes (SSD, RAM, gráficas, fuentes), accesorios y equipos de segunda mano revisados con 1 año de garantía. Los reservas online y los recoges o te los llevamos.', a:['shop'] },
+  invoice:{ t:'Al reservar puedes descargar el justificante de tu cita en PDF, y al terminar la reparación, la factura en PDF desde el seguimiento o recibirla por email.', a:['track'] },
+  human:{ t:'Claro. Llámanos o escríbenos por WhatsApp al 944 000 000, escríbenos a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.', a:['contact'] },
+  workshop:{ t:'Si prefieres hacerlo tú, alquila un puesto en nuestro taller por 10 € la hora, con herramientas profesionales y un técnico cerca para ayudarte.', a:['contact'] },
+  book:{ t:'Puedes pedir la reparación en 3 pasos: tu equipo, cómo nos llega (tienda o recogida) y tus datos. Al terminar te damos un código de seguimiento y un justificante en PDF.', a:['book'] },
+  diag:{ t:'El diagnóstico es siempre gratis. Te enviamos un presupuesto cerrado y, si no lo aceptas, te devolvemos el equipo sin coste (solo el transporte si pediste recogida).', a:['quote'] },
+  priceGen:{ t:'Te digo el precio al momento. ¿Qué equipo es?' },
+  fallback:{ t:'No estoy seguro de haberte entendido. Prueba con otra frase o elige una de estas opciones:' },
+  aiErr:{ t:'Ahora mismo no puedo responder a eso con la IA. Te contesto con lo que sé o puedes hablar con una persona.' }
+};
+const MAINCH = [['price','¿Cuánto cuesta?'],['track','Seguir mi reparación'],['pickup','Recogida a domicilio'],['hours','Horario y dirección'],['coupon','Cupón de reciclaje'],['human','Hablar con una persona']];
+const stateOf = o => t(o.cur === 3 && o.pending ? PEND : o.declined && o.cur === 3 ? 'Presupuesto rechazado' : STEPS[o.cur]);
+const botText = m => {
+  if (m.ai !== undefined) return m.ai;
+  if (m.k === 'status') { const o = ORD[m.code]; return o ? f('chatStatus', devOf(o), m.code, stateOf(o)) + '\n' + noteOf(o) : ''; }
+  if (m.k === 'noCode') return f('chatNoCode', m.code);
+  if (m.k === 'price') { const [a, b] = range(m.dev, m.prob, false); return f('chatPrice', probName(m.prob), devName(m.dev).toLowerCase(), a, b, t(probOf(m.prob)[3])); }
+  if (m.k === 'priceNA') return f('chatNA', probName(m.prob), devName(m.dev).toLowerCase());
+  if (m.k === 'whatProb') return f('chatWhatProb', devName(m.dev).toLowerCase());
+  if (m.k === 'hours') return t(RULE.hours.t) + '\n' + ($('#openTxt').textContent || '');
+  return t(RULE[m.k] ? RULE[m.k].t : m.k);
+};
+const actsOf = m => m.acts || (RULE[m.k] && RULE[m.k].a) || [];
+const drawChat = () => {
+  if (!CH.msgs.length) CH.msgs.push({ who: 'bot', k: 'greet' });
+  chatLog.innerHTML = CH.msgs.map((m, i) => {
+    if (m.who === 'me') return `<div class="bub me">${esc(m.text)}</div>`;
+    if (m.typing) return `<div class="bub bot typing" aria-label="${esc(t('Escribiendo…'))}"><i></i><i></i><i></i></div>`;
+    const acts = actsOf(m).map(a => a === 'trackCode' ? `<button type="button" data-ct="${esc(m.code)}">${esc(t('Ver seguimiento completo'))}</button>` : a === 'bookThis' ? `<button type="button" data-cb="${esc(m.dev)}|${esc(m.prob)}">${esc(t('Pedir esta reparación'))}</button>` : ACT[a] ? `<a href="${ACT[a][0]}"${a === 'map' ? ' target="_blank" rel="noopener"' : ''}>${esc(t(ACT[a][1]))}</a>` : '').join('');
+    return `<div class="bub bot" data-i="${i}">${esc(botText(m))}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+  }).join('');
+  const c = CH.chips;
+  const chips = c === 'main' ? MAINCH.map(([k, l]) => [`k:${k}`, t(l)]) : c === 'dev' ? DEVS.filter(d => !CH.ctx.prob || probOf(CH.ctx.prob)[2][d[0]]).map(d => [`d:${d[0]}`, t(d[1])]) : c === 'prob' ? probsFor(CH.ctx.dev).map(p => [`p:${p[0]}`, t(p[1])]) : [];
+  $('#chatChips').innerHTML = chips.map(([v, l]) => `<button type="button" data-chip="${esc(v)}">${esc(l)}</button>`).join('');
+  $('#chatN').textContent = t(CH.ai ? 'Respuestas con IA (Claude): pueden contener errores. Web de demostración.' : 'Asistente automático de demostración. Para dudas concretas, habla con una persona.');
+  chatLog.scrollTop = chatLog.scrollHeight;
+};
+const histText = m => m.who === 'me' ? m.text : botText(m);
+const say = (m, delay) => new Promise(res => {
+  const ty = { who: 'bot', typing: true }; CH.msgs.push(ty); drawChat();
+  setTimeout(() => { CH.msgs.splice(CH.msgs.indexOf(ty), 1, m); CH.hist.push({ role: 'assistant', content: histText(m) }); drawChat(); res(); }, delay ?? 550);
+});
+const findCode = x => { const mm = x.toUpperCase().match(/DC[\s-]*26[\s-]*(\d{4})/); return mm ? 'DC-26-' + mm[1] : null; };
+const detect = (x, map) => Object.keys(map).find(k => hasW(x, map[k]));
+const ruleReply = async raw => {
+  const x = nrm(raw), ctx = CH.ctx;
+  let code = findCode(raw);
+  if (!code && ctx.await === 'code') { const d = raw.match(/\b(\d{4})\b/); if (d) code = 'DC-26-' + d[1]; }
+  if (code) { ctx.await = null; CH.chips = 'main'; return say(ORD[code] ? { who: 'bot', k: 'status', code, acts: ['trackCode'] } : { who: 'bot', k: 'noCode', code }); }
+  const dev = detect(x, KDEV), prob = detect(x, KPROB);
+  const intent = (KINT.find(([, ws]) => hasW(x, ws)) || [])[0];
+  const d2 = dev || ((prob || ctx.await === 'dev' || ctx.await === 'prob') && ctx.dev), p2 = prob || ((dev || ctx.await) && ctx.prob);
+  if (prob || (dev && (intent === 'price' || ctx.await)) || (intent === 'price' && (ctx.dev || ctx.prob))) return priceFlow(d2 || null, p2 || null);
+  if (intent === 'price') return priceFlow(null, null);
+  if (intent === 'track') { ctx.await = 'code'; CH.chips = null; return say({ who: 'bot', k: 'trackAsk' }); }
+  if (intent) { ctx.await = null; CH.chips = 'main'; return say({ who: 'bot', k: intent }); }
+  if (dev) return priceFlow(dev, null);
+  CH.chips = 'main'; return say({ who: 'bot', k: 'fallback' });
+};
+const priceFlow = (dev, prob) => {
+  const ctx = CH.ctx; ctx.dev = dev; ctx.prob = prob;
+  if (!dev) { ctx.await = 'dev'; CH.chips = 'dev'; return say({ who: 'bot', k: 'priceGen' }); }
+  if (!prob) { ctx.await = 'prob'; CH.chips = 'prob'; return say({ who: 'bot', k: 'whatProb', dev }); }
+  ctx.await = null; CH.ctx = {}; CH.chips = 'main';
+  return say(probOf(prob)[2][dev] ? { who: 'bot', k: 'price', dev, prob, acts: ['bookThis', 'quote'] } : { who: 'bot', k: 'priceNA', dev, prob, acts: ['book', 'contact'] });
+};
+const kb = () => {
+  const L = { es: 'castellano', eu: 'euskera (batua)', en: 'inglés' }[LANG];
+  const prices = PROBS.map(p => `- ${p[1]} (${p[3]}): ` + Object.entries(p[2]).map(([d, r]) => `${DEVS.find(x => x[0] === d)[1]} ${r[0]}–${r[1]} €`).join(', ')).join('\n');
+  return `Eres el asistente del chat de la web de Doctor CPU, una tienda-taller de reparación de ordenadores, portátiles, móviles, tablets y consolas en Bilbao. Es un proyecto de empresa de estudiantes de ASIR del Centro de Estudios ALMI y la web es una demostración: teléfono, correo, precios y reseñas son de ejemplo.
+Responde SIEMPRE en ${L}, en texto plano sin markdown ni listas con asteriscos, breve (como mucho 90 palabras), cercano y profesional. Puedes responder a cualquier pregunta que te hagan; si es de tecnología, da consejos útiles y prácticos; si encaja, recomienda el servicio de Doctor CPU. No inventes datos de la empresa que no estén aquí; si no lo sabes, ofrece hablar con una persona. No pidas datos personales.
+Si procede, termina con una última línea exactamente así: "ACCIONES: " seguido de hasta 2 de estas palabras separadas por comas: reserva, presupuesto, seguimiento, tienda, reciclar, contacto, mapa.
+DATOS DE DOCTOR CPU
+- Dirección: Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto), cerca del metro de Deusto y Sarriko.
+- Horario: lunes a viernes 10:00–14:00 y 16:30–20:00; sábados 10:00–14:00; domingos cerrado. Ahora mismo: ${$('#openTxt').textContent}. Hoy es ${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.
+- Contacto: teléfono y WhatsApp 944 000 000, correo hola@doctorcpu.eus, formulario de contacto en la web.
+- Diagnóstico siempre gratis y presupuesto cerrado; no se paga nada hasta aceptar el presupuesto. Si no lo aceptas, se devuelve sin coste (solo el transporte si pediste recogida).
+- Recogida y entrega a domicilio en Bilbao y alrededores (Bizkaia): 9,90 € por trayecto. Urgente: 24–48 h si hay pieza, +25 %.
+- Garantía: 3 meses en reparaciones (RD 58/1988), 3 años en productos nuevos, 1 año en segunda mano.
+- Pago: tarjeta, efectivo, Bizum o transferencia. Facturas con TicketBAI; factura en PDF descargable y justificante de cita en PDF.
+- Seguimiento online con código DC-26-0000 y avisos por SMS o correo.
+- Tienda: SSD, RAM, gráficas, fuentes, accesorios y equipos reacondicionados (ThinkPad, HP EliteDesk, iPhone 12).
+- Taller de alquiler: 10 € la hora con herramientas y un técnico cerca.
+- Reciclaje: cupón de 10 € para la próxima reparación por cada equipo viejo, válido 6 meses; borrado seguro de datos; gestor autorizado Indumetal Recycling.
+- Equipo: Alexis Montenegro (dirección y RRHH), Abdelhakim Braidiz (logística y marketing), Goizalde Martin (finanzas y compras), Renan Soto (operaciones y soporte).
+PRECIOS ORIENTATIVOS CON IVA
+${prices}`;
+};
+const AIACT = { reserva:'book', presupuesto:'quote', seguimiento:'track', tienda:'shop', reciclar:'recycle', contacto:'contact', mapa:'map' };
+const splitAi = txt => { const i = txt.search(/\n?\s*ACCIONES\s*:/i); let body = i < 0 ? txt : txt.slice(0, i); if (i < 0) body = body.replace(/\n\s*A(C(C(I(O(N(E(S)?)?)?)?)?)?)?\s*$/i, ''); const acts = i < 0 ? [] : txt.slice(i).replace(/^[\s\S]*?:/, '').split(/[,\s]+/).map(w => AIACT[nrm(w).trim()]).filter(Boolean).slice(0, 2); return [body.replace(/\*\*/g, '').trim(), acts]; };
+const aiReply = async raw => {
+  const ty = { who: 'bot', typing: true }; CH.msgs.push(ty); drawChat();
+  const m = { who: 'bot', ai: '', acts: [] };
+  const turns = [{ role: 'user', content: kb() }].concat(CH.hist.slice(-12));
+  try {
+    const { text } = await CH.ai(turns, { modelTier: 'quick', cache: false, onText: ({ text }) => {
+      if (CH.msgs.includes(ty)) { CH.msgs.splice(CH.msgs.indexOf(ty), 1, m); drawChat(); }
+      m.ai = splitAi(text)[0]; const b = chatLog.querySelector(`[data-i="${CH.msgs.indexOf(m)}"]`); if (b) { b.textContent = m.ai; chatLog.scrollTop = chatLog.scrollHeight; }
+    } });
+    const [body, acts] = splitAi(text); m.ai = body || t(RULE.fallback.t); m.acts = acts;
+    if (CH.msgs.includes(ty)) CH.msgs.splice(CH.msgs.indexOf(ty), 1, m);
+    CH.hist.push({ role: 'assistant', content: m.ai }); CH.chips = 'main'; drawChat();
+  } catch (e) {
+    if (CH.msgs.includes(ty)) CH.msgs.splice(CH.msgs.indexOf(ty), 1);
+    if (CH.msgs.includes(m) && !m.ai) CH.msgs.splice(CH.msgs.indexOf(m), 1);
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e && e.code)) CH.ai = null;
+    if (e && e.code === 'cancelled') { drawChat(); return; }
+    await ruleReply(raw);
+  }
+};
+const send = async (raw, payload) => {
+  raw = String(raw || '').trim().slice(0, 400); if (!raw || CH.busy) return;
+  CH.busy = true; $('#chatF button').disabled = true;
+  CH.msgs.push({ who: 'me', text: raw }); CH.hist.push({ role: 'user', content: raw }); drawChat();
+  try {
+    if (payload) await payloadReply(payload);
+    else if (CH.ai && !findCode(raw) && !(CH.ctx.await === 'code' && /\b\d{4}\b/.test(raw))) await aiReply(raw);
+    else await ruleReply(raw);
+  } finally { CH.busy = false; $('#chatF button').disabled = false; }
+};
+const payloadReply = p => {
+  const [k, v] = p.split(':');
+  if (k === 'd') return priceFlow(v, CH.ctx.prob || null);
+  if (k === 'p') return priceFlow(CH.ctx.dev || null, v);
+  if (v === 'price') return priceFlow(null, null);
+  if (v === 'track') { CH.ctx.await = 'code'; CH.chips = null; return say({ who: 'bot', k: 'trackAsk' }); }
+  if (v === 'hours') { CH.chips = 'main'; return say({ who: 'bot', k: 'hours', acts: ['map'] }); }
+  CH.chips = 'main'; return say({ who: 'bot', k: v });
+};
+const openChat = () => { CH.opened = true; chatEl.hidden = false; chatFab.setAttribute('aria-expanded', 'true'); drawChat(); if (matchMedia('(pointer:fine)').matches) chatIn.focus(); else $('#chatX').focus(); };
+const closeChat = back => { chatEl.hidden = true; chatFab.setAttribute('aria-expanded', 'false'); if (back) chatFab.focus(); };
+chatFab.addEventListener('click', () => chatEl.hidden ? openChat() : closeChat(true));
+$('#chatX').addEventListener('click', () => closeChat(true));
+chatEl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeChat(true); } });
+$('#chatF').addEventListener('submit', e => { e.preventDefault(); const v = chatIn.value; chatIn.value = ''; send(v); });
+$('#chatChips').addEventListener('click', e => { const b = e.target.closest('[data-chip]'); if (b) send(b.textContent, b.dataset.chip); });
+chatLog.addEventListener('click', e => {
+  const tc = e.target.closest('[data-ct]'), bk = e.target.closest('[data-cb]'), a = e.target.closest('a[href^="#"]');
+  if (tc) { track(tc.dataset.ct); go('seguimiento'); }
+  if (bk) { const [d, p] = bk.dataset.cb.split('|'); bDev.value = d; fillProbs(bProb, d, p); sum(); go('reserva'); }
+  if ((tc || bk || a) && matchMedia('(max-width:760px)').matches) closeChat(false);
+});
+
 /* pintar todo en el idioma elegido */
 const render = () => {
   document.documentElement.lang = LANG;
@@ -1956,7 +2202,7 @@ const render = () => {
   if (lastCode) okText();
   drawCal(); drawThumbs(); drawWallet(); drawDisc(); track(curCode || 'DC-26-1042'); drawMine(); drawShop(); drawCart(); drawRevs(); drawThanks(); openStatus();
   $('#crumbT').textContent = t(NAMES[curPage]); setTitle();
-  instState();
+  instState(); if (CH.opened) drawChat();
   walk(document.body);
 };
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; LANG = b.dataset.l; store.set('dcpu-lang', LANG); clearErr(); render(); }));

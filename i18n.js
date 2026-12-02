@@ -2578,5 +2578,165 @@ window.I18N = {
 "Saltar al contenido": [
 "Joan edukira",
 "Skip to content"
+],
+"Abrir el chat de ayuda": [
+"Ireki laguntza-txata",
+"Open the help chat"
+],
+"Asistente Doctor CPU": [
+"Doctor CPU laguntzailea",
+"Doctor CPU assistant"
+],
+"En línea · responde al momento": [
+"Konektatuta · berehala erantzuten du",
+"Online · replies instantly"
+],
+"Cerrar el chat": [
+"Itxi txata",
+"Close the chat"
+],
+"Escribe tu pregunta": [
+"Idatzi zure galdera",
+"Type your question"
+],
+"Escribe tu pregunta…": [
+"Idatzi zure galdera…",
+"Type your question…"
+],
+"Enviar": [
+"Bidali",
+"Send"
+],
+"Escribiendo…": [
+"Idazten…",
+"Typing…"
+],
+"Ver seguimiento completo": [
+"Ikusi jarraipen osoa",
+"See full tracking"
+],
+"Pedir esta reparación": [
+"Eskatu konponketa hau",
+"Book this repair"
+],
+"Pedir reparación": [
+"Eskatu konponketa",
+"Book a repair"
+],
+"Ver seguimiento": [
+"Ikusi jarraipena",
+"See tracking"
+],
+"Ir a la tienda": [
+"Joan dendara",
+"Go to the shop"
+],
+"Conseguir mi cupón": [
+"Lortu nire kupoia",
+"Get my coupon"
+],
+"Formulario de contacto": [
+"Harremanetarako formularioa",
+"Contact form"
+],
+"¿Cuánto cuesta?": [
+"Zenbat balio du?",
+"How much is it?"
+],
+"Horario y dirección": [
+"Ordutegia eta helbidea",
+"Hours and address"
+],
+"Hablar con una persona": [
+"Pertsona batekin hitz egin",
+"Talk to a person"
+],
+"Respuestas con IA (Claude): pueden contener errores. Web de demostración.": [
+"IA bidezko erantzunak (Claude): akatsak izan ditzakete. Erakusketa-webgunea.",
+"AI answers (Claude): they may contain mistakes. Demo website."
+],
+"Asistente automático de demostración. Para dudas concretas, habla con una persona.": [
+"Erakusketako laguntzaile automatikoa. Zalantza zehatzetarako, hitz egin pertsona batekin.",
+"Automatic demo assistant. For specific questions, talk to a person."
+],
+"¡Hola! Soy el asistente de Doctor CPU. Pregúntame lo que quieras: precios, recogidas, el estado de tu reparación, horarios…": [
+"Kaixo! Doctor CPUren laguntzailea naiz. Galdetu nahi duzuna: prezioak, jasotzeak, zure konponketaren egoera, ordutegiak…",
+"Hi! I'm the Doctor CPU assistant. Ask me anything: prices, pickups, the status of your repair, opening hours…"
+],
+"¡A ti! Si necesitas algo más, aquí estoy.": [
+"Zuri! Beste zerbait behar baduzu, hemen nago.",
+"You're welcome! If you need anything else, I'm here."
+],
+"Recogemos y entregamos en tu casa u oficina en Bilbao y alrededores por 9,90 € cada trayecto. Eliges el día y la franja al hacer la reserva y lo sigues todo desde el móvil.": [
+"Bilbon eta inguruetan zure etxean edo bulegoan jaso eta entregatzen dugu, 9,90 € bidai bakoitzeko. Eguna eta tartea erreserba egitean aukeratzen dituzu eta dena mugikorretik jarraitzen duzu.",
+"We collect and deliver at your home or office in Bilbao and the surrounding area for 9.90 € per trip. You choose the day and time slot when booking and follow everything from your phone."
+],
+"Escríbeme tu código de seguimiento (por ejemplo DC-26-1042) y te digo cómo va.": [
+"Idatzi zure jarraipen-kodea (adibidez DC-26-1042) eta nola doan esango dizut.",
+"Type your tracking code (for example DC-26-1042) and I'll tell you how it's going."
+],
+"Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.": [
+"Astelehenetik ostiralera 10:00etatik 14:00etara eta 16:30etik 20:00etara irekitzen dugu, eta larunbatetan 10:00etatik 14:00etara.",
+"We're open Monday to Friday from 10:00 to 14:00 and from 16:30 to 20:00, and on Saturdays from 10:00 to 14:00."
+],
+"Estamos en Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto), a pocos minutos del metro.": [
+"Lehendakari Agirre etorbidea 29an gaude, 48014 Bilbo (Deustu), metrotik minutu gutxira.",
+"We're at Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto), a few minutes from the metro."
+],
+"Todas las reparaciones tienen 3 meses de garantía y los productos nuevos, 3 años. Los equipos de segunda mano llevan 1 año.": [
+"Konponketa guztiek 3 hileko bermea dute eta produktu berriek 3 urtekoa. Bigarren eskuko gailuek urte batekoa.",
+"All repairs come with a 3-month warranty and new products with 3 years. Second-hand devices have 1 year."
+],
+"Puedes pagar con tarjeta, efectivo, Bizum o transferencia. Solo pagas cuando aceptas el presupuesto: el diagnóstico es gratis.": [
+"Txartelez, eskudirutan, Bizumez edo transferentziaz ordain dezakezu. Aurrekontua onartzen duzunean bakarrik ordaintzen duzu: diagnostikoa doakoa da.",
+"You can pay by card, cash, Bizum or bank transfer. You only pay when you accept the quote: the diagnosis is free."
+],
+"Por cada equipo viejo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Aceptamos cualquier marca, aunque no funcione.": [
+"Birziklatzeko ekartzen diguzun gailu zahar bakoitzeko 10 €-ko kupoia ematen dizugu zure hurrengo konponketarako, 6 hilabeterako baliozkoa. Edozein marka onartzen dugu, ez badabil ere.",
+"For every old device you bring us to recycle, we give you a 10 € coupon for your next repair, valid for 6 months. Any brand accepted, even if it doesn't work."
+],
+"Tus datos están seguros: no miramos tus archivos y, si un equipo se recicla o se vende, hacemos antes un borrado seguro. Te recomendamos hacer una copia de seguridad antes de traerlo.": [
+"Zure datuak seguru daude: ez ditugu zure fitxategiak begiratzen eta, gailu bat birziklatu edo saltzen bada, aurretik ezabaketa segurua egiten dugu. Ekarri aurretik babeskopia egitea gomendatzen dizugu.",
+"Your data is safe: we don't look at your files and, if a device is recycled or sold, we securely wipe it first. We recommend backing up before you bring it in."
+],
+"Depende de la avería: una limpieza o instalar Windows, unas 24 h; una pantalla, 2–4 días; recuperar datos, 3–7 días. Con la opción urgente lo intentamos en 24–48 h (+25 %).": [
+"Matxuraren araberakoa da: garbiketa bat edo Windows instalatzea, 24 h inguru; pantaila bat, 2–4 egun; datuak berreskuratzea, 3–7 egun. Presazko aukerarekin 24–48 orduan saiatzen gara (+% 25).",
+"It depends on the fault: a clean-up or installing Windows, about 24 h; a screen, 2–4 days; data recovery, 3–7 days. With the urgent option we aim for 24–48 h (+25%)."
+],
+"En la tienda tenemos componentes (SSD, RAM, gráficas, fuentes), accesorios y equipos de segunda mano revisados con 1 año de garantía. Los reservas online y los recoges o te los llevamos.": [
+"Dendan osagaiak (SSD, RAM, txartel grafikoak, elikatze-iturriak), osagarriak eta urtebeteko bermea duten bigarren eskuko gailu berrikusiak ditugu. Online erreserbatu eta jaso egiten dituzu, edo guk eramaten dizkizugu.",
+"In the shop we have components (SSDs, RAM, graphics cards, power supplies), accessories and checked second-hand devices with a 1-year warranty. Reserve online and collect them, or we deliver."
+],
+"Al reservar puedes descargar el justificante de tu cita en PDF, y al terminar la reparación, la factura en PDF desde el seguimiento o recibirla por email.": [
+"Erreserbatzean zure hitzorduaren egiaztagiria PDFan deskarga dezakezu, eta konponketa amaitzean faktura PDFan jarraipenetik edo posta elektronikoz jaso.",
+"When you book you can download your appointment confirmation as a PDF, and when the repair is done, the PDF invoice from tracking or by email."
+],
+"Claro. Llámanos o escríbenos por WhatsApp al 944 000 000, escríbenos a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.": [
+"Noski. Deitu edo idatzi WhatsAppez 944 000 000 zenbakira, idatzi hola@doctorcpu.eus helbidera edo erabili harremanetarako formularioa. Egun berean erantzuten dugu.",
+"Of course. Call or WhatsApp us on 944 000 000, email hola@doctorcpu.eus or use the contact form. We reply the same day."
+],
+"Si prefieres hacerlo tú, alquila un puesto en nuestro taller por 10 € la hora, con herramientas profesionales y un técnico cerca para ayudarte.": [
+"Zuk zeuk egin nahi baduzu, alokatu postu bat gure tailerrean 10 € orduko, tresna profesionalekin eta laguntzeko teknikari bat ondoan duzula.",
+"If you prefer to do it yourself, rent a bench in our workshop for 10 € an hour, with professional tools and a technician nearby to help."
+],
+"Puedes pedir la reparación en 3 pasos: tu equipo, cómo nos llega (tienda o recogida) y tus datos. Al terminar te damos un código de seguimiento y un justificante en PDF.": [
+"Konponketa 3 urratsetan eska dezakezu: zure gailua, nola iristen zaigun (denda edo jasotzea) eta zure datuak. Amaitzean jarraipen-kode bat eta PDF egiaztagiri bat ematen dizugu.",
+"You can book a repair in 3 steps: your device, how it reaches us (shop or pickup) and your details. At the end you get a tracking code and a PDF confirmation."
+],
+"El diagnóstico es siempre gratis. Te enviamos un presupuesto cerrado y, si no lo aceptas, te devolvemos el equipo sin coste (solo el transporte si pediste recogida).": [
+"Diagnostikoa beti da doakoa. Aurrekontu itxi bat bidaltzen dizugu eta, onartzen ez baduzu, gailua kosturik gabe itzultzen dizugu (garraioa bakarrik, jasotzea eskatu bazenuen).",
+"The diagnosis is always free. We send you a fixed quote and, if you don't accept it, we return the device at no cost (only the transport if you asked for a pickup)."
+],
+"Te digo el precio al momento. ¿Qué equipo es?": [
+"Prezioa berehala esango dizut. Zer gailu da?",
+"I'll tell you the price right away. What device is it?"
+],
+"No estoy seguro de haberte entendido. Prueba con otra frase o elige una de estas opciones:": [
+"Ez nago ziur ulertu dizudan. Probatu beste esaldi batekin edo aukeratu hauetako bat:",
+"I'm not sure I understood. Try another sentence or pick one of these options:"
+],
+"Ahora mismo no puedo responder a eso con la IA. Te contesto con lo que sé o puedes hablar con una persona.": [
+"Oraintxe ezin diot horri IArekin erantzun. Dakidanarekin erantzungo dizut, edo pertsona batekin hitz egin dezakezu.",
+"I can't answer that with AI right now. I'll reply with what I know, or you can talk to a person."
 ]
 };
