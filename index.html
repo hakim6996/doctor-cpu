@@ -1246,7 +1246,7 @@ html body .totop{bottom:92px}
 
 <button class="chatfab" id="chatFab" type="button" aria-expanded="false" aria-controls="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="sr">Abrir el chat de ayuda</span></button>
 <section class="chat" id="chat" role="dialog" aria-labelledby="chatT" hidden>
-  <div class="chath"><span class="chatav" aria-hidden="true"><svg><use href="#logo"/></svg><i></i></span><div><b id="chatT">Asistente Doctor CPU</b><small id="chatS">En línea · responde al momento</small></div><button class="chatx" id="chatX" type="button" aria-label="Cerrar el chat"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="chath"><span class="chatav" aria-hidden="true"><svg><use href="#logo"/></svg><i></i></span><div><b id="chatT">Asistente Doctor CPU</b><small id="chatS">Equipo técnico · responde al momento</small></div><button class="chatx" id="chatX" type="button" aria-label="Cerrar el chat"><svg class="ic"><use href="#i-x"/></svg></button></div>
   <div class="chatlog" id="chatLog" role="log" aria-live="polite" translate="no"></div>
   <div class="chatchips" id="chatChips" translate="no"></div>
   <form class="chatf" id="chatF" novalidate><label class="sr" for="chatIn">Escribe tu pregunta</label><input id="chatIn" autocomplete="off" maxlength="400" placeholder="Escribe tu pregunta…"><button class="chatsend" type="submit" aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button></form>
@@ -1291,11 +1291,17 @@ const F = {
   invSent:{ es:m=>`Factura enviada a ${m}`, eu:m=>`Faktura bidalita: ${m}`, en:m=>`Invoice sent to ${m}` },
   invMail:{ es:d=>`Te adjuntamos la factura de la reparación de tu ${d}. ¡Gracias por confiar en Doctor CPU!`, eu:d=>`Zure ${d} gailuaren konponketaren faktura erantsita doa. Eskerrik asko Doctor CPUn konfiantza izateagatik!`, en:d=>`Please find attached the invoice for the repair of your ${d}. Thank you for trusting Doctor CPU!` },
   invWarr:{ es:d=>`Tu reparación tiene garantía hasta el ${d} (RD 58/1988). Guarda esta factura: la necesitarás si tienes que hacer cualquier reclamación.`, eu:d=>`Zure konponketak ${d} arte du bermea (58/1988 EED). Gorde faktura hau: edozein erreklamazio egiteko beharko duzu.`, en:d=>`Your repair is under warranty until ${d} (Royal Decree 58/1988). Keep this invoice: you will need it for any claim.` },
-  chatStatus:{ es:(d,c,st)=>`Tu ${d} (${c}) está en: ${st}.`, eu:(d,c,st)=>`Zure ${d} (${c}) egoera: ${st}.`, en:(d,c,st)=>`Your ${d} (${c}) is at: ${st}.` },
-  chatNoCode:{ es:c=>`No encuentro el código ${c}. Revisa que esté bien escrito (formato DC-26-0000) o prueba con DC-26-1042, que es de ejemplo.`, eu:c=>`Ez dut ${c} kodea aurkitzen. Egiaztatu ondo idatzita dagoela (DC-26-0000 formatua) edo probatu DC-26-1042 adibidearekin.`, en:c=>`I can't find code ${c}. Check it is typed correctly (format DC-26-0000) or try the sample code DC-26-1042.` },
-  chatPrice:{ es:(p,d,a,b,tm)=>`${p} en ${d}: entre ${a} y ${b} €, en ${tm}. El diagnóstico es gratis y no pagas nada hasta aceptar el presupuesto.`, eu:(p,d,a,b,tm)=>`${p} (${d}): ${a} eta ${b} € artean, ${tm}. Diagnostikoa doakoa da eta ez duzu ezer ordaintzen aurrekontua onartu arte.`, en:(p,d,a,b,tm)=>`${p} on a ${d}: between ${a} and ${b} €, in ${tm}. The diagnosis is free and you pay nothing until you accept the quote.` },
-  chatNA:{ es:(p,d)=>`No tenemos un precio fijo para «${p}» en ${d}. Tráelo y te hacemos un diagnóstico gratis con presupuesto cerrado.`, eu:(p,d)=>`Ez dugu prezio finkorik «${p}» konponketarako (${d}). Ekarri eta doako diagnostikoa egingo dizugu, aurrekontu itxiarekin.`, en:(p,d)=>`We don't have a fixed price for "${p}" on a ${d}. Bring it in and we'll do a free diagnosis with a fixed quote.` },
-  chatWhatProb:{ es:d=>`Vale, un ${d}. ¿Qué le pasa?`, eu:d=>`Ados, ${d} bat. Zer gertatzen zaio?`, en:d=>`OK, a ${d}. What's wrong with it?` },
+  chatWho:{ es:n=>`tu ${n}`, eu:n=>`zure ${n}`, en:n=>`your ${n}` },
+  chatSt:{ es:(d,c,n,st)=>`Tu ${d} (${c}) va por el paso ${n} de 8: ${st}.`, eu:(d,c,n,st)=>`Zure ${d} (${c}) 8tik ${n}. urratsean dago: ${st}.`, en:(d,c,n,st)=>`Your ${d} (${c}) is at step ${n} of 8: ${st}.` },
+  chatStQ:{ es:x=>`El presupuesto es de ${x}: acéptalo en el seguimiento y empezamos con la reparación.`, eu:x=>`Aurrekontua ${x} da: onartu jarraipenean eta konponketarekin hasiko gara.`, en:x=>`The quote is ${x}: accept it in the tracker and we'll start the repair.` },
+  chatTech:{ es:n=>`Lo lleva ${n}, nuestro técnico.`, eu:n=>`${n} teknikaria arduratzen da.`, en:n=>`${n}, our technician, is on it.` },
+  chatNoCode:{ es:c=>`No encuentro ningún equipo con el código ${c}. Revisa que esté bien escrito (DC-26 y cuatro números). Si sigue sin salir, llámanos al 944 000 000 y lo miramos.`, eu:c=>`Ez dut ${c} kodea duen gailurik aurkitzen. Egiaztatu ondo idatzita dagoela (DC-26 eta lau zenbaki). Oraindik ez bada agertzen, deitu 944 000 000 zenbakira eta begiratuko dugu.`, en:c=>`I can't find any device with code ${c}. Check it is typed correctly (DC-26 and four digits). If it still doesn't show up, call us on 944 000 000 and we'll check.` },
+  chatPrice:{ es:(w,wh,a,b,tm)=>`Para ${w}, ${wh} sale aproximadamente entre ${a} y ${b} € (IVA incluido) y tarda ${tm}. Lleva 3 meses de garantía y el diagnóstico es gratis: te damos el precio cerrado antes de tocar nada.`, eu:(w,wh,a,b,tm)=>`${cap1(w)}: ${wh} ${a} eta ${b} € artean da gutxi gorabehera (BEZa barne) eta ${tm} behar dira. 3 hileko bermea du eta diagnostikoa doakoa da: prezio itxia emango dizugu ezer ukitu aurretik.`, en:(w,wh,a,b,tm)=>`For ${w}, ${wh} costs roughly ${a}–${b} € (VAT included) and takes ${tm}. It comes with a 3-month warranty and the diagnosis is free: you get a fixed price before we touch anything.` },
+  chatNA:{ es:(wh,w)=>`Para ${w} no tenemos un precio fijo de ${wh}. Tráelo y te lo revisamos gratis: te damos el precio cerrado antes de reparar.`, eu:(wh,w)=>`${cap1(w)}: ez dugu prezio finkorik (${wh}). Ekarri eta doan begiratuko dizugu: prezio itxia emango dizugu konpondu aurretik.`, en:(wh,w)=>`We don't have a fixed price for ${wh} on ${w}. Bring it in for a free check and we'll give you a fixed price before repairing.` },
+  chatWhatProb:{ es:w=>`Vale, ${w}. ¿Qué le pasa?`, eu:w=>`Ados, ${w}. Zer gertatzen zaio?`, en:w=>`OK, ${w}. What's wrong with it?` },
+  chatWhatDev:{ es:wh=>`Te digo cuánto cuesta ${wh}. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.`, eu:wh=>`${cap1(wh)}: zenbat den esango dizut. Zer gailu da? Modeloa esaten badidazu (adibidez iPhone 15 edo ThinkPad), prezioa hobeto zehaztuko dut.`, en:wh=>`I'll tell you how much ${wh} costs. What device is it? If you tell me the model (e.g. iPhone 15 or ThinkPad), I can narrow the price down.` },
+  chatOther:{ es:(fa,w)=>`Lo de ${fa} de ${w} lo miramos en el diagnóstico gratuito y te damos un precio cerrado antes de repararlo. Normalmente está listo en 2–4 días, según la pieza.`.replace(/ de el /g, ' del ').replace(/^Lo de el /, 'Lo del '), eu:(fa,w)=>`${cap1(w)}: ${fa} doako diagnostikoan begiratuko dugu eta prezio itxia emango dizugu konpondu aurretik. Normalean 2–4 egunean egoten da prest, piezaren arabera.`, en:(fa,w)=>`We'll check ${fa} on ${w} in the free diagnosis and give you a fixed price before repairing it. It's usually ready in 2–4 days, depending on the part.` },
+  chatTimeFor:{ es:(wh,tm)=>`Para ${wh} solemos tardar ${tm} desde que tenemos el equipo. Si corre prisa, con la opción urgente lo intentamos en 24–48 h.`, eu:(wh,tm)=>`${cap1(wh)}: ${tm} behar izaten ditugu gailua jasotzen dugunetik. Presa baduzu, presazko aukerarekin 24–48 orduan saiatzen gara.`, en:(wh,tm)=>`For ${wh} it usually takes ${tm} from when we get the device. If you're in a hurry, with the urgent option we aim for 24–48 h.` },
   payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
 };
 const f = (k, ...a) => F[k][LANG](...a);
@@ -2009,175 +2015,353 @@ addEventListener('hashchange', route);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('load', () => setTimeout(route, 0));
 
-/* chat de ayuda: asistente propio + IA de Claude cuando la web se abre desde Claude */
+/* chat de ayuda: asistente técnico propio de Doctor CPU (funciona sin internet y sin IA externa) */
 const chatEl = $('#chat'), chatLog = $('#chatLog'), chatIn = $('#chatIn'), chatFab = $('#chatFab');
-const CH = { msgs: [], chips: 'main', ctx: {}, hist: [], ai: null, busy: false, opened: false };
-try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('sample').then(sm => { CH.ai = sm || null; if (CH.opened) drawChat(); }, () => {}); } catch (e) {}
-const nrm = x => ' ' + String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ\- ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
-const hasW = (x, ws) => ws.some(w => x.includes(' ' + w));
-const KDEV = { portatil:['portatil','laptop','eramangarri','notebook','macbook','ultrabook'], sobremesa:['sobremesa','pc ','torre','desktop','ordenador de mesa','mahaigain','sobremesas'], movil:['movil','moviles','iphone','samsung','xiaomi','telefono','phone','mugikor','smartphone','android','pixel','redmi'], tablet:['tablet','ipad','tableta'], consola:['consola','ps5','ps4','playstation','xbox','switch','nintendo','kontsola','console','play '] };
-const KPROB = { bateria:['bateria','battery','dura poco','se descarga'], lento:['lento','lenta','virus','slow','motel','malware','tarda en arrancar'], noenc:['no enciende','no arranca','no se enciende','wont turn on','won t turn on','doesnt turn on','ez da pizten','ez du pizten','no funciona','muerto'], ssd:['ssd','ram ','memoria','mejorar','mejora','upgrade','ampliar'], datos:['recuperar','recover','datos borrados','datos perdidos','he perdido','fotos borradas','disco danado','berreskura'], conector:['conector','puerto','no carga','charging','kargatu','enchufe'], limpieza:['calienta','ruido','ventilador','limpieza','limpiar','overheat','noise','fan ','berotu','zarata','garbi'], so:['windows','linux','formatear','sistema operativo','reinstal','format '], pantalla:['pantalla','screen','pantail','display','cristal','cracked','apurtu'] };
-const KINT = [
-  ['greet',['hola','buenas','buenos dias','kaixo','egun on','arratsalde on','hello','hi ','hey ','good morning']],
-  ['thanks',['gracias','eskerrik','mila esker','thank','thanks','genial','perfecto']],
-  ['human',['persona','humano','hablar con','llamar','telefono','whatsapp','contacto','contactar','human','person','call','phone number','contact','pertsona','deitu','harreman']],
-  ['track',['seguimiento','seguir','estado','donde esta mi','donde esta el','como va','mi reparacion','track','status','where is','jarraipen','egoera','nola doa']],
-  ['time',['cuanto tarda','cuanto tiempo','tarda','dias','horas','urgente','rapido','how long','urgent','fast','denbora','luze','presazko']],
-  ['hours',['horario','a que hora','abierto','abris','abre ','cerrais','cierra','open','hours','closing','ordutegi','ireki','itxi']],
-  ['pickup',['recogida','recoger','domicilio','a casa','mi casa','furgoneta','envio','pickup','pick up','collect','delivery','etxe','jaso','bidal']],
-  ['address',['direccion','donde estais','ubicacion','como llego','metro','mapa','address','where are','location','helbide','non zaudete','kokapen']],
-  ['warranty',['garantia','warranty','guarantee','berme']],
-  ['pay',['pago','pagar','con tarjeta','tarjeta de credito','datafono','bizum','efectivo','transferencia','payment','pay ','card ','cash','ordain','txartel']],
-  ['coupon',['cupon','reciclar','reciclaje','recicla','viejo','recycle','coupon','kupoi','birziklat','zahar']],
-  ['privacy',['privacidad','mis datos personales','borrado','seguro mis','privacy','pribatutasun','rgpd']],
-  ['shop',['tienda','comprar','segunda mano','reacondicionado','componente','grafica','accesorio','shop','buy','refurbished','denda','erosi','bigarren']],
-  ['invoice',['factura','ticketbai','invoice','faktura','justificante','recibo']],
-  ['workshop',['taller','alquilar','alquiler','montar yo','workshop','rent','tailer','alokatu']],
-  ['book',['cita','reservar','reserva','pedir','book','appointment','hitzordu','erreserb','eskatu']],
-  ['diag',['diagnostico','diagnosis','diagnostiko','presupuesto gratis','revisar']],
-  ['price',['precio','cuesta','cuanto','coste','barato','price','cost','how much','prezio','zenbat','kostatu','aurrekontu','presupuesto']]
-];
-const ACT = { book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
-const RULE = {
-  greet:{ t:'¡Hola! Soy el asistente de Doctor CPU. Pregúntame lo que quieras: precios, recogidas, el estado de tu reparación, horarios…' },
-  thanks:{ t:'¡A ti! Si necesitas algo más, aquí estoy.' },
-  pickup:{ t:'Recogemos y entregamos en tu casa u oficina en Bilbao y alrededores por 9,90 € cada trayecto. Eliges el día y la franja al hacer la reserva y lo sigues todo desde el móvil.', a:['book'] },
-  trackAsk:{ t:'Escríbeme tu código de seguimiento (por ejemplo DC-26-1042) y te digo cómo va.' },
-  hours:{ t:'Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.', a:['map'] },
-  address:{ t:'Estamos en Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto), a pocos minutos del metro.', a:['map','contact'] },
-  warranty:{ t:'Todas las reparaciones tienen 3 meses de garantía y los productos nuevos, 3 años. Los equipos de segunda mano llevan 1 año.' },
-  pay:{ t:'Puedes pagar con tarjeta, efectivo, Bizum o transferencia. Solo pagas cuando aceptas el presupuesto: el diagnóstico es gratis.' },
-  coupon:{ t:'Por cada equipo viejo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Aceptamos cualquier marca, aunque no funcione.', a:['recycle'] },
-  privacy:{ t:'Tus datos están seguros: no miramos tus archivos y, si un equipo se recicla o se vende, hacemos antes un borrado seguro. Te recomendamos hacer una copia de seguridad antes de traerlo.' },
-  time:{ t:'Depende de la avería: una limpieza o instalar Windows, unas 24 h; una pantalla, 2–4 días; recuperar datos, 3–7 días. Con la opción urgente lo intentamos en 24–48 h (+25 %).', a:['quote'] },
-  shop:{ t:'En la tienda tenemos componentes (SSD, RAM, gráficas, fuentes), accesorios y equipos de segunda mano revisados con 1 año de garantía. Los reservas online y los recoges o te los llevamos.', a:['shop'] },
-  invoice:{ t:'Al reservar puedes descargar el justificante de tu cita en PDF, y al terminar la reparación, la factura en PDF desde el seguimiento o recibirla por email.', a:['track'] },
-  human:{ t:'Claro. Llámanos o escríbenos por WhatsApp al 944 000 000, escríbenos a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.', a:['contact'] },
-  workshop:{ t:'Si prefieres hacerlo tú, alquila un puesto en nuestro taller por 10 € la hora, con herramientas profesionales y un técnico cerca para ayudarte.', a:['contact'] },
-  book:{ t:'Puedes pedir la reparación en 3 pasos: tu equipo, cómo nos llega (tienda o recogida) y tus datos. Al terminar te damos un código de seguimiento y un justificante en PDF.', a:['book'] },
-  diag:{ t:'El diagnóstico es siempre gratis. Te enviamos un presupuesto cerrado y, si no lo aceptas, te devolvemos el equipo sin coste (solo el transporte si pediste recogida).', a:['quote'] },
-  priceGen:{ t:'Te digo el precio al momento. ¿Qué equipo es?' },
-  fallback:{ t:'No estoy seguro de haberte entendido. Prueba con otra frase o elige una de estas opciones:' },
-  aiErr:{ t:'Ahora mismo no puedo responder a eso con la IA. Te contesto con lo que sé o puedes hablar con una persona.' }
+const CH = { msgs: [], chips: 'main', ctx: {}, busy: false, opened: false, miss: 0 };
+/* --- texto: normalizar, buscar palabras (con tolerancia a faltas) --- */
+const nrm = x => ' ' + String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’`´]/g, '').replace(/[^a-z0-9ñ+ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
+const phon = w => w.replace(/v/g, 'b').replace(/ll/g, 'y').replace(/h/g, '').replace(/z/g, 's').replace(/c([ei])/g, 's$1').replace(/rr/g, 'r');
+const toksOf = x => { const r = []; let i = 1; x.trim().split(' ').forEach(w => { r.push([w, i]); i += w.length + 1; }); return r; };
+// posición de la primera palabra clave encontrada (-1 si ninguna). "palabra " = exacta; "dos palabras" = frase; resto = empieza por (o con una falta si es larga)
+const posOf = (x, tk, kws, exact) => {
+  let best = -1;
+  const take = p => { if (p >= 0 && (best < 0 || p < best)) best = p; };
+  kws.forEach(k => {
+    if (k.includes(' ')) { take(x.indexOf(' ' + k) >= 0 ? x.indexOf(' ' + k) + 1 : -1); return; }
+    const pk = phon(k);
+    for (const [w, p] of tk) {
+      if (w.startsWith(k)) { take(p); break; }
+      if (exact || k.length < 5) continue;
+      const pw = phon(w);
+      if (pk.length >= 4 && pw.startsWith(pk)) { take(p); break; }
+      if (k.length >= 8 && pw[0] === pk[0] && Math.abs(pw.length - pk.length) <= 1 && lev(pw, pk) <= 1) { take(p); break; }
+    }
+  });
+  return best;
 };
-const MAINCH = [['price','¿Cuánto cuesta?'],['track','Seguir mi reparación'],['pickup','Recogida a domicilio'],['hours','Horario y dirección'],['coupon','Cupón de reciclaje'],['human','Hablar con una persona']];
+/* --- conocimiento: equipos, modelos, averías, temas --- */
+const KDEV = {
+  movil:['movil','moviles','telefono','smartphone','mugikor','phone ','iphone','android','samsung','xiaomi','redmi','poco ','oppo','oneplus','motorola','moto g','huawei p','pixel','nokia','realme'],
+  tablet:['tablet','tableta','ipad','galaxy tab'],
+  portatil:['portatil','portatiles','laptop','notebook','eramangarri','macbook','thinkpad','ideapad','vivobook','zenbook','aspire','inspiron','latitude','pavilion','elitebook','legion','omen','rog ','tuf ','nitro','matebook','chromebook','surface','victus','xps ','yoga ','spectre','envy'],
+  sobremesa:['sobremesa','ordenador de mesa','torre','pc ','pc gaming','desktop','mahaigain','imac','todo en uno','all in one'],
+  consola:['consola','console','kontsola','ps5','ps4','ps 5','ps 4','playstation','play ','xbox','switch','nintendo','steam deck']
+};
+const KBRAND = { portatil:['hp ','lenovo','asus','acer','dell','msi ','toshiba'] };
+const cap = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
+const MODELS = [
+  [/ iphone ?(\d{1,2}) ?(pro max|pro|plus|mini|e)?\b/, m => ['movil', 'iPhone ' + m[1] + (m[2] ? ' ' + cap(m[2]) : ''), (+m[1] >= 13 || (m[2] || '').startsWith('pro')) ? 'alta' : +m[1] >= 11 ? 'media' : 'basica']],
+  [/ iphone ?(se|xr|xs|x)\b/, m => ['movil', 'iPhone ' + m[1].toUpperCase(), 'basica']],
+  [/ galaxy ?s ?(\d{2}) ?(ultra|plus|\+|fe)?/, m => ['movil', 'Galaxy S' + m[1] + (m[2] ? ' ' + cap(m[2]) : ''), +m[1] >= 21 ? 'alta' : 'media']],
+  [/ (?:samsung )?(?:galaxy )?s(2\d) ?(ultra|plus|\+|fe)?\b/, m => ['movil', 'Galaxy S' + m[1] + (m[2] ? ' ' + cap(m[2]) : ''), 'alta']],
+  [/ galaxy ?a ?(\d{2})/, m => ['movil', 'Galaxy A' + m[1], +m[1] >= 50 ? 'media' : 'basica']],
+  [/ (?:samsung )a(\d{2})\b/, m => ['movil', 'Galaxy A' + m[1], +m[1] >= 50 ? 'media' : 'basica']],
+  [/ galaxy ?z ?(fold|flip) ?(\d)?/, m => ['movil', 'Galaxy Z ' + cap(m[1]) + (m[2] ? ' ' + m[2] : ''), 'alta']],
+  [/ galaxy ?tab ?(s\d+|a\d*)?/, m => ['tablet', 'Galaxy Tab' + (m[1] ? ' ' + m[1].toUpperCase() : ''), 'media']],
+  [/ pixel ?(\d{1,2}) ?(pro|a)?\b/, m => ['movil', 'Pixel ' + m[1] + (m[2] ? (m[2] === 'a' ? 'a' : ' Pro') : ''), +m[1] >= 7 && m[2] !== 'a' ? 'alta' : 'media']],
+  [/ redmi ?(note ?)?(\d{1,2})/, m => ['movil', 'Redmi ' + (m[1] ? 'Note ' : '') + m[2], 'basica']],
+  [/ xiaomi ?(\d{1,2})\b/, m => ['movil', 'Xiaomi ' + m[1], 'media']],
+  [/ ipad ?(pro|air|mini)?/, m => ['tablet', 'iPad' + (m[1] ? ' ' + cap(m[1]) : ''), m[1] === 'pro' ? 'alta' : m[1] === 'air' ? 'media' : 'basica']],
+  [/ macbook ?(air|pro)?/, m => ['portatil', 'MacBook' + (m[1] ? ' ' + cap(m[1]) : ''), 'alta']],
+  [/ (thinkpad|elitebook|latitude)\b/, m => ['portatil', { thinkpad:'ThinkPad', elitebook:'EliteBook', latitude:'Latitude' }[m[1]], 'media']],
+  [/ (legion|omen|rog|predator|xps|zenbook|yoga|spectre|envy|surface)\b/, m => ['portatil', { legion:'Legion', omen:'Omen', rog:'ROG', predator:'Predator', xps:'XPS', zenbook:'ZenBook', yoga:'Yoga', spectre:'Spectre', envy:'Envy', surface:'Surface' }[m[1]], 'alta']],
+  [/ (ideapad|vivobook|aspire|inspiron|pavilion|victus|tuf|nitro|chromebook|matebook)\b/, m => ['portatil', { ideapad:'IdeaPad', vivobook:'VivoBook', aspire:'Aspire', inspiron:'Inspiron', pavilion:'Pavilion', victus:'Victus', tuf:'TUF', nitro:'Nitro', chromebook:'Chromebook', matebook:'MateBook' }[m[1]], 'basica']],
+  [/ imac\b/, () => ['sobremesa', 'iMac', 'alta']],
+  [/ (ps ?5|playstation ?5|play ?5)\b/, () => ['consola', 'PS5', 'alta']],
+  [/ (ps ?4|playstation ?4|play ?4)\b/, () => ['consola', 'PS4', 'media']],
+  [/ xbox ?series ?(x|s)?/, m => ['consola', 'Xbox Series' + (m[1] ? ' ' + m[1].toUpperCase() : ''), 'alta']],
+  [/ xbox ?one\b/, () => ['consola', 'Xbox One', 'media']],
+  [/ (nintendo )?switch( oled| lite)?\b/, m => ['consola', 'Nintendo Switch' + (m[2] ? ' ' + cap(m[2].trim()) : ''), 'media']],
+  [/ steam ?deck\b/, () => ['consola', 'Steam Deck', 'alta']]
+];
+const findModel = x => { for (const [re, fn] of MODELS) { const m = x.match(re); if (m) { const [dev, name, tier] = fn(m); return { dev, name, tier, pos: m.index }; } } return null; };
+const KPROB = {
+  bateria:['bateria','battery','dura poco','se descarga','descarga rapido','se apaga con','hinchada','hinchado','deskargatzen'],
+  lento:['lento','lenta','lentisim','lentitud','va fatal','virus','slow','motel','malware','tarda mucho en','se cuelga','se bloquea','se queda colgado','pantallazo azul','publicidad'],
+  noenc:['no enciende','no arranca','no se enciende','no prende','wont turn on','doesnt turn on','does not turn on','not turning on','ez da pizten','ez du pizten','ez da piztu','muerto','no da senales'],
+  ssd:['ssd','ram ','memoria ram','mas memoria','mejorar','mejora','upgrade','ampliar','hobetu'],
+  datos:['recuperar','recover','datos borrados','datos perdidos','he perdido','perdi mis','fotos borradas','archivos borrados','disco danado','disco roto','berreskura'],
+  conector:['conector','puerto de carga','no carga','no cargue','charging port','not charging','wont charge','kargatu','enchufe','pin de carga'],
+  limpieza:['calienta','se calienta','se apaga solo','se apaga cuando','se apaga jugando','se apaga al jugar','shuts down','itzali egiten','ruido','ventilador','limpieza','limpiar','overheat','hot ','noise','fan ','berotu','beroa','zarata','garbi','pasta termica'],
+  so:['windows','linux','formatear','formateo','sistema operativo','reinstal','format ','office','programas'],
+  pantalla:['pantalla','screen','pantail','display','cristal','cracked','apurtu','tactil','touch','rayas','manchas en la','sin imagen','no se ve']
+};
+const KOTHER = {
+  agua:['agua','mojado','mojada','se mojo','se me cayo al','liquido','cafe','water','wet','spilled','busti','ura '],
+  teclado:['teclado','teclas','keyboard','teklatu'],
+  camara:['camara','camera','kamera'],
+  audio:['altavoz','microfono','no se oye','no oigo','sonido','speaker','microphone','sound','bozgorailu','mikrofono','soinu','audio'],
+  botones:['boton','botones','button','botoi'],
+  wifi:['wifi','bluetooth','no conecta','sin internet','sare'],
+  bisagra:['bisagra','hinge','tapa rota','tapa'],
+  lector:['no lee','lector','ranura','cartucho','no reconoce','reader','slot','irakurgailu'],
+  placa:['placa base','placa','motherboard','plaka','soldar','soldadura']
+};
+const KINT = [
+  ['greet',['hola','ayuda','help ','laguntza','necesito ayuda','buenas','buenos dias','buenas tardes','kaixo','egun on','arratsalde on','hello','hi ','hey ','good morning','good afternoon']],
+  ['thanks',['gracias','muchas gracias','eskerrik','mila esker','thank','thanks','genial','perfecto','vale gracias']],
+  ['bye',['adios','agur','hasta luego','bye','goodbye','ondo izan']],
+  ['human',['persona','humano','hablar con','llamar','llamaros','vuestro telefono','numero de telefono','whatsapp','contacto','contactar','email','correo','human','person','call you','phone number','contact','pertsona','deitu','harreman','telefono zenbaki']],
+  ['cancel',['cancelar','anular','cambiar la cita','cambiar mi cita','mover la cita','cancel','reschedule','change my appointment','ezeztatu','bertan behera','aldatu hitzordu']],
+  ['track',['seguimiento','seguir mi','estado de mi','estado del','donde esta mi','donde esta el','como va mi','como va el','mi reparacion','mi pedido','track','status','where is my','how is my','jarraipen','egoera','nola doa','nire konponketa']],
+  ['urgent',['urgente','urgencia','lo antes posible','rapido','hoy mismo','para manana','asap','urgent','today','presazko','premiazko','gaur bertan']],
+  ['time',['cuanto tarda','cuanto tardais','cuanto tiempo','cuantos dias','cuando estara','cuando lo tendre','tarda','tardais','plazo de','plazo de entrega','how long','when will','how many days','zenbat denbora','zenbat egun','noiz egongo']],
+  ['holidays',['domingo','festivo','festivos','vacaciones','agosto','navidad','sunday','holiday','igande','jai egun','oporr']],
+  ['hours',['horario','a que hora','abierto','abiertos','abris','abre ','abren','cerrais','cierra','cerrado','open','hours','closing','closed','ordutegi','ireki','itxi','zabalik']],
+  ['address',['direccion','donde estais','donde esta la tienda','ubicacion','como llego','como llegar','metro','mapa','address','where are you','location','helbide','non zaudete','non dago','kokapen']],
+  ['pickup',['recogida','recoger','recogeis','recogen','domicilio','a casa','a mi casa','furgoneta','envio','enviar','mensajero','pickup','pick up','collect','delivery','deliver','home','etxe','etxera','jaso','bidal']],
+  ['warranty',['garantia','warranty','guarantee','berme']],
+  ['parts',['originales','original','piezas','pieza','recambio','compatible','parts','spare','pieza originala','osagai']],
+  ['finance',['a plazos','plazos','financiar','financiacion','fraccionar','aplazar','installments','instalments','finance','zatika']],
+  ['pay',['pago','pagar','pagos','paypal','apple pay','google pay','con tarjeta','tarjeta de credito','datafono','bizum','efectivo','transferencia','payment','pay ','paying','cash','ordain','txartel']],
+  ['business',['empresa','empresas','autonomo','autonomos','oficina','business','company','enpresa','autonomo']],
+  ['coupon',['cupon','reciclar','reciclaje','recicla','recycle','coupon','kupoi','birziklat']],
+  ['sell',['vender','vendo','comprais','compran mi','tasacion','tasar','me lo compr','sell my','buy my','trade in','saldu','tasazio']],
+  ['privacy',['privacidad','mis datos personales','mis fotos','mis archivos','mis documentos','borrado','rgpd','privacy','my files','pribatutasun','nire argazki','nire fitxategi']],
+  ['backup',['copia de seguridad','backup','babeskopia']],
+  ['shop',['tienda','comprar','compro','vendeis','venden','segunda mano','reacondicionado','componente','accesorio','shop','buy ','refurbished','second hand','denda','erosi','saltzen','bigarren esku']],
+  ['advice',['recomend','aconsej','que portatil compro','cual compro','cual me compro','que me compro','recommend','which laptop','gomendatu','aholku']],
+  ['lock',['pin ','contrasena','patron de desbloqueo','desbloquear','bloqueado','he olvidado la','se me ha olvidado','password','forgot','locked','pasahitz','blokeatu']],
+  ['stolen',['robado','robaron','me han robado','lo he perdido','perdi el movil','stolen','lapurtu','galdu dut']],
+  ['invoice',['factura','ticketbai','invoice','faktura','justificante','recibo','receipt']],
+  ['workshop',['taller','alquilar','alquiler','montarlo yo','hacerlo yo','workshop','rent','tailer','alokatu']],
+  ['book',['cita','pedir cita','reservar','reserva','necesito cita','hace falta cita','sin cita','book','appointment','hitzordu','erreserb']],
+  ['diag',['diagnostico','diagnosis','diagnostiko','revision','revisar','mirar que le pasa','presupuesto','no acepto','no lo acepto','rechazo','quote','reject','aurrekontu','onartzen ez']],
+  ['brands',['reparais','arreglais','trabajais con','todas las marcas','que marcas','do you fix','do you repair','which brands','konpontzen','markak']],
+  ['norepair',['impresora','television','televisor','tele ','tv ','lavadora','nevera','frigorifico','patinete','dron','smartwatch','reloj','apple watch','printer','fridge','washing','scooter','inprimagailu','telebista']],
+  ['price',['precio','precios','cuesta','cuestan','cuanto','coste','cobrais','tarifa','price','cost','how much','prezio','zenbat','kostatu','balio']]
+];
+const BUYWEAK = ['teneis','tienen','hay stock','stock','do you have','in stock','badaukazue','baduzue','precio del','precio de la','cuanto vale el','cuanto vale la'];
+const PRODKW = { ssd:['ssd','nvme','disco solido'], ram:['ram ','memoria ram','ddr4'], gpu:['grafica','graficas','rtx','4060','gpu','tarjeta grafica','graphics'], psu:['fuente','fuentes','psu','power supply'], kb:['teclado','teclados','keyboard','teklatu'], ms:['raton','ratones','mouse','sagu'], usb:['cargador','cargadores','usb c','charger','kargagailu'], tp:['thinkpad','t480'], hp:['elitedesk','sobremesa de segunda','sobremesa reacondicionado'], ip:['iphone 12','iphone de segunda','iphone reacondicionado'] };
+const PROB_WHAT = { pantalla:'cambiar la pantalla', bateria:'cambiar la batería', lento:'quitar virus y dejarlo rápido', noenc:'reparar el fallo de encendido', ssd:'poner un SSD o ampliar la RAM', datos:'recuperar los datos', conector:'cambiar el conector de carga', limpieza:'la limpieza interna con pasta térmica nueva', so:'instalar Windows o Linux con tus programas' };
+const TIP = {
+  pantalla:'Si el táctil aún responde, haz una copia de seguridad antes de traerlo.',
+  bateria:'Si la batería está hinchada o se calienta mucho, deja de cargarlo y tráelo cuanto antes.',
+  lento:'Antes de venir prueba a reiniciarlo y a liberar espacio: a veces es solo eso.',
+  noenc:'Prueba con otro cargador y mantén pulsado el botón de encendido 30 segundos; si sigue igual, tráelo.',
+  ssd:'Pasar de disco duro a SSD es la mejora que más se nota en un equipo viejo.',
+  datos:'No sigas usando ese disco ni instales programas de recuperación: cada uso puede sobrescribir lo que quieres salvar.',
+  conector:'Mira con una linterna si hay pelusa en el puerto: a veces solo hay que limpiarlo.',
+  limpieza:'Mientras tanto, no lo uses encima de la cama o del sofá: tapa las rejillas.',
+  so:'Guarda tus archivos antes: al reinstalar se borra el disco.'
+};
+const OTHER_NAME = { lector:'el lector', placa:'la placa base', teclado:'el teclado', camara:'la cámara', audio:'el sonido o el micrófono', botones:'los botones', wifi:'el wifi o el bluetooth', bisagra:'la bisagra o la tapa' };
+const TIERED = ['pantalla', 'bateria', 'conector'];
+const ACT = { book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], workshop:['#contacto','Reservar el taller'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
+const RULE = {
+  greet:{ t:'¡Hola! Soy el asistente técnico de Doctor CPU. Pregúntame lo que necesites: cuánto cuesta una reparación, cómo va tu equipo con su código, recogidas, horarios… Puedes hacerme varias preguntas a la vez.' },
+  thanks:{ t:'¡De nada! Si te surge cualquier otra duda, aquí estoy.' },
+  bye:{ t:'¡Hasta pronto! Que tu equipo no te dé guerra.' },
+  pickup:{ t:'Sí, recogemos y entregamos en tu casa u oficina. En Bilbao y alrededores vamos con nuestra furgoneta, y para el resto de Bizkaia o fuera usamos mensajero. Cada trayecto cuesta 9,90 €. Eliges el día y la franja al hacer la reserva y lo sigues todo desde el móvil.', a:['book'] },
+  trackAsk:{ t:'Claro. Escríbeme tu código de seguimiento, por ejemplo DC-26-1042. Lo tienes en el SMS o en el justificante de la reserva.' },
+  codeBad:{ t:'Ese código no tiene el formato correcto. Los nuestros son así: DC-26 y cuatro números, por ejemplo DC-26-1042.' },
+  hours:{ t:'Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00. Los domingos cerramos.', a:['map'] },
+  holidays:{ t:'Los domingos y festivos cerramos. En fechas especiales como Navidad o agosto el horario puede cambiar: si vas a venir esos días, llámanos antes al 944 000 000.' },
+  address:{ t:'Estamos en Lehendakari Aguirre etorbidea 29, 48014 Bilbao, en Deusto, a pocos minutos andando del metro. Si no puedes venir, pasamos nosotros a recogerlo.', a:['map'] },
+  warranty:{ t:'Todas nuestras reparaciones tienen 3 meses de garantía. Los productos nuevos que vendemos tienen 3 años y los equipos de segunda mano, 1 año. Guarda la factura: la necesitarás si hay que usarla.' },
+  parts:{ t:'Usamos piezas originales o de calidad equivalente, según el modelo y la disponibilidad. Te lo indicamos en el presupuesto antes de reparar, y todas llevan nuestra garantía de 3 meses.' },
+  pay:{ t:'Puedes pagar con tarjeta (en tienda o al repartidor), en efectivo, por Bizum o, si eres empresa, por transferencia. Siempre al final y solo si has aceptado el presupuesto.' },
+  business:{ t:'Sí, trabajamos con empresas y autónomos: recogemos en tu oficina, te hacemos factura con TicketBAI y puedes pagar por transferencia. Para varios equipos o mantenimiento, escríbenos y te preparamos una propuesta.', a:['contact'] },
+  coupon:{ t:'Por cada equipo viejo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Aceptamos cualquier marca, aunque no funcione, y borramos tus datos de forma segura.', a:['recycle'] },
+  sell:{ t:'Sí: tráelo a la tienda y te lo tasamos gratis. Si funciona, te hacemos una oferta para darle una segunda vida; si no, lo reciclamos con borrado seguro y te llevas un cupón de 10 €.', a:['recycle'] },
+  privacy:{ t:'Tus datos están seguros. El técnico solo accede a lo necesario para la reparación, como marca el RGPD, y los equipos que se reciclan o se venden se borran de forma segura antes.' },
+  backup:{ t:'Recomendamos hacer copia de seguridad antes de traerlo. Si no puedes, márcalo en la reserva y la hacemos nosotros antes de reparar. Si el disco está dañado, intentamos recuperar los datos antes de tocar nada.' },
+  time:{ t:'Lo habitual es entre 24 horas y 4 días, según la avería: una limpieza o instalar Windows, unas 24 h; una batería, 1–2 días; una pantalla, 2–4 días; recuperar datos, 3–7 días.', a:['quote'] },
+  urgent:{ t:'Si es urgente, elige la opción urgente al calcular el presupuesto: lo reparamos en 24–48 h si tenemos la pieza en stock, con un 25 % más sobre el precio.', a:['quote'] },
+  shop:{ t:'En la tienda tenemos componentes (SSD, RAM, gráficas, fuentes), accesorios y equipos de segunda mano revisados con 1 año de garantía. Los reservas online y los recoges en tienda o te los llevamos.', a:['shop'] },
+  invoice:{ t:'Al reservar puedes descargar el justificante de la cita en PDF. Cuando terminamos, la factura (con TicketBAI) la descargas desde el seguimiento o te la mandamos por email.', a:['track'] },
+  human:{ t:'Por supuesto. Llámanos o escríbenos por WhatsApp al 944 000 000, mándanos un correo a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.', a:['contact'] },
+  cancel:{ t:'Para cambiar o cancelar una cita, llámanos o escríbenos por WhatsApp al 944 000 000 con tu código de seguimiento y te lo movemos sin problema.', a:['contact'] },
+  workshop:{ t:'Si prefieres hacerlo tú, alquila un puesto en nuestro taller por 10 € la hora, con herramientas profesionales y un técnico cerca por si te atascas.', a:['workshop'] },
+  book:{ t:'Puedes venir sin cita, pero si la pides te atendemos sin esperas. Se pide en 3 pasos: tu equipo, cómo nos llega (tienda o recogida) y tus datos. Al terminar te damos un código de seguimiento y el justificante en PDF.', a:['book'] },
+  diag:{ t:'El diagnóstico es siempre gratis. Lo revisamos, te mandamos un presupuesto cerrado y solo reparamos si lo aceptas. Si no, te lo devolvemos sin coste (solo pagas el transporte si pediste recogida).', a:['book'] },
+  brands:{ t:'Sí, reparamos todas las marcas: Apple, Samsung, Xiaomi, HP, Lenovo, Asus, Acer, Dell, MSI, PlayStation, Xbox, Nintendo… Si tu modelo es poco común, el diagnóstico gratis nos dice si tiene arreglo.', a:['quote'] },
+  norepair:{ t:'Nosotros reparamos ordenadores, portátiles, móviles, tablets y consolas. Ese aparato no lo reparamos, pero si ya no lo usas te lo recogemos para reciclarlo con un gestor autorizado.', a:['recycle'] },
+  agua:{ t:'Si se ha mojado: apágalo ya, no lo cargues y no lo metas en arroz. Tráelo cuanto antes: cuanto antes lo abramos y limpiemos la placa, más posibilidades hay de salvarlo. El diagnóstico es gratis.', a:['book'] },
+  advice:{ t:'Te asesoramos gratis según el uso que le vayas a dar: estudios, oficina o gaming. Para estudiar suele bastar un portátil reacondicionado como el ThinkPad T480 (289 €, con 1 año de garantía). Pásate por la tienda o escríbenos y te ayudamos a elegir.', a:['shop'] },
+  lock:{ t:'Para desbloquear un equipo necesitamos comprobar que es tuyo: trae tu DNI y la factura o la caja. A veces hay que restaurarlo de fábrica y se pierden los datos, así que antes te lo explicamos. Llámanos al 944 000 000 y te decimos qué traer.', a:['contact'] },
+  stolen:{ t:'Vaya, lo siento. En ese caso bloquéalo y denúncialo cuanto antes (desde tu cuenta de Apple o Google puedes localizarlo o borrarlo). Si necesitas otro mientras tanto, en la tienda tenemos móviles reacondicionados con 1 año de garantía.', a:['shop'] },
+  finance:{ t:'Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 944 000 000 y lo vemos contigo.', a:['contact'] },
+  genericDev:{ t:'Vamos a verlo. ¿Es un portátil o un ordenador de sobremesa? Y si me cuentas qué le pasa, te doy el precio orientativo.' },
+  priceGen:{ t:'Te doy el precio orientativo al momento. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.' },
+  fallback:{ t:'Esa pregunta prefiero que te la responda directamente el equipo para no darte un dato equivocado. Llámanos o escríbenos por WhatsApp al 944 000 000 o a hola@doctorcpu.eus. Horario: de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.', a:['contact'] }
+};
+const MAINCH = [['price','¿Cuánto cuesta una reparación?'],['track','¿Cómo va mi reparación?'],['pickup','Recogida a domicilio'],['hours','Horario y dirección'],['warranty','Garantía'],['human','Hablar con una persona']];
+/* --- respuestas --- */
 const stateOf = o => t(o.cur === 3 && o.pending ? PEND : o.declined && o.cur === 3 ? 'Presupuesto rechazado' : STEPS[o.cur]);
+const r5 = (n, up) => (up ? Math.ceil(n / 5) : Math.floor(n / 5)) * 5;
+const priceOf = (dev, prob, tier) => {
+  const [a, b] = range(dev, prob, false);
+  if (!tier || !TIERED.includes(prob)) return [a, b];
+  const sp = b - a, f0 = { basica:[0, .45], media:[.3, .7], alta:[.6, 1] }[tier];
+  return [Math.max(a, r5(a + sp * f0[0])), Math.min(b, r5(a + sp * f0[1], true))];
+};
+const whoOf = m => f('chatWho', m.model || devName(m.dev).toLowerCase());
+const noScreen = m => m.dev === 'consola' && m.prob === 'pantalla' && !/switch|deck/i.test(m.model || '');
+const whatOf = m => t(noScreen(m) ? 'reparar la salida de imagen (HDMI)' : PROB_WHAT[m.prob]);
 const botText = m => {
-  if (m.ai !== undefined) return m.ai;
-  if (m.k === 'status') { const o = ORD[m.code]; return o ? f('chatStatus', devOf(o), m.code, stateOf(o)) + '\n' + noteOf(o) : ''; }
+  if (m.k === 'status') {
+    const o = ORD[m.code]; if (!o) return '';
+    let s = f('chatSt', devOf(o), m.code, o.cur + 1, stateOf(o));
+    if (o.cur === 3 && o.pending && o.quote) s += ' ' + f('chatStQ', eur(o.quote[o.quote.length - 1][1]));
+    else if (hasInv(o)) s += ' ' + t('Ya está entregado: puedes descargar la factura en el seguimiento.');
+    else s += '\n' + noteOf(o);
+    if (o.tech && o.cur >= 2 && o.cur < 7) s += '\n' + f('chatTech', o.tech);
+    return s;
+  }
   if (m.k === 'noCode') return f('chatNoCode', m.code);
-  if (m.k === 'price') { const [a, b] = range(m.dev, m.prob, false); return f('chatPrice', probName(m.prob), devName(m.dev).toLowerCase(), a, b, t(probOf(m.prob)[3])); }
-  if (m.k === 'priceNA') return f('chatNA', probName(m.prob), devName(m.dev).toLowerCase());
-  if (m.k === 'whatProb') return f('chatWhatProb', devName(m.dev).toLowerCase());
+  if (m.k === 'price') { const [a, b] = priceOf(m.dev, m.prob, m.tier); return f('chatPrice', whoOf(m), whatOf(m), a, b, t(probOf(m.prob)[3])) + (!m.model && TIERED.includes(m.prob) ? ' ' + t('Si me dices el modelo exacto, te doy un precio más ajustado.') : '') + (m.tip && !noScreen(m) ? '\n' + t('Consejo del técnico:') + ' ' + t(TIP[m.prob]) : ''); }
+  if (m.k === 'priceNA') return f('chatNA', whatOf(m), whoOf(m));
+  if (m.k === 'whatProb') return f('chatWhatProb', whoOf(m));
+  if (m.k === 'whatDev') return m.prob ? f('chatWhatDev', t(PROB_WHAT[m.prob])) : t(RULE.priceGen.t);
+  if (m.k === 'other') return f('chatOther', t(OTHER_NAME[m.o]), m.dev || m.model ? whoOf(m) : t('tu equipo'));
+  if (m.k === 'products') return t('Esto es lo que tenemos ahora mismo:') + '\n' + m.ids.map(id => { const p = PRODS.find(x => x[0] === id); return `• ${t(p[2])} · ${eur(p[4])} · ${t(p[6] ? 'Últimas unidades' : 'Disponible en tienda')}`; }).join('\n') + '\n' + t('Puedes reservarlo en la tienda online y recogerlo o te lo llevamos.');
   if (m.k === 'hours') return t(RULE.hours.t) + '\n' + ($('#openTxt').textContent || '');
+  if (m.k === 'timeFor') return f('chatTimeFor', t(PROB_WHAT[m.prob]), t(probOf(m.prob)[3]));
   return t(RULE[m.k] ? RULE[m.k].t : m.k);
 };
 const actsOf = m => m.acts || (RULE[m.k] && RULE[m.k].a) || [];
+const actHtml = (m, a) => a === 'trackCode' ? `<button type="button" data-ct="${esc(m.code)}">${esc(t('Ver seguimiento completo'))}</button>` : a === 'bookThis' ? `<button type="button" data-cb="${esc(m.dev)}|${esc(m.prob)}">${esc(t('Pedir esta reparación'))}</button>` : ACT[a] ? `<a href="${ACT[a][0]}"${a === 'map' ? ' target="_blank" rel="noopener"' : ''}${a === 'workshop' ? ' data-subj="Reserva del taller"' : ''}>${esc(t(ACT[a][1]))}</a>` : '';
 const drawChat = () => {
   if (!CH.msgs.length) CH.msgs.push({ who: 'bot', k: 'greet' });
   chatLog.innerHTML = CH.msgs.map((m, i) => {
     if (m.who === 'me') return `<div class="bub me">${esc(m.text)}</div>`;
-    if (m.typing) return `<div class="bub bot typing" aria-label="${esc(t('Escribiendo…'))}"><i></i><i></i><i></i></div>`;
-    const acts = actsOf(m).map(a => a === 'trackCode' ? `<button type="button" data-ct="${esc(m.code)}">${esc(t('Ver seguimiento completo'))}</button>` : a === 'bookThis' ? `<button type="button" data-cb="${esc(m.dev)}|${esc(m.prob)}">${esc(t('Pedir esta reparación'))}</button>` : ACT[a] ? `<a href="${ACT[a][0]}"${a === 'map' ? ' target="_blank" rel="noopener"' : ''}>${esc(t(ACT[a][1]))}</a>` : '').join('');
+    if (m.typing) return `<div class="bub bot typing" role="status" aria-label="${esc(t('Escribiendo…'))}"><i></i><i></i><i></i></div>`;
+    const acts = actsOf(m).map(a => actHtml(m, a)).join('');
     return `<div class="bub bot" data-i="${i}">${esc(botText(m))}${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
   }).join('');
-  const c = CH.chips;
-  const chips = c === 'main' ? MAINCH.map(([k, l]) => [`k:${k}`, t(l)]) : c === 'dev' ? DEVS.filter(d => !CH.ctx.prob || probOf(CH.ctx.prob)[2][d[0]]).map(d => [`d:${d[0]}`, t(d[1])]) : c === 'prob' ? probsFor(CH.ctx.dev).map(p => [`p:${p[0]}`, t(p[1])]) : [];
+  const c = CH.chips, ctx = CH.ctx;
+  const chips = c === 'main' ? MAINCH.map(([k, l]) => [`k:${k}`, t(l)])
+    : c === 'dev' ? DEVS.filter(d => !(ctx.probs && ctx.probs.length) || ctx.probs.some(p => probOf(p)[2][d[0]])).map(d => [`d:${d[0]}`, t(d[1])])
+    : c === 'prob' ? probsFor(ctx.dev).map(p => [`p:${p[0]}`, t(p[1])])
+    : c === 'after' ? [['k:time', t('¿Cuánto tarda?')], ['k:pickup', t('Recogida a domicilio')], ['x:other', t('Otra avería')], ['k:human', t('Hablar con una persona')]]
+    : [];
   $('#chatChips').innerHTML = chips.map(([v, l]) => `<button type="button" data-chip="${esc(v)}">${esc(l)}</button>`).join('');
-  $('#chatN').textContent = t(CH.ai ? 'Respuestas con IA (Claude): pueden contener errores. Web de demostración.' : 'Asistente automático de demostración. Para dudas concretas, habla con una persona.');
+  $('#chatN').textContent = t('Asistente automático de Doctor CPU. Si no sabe algo, te pasa con el equipo.');
   chatLog.scrollTop = chatLog.scrollHeight;
 };
-const histText = m => m.who === 'me' ? m.text : botText(m);
-const say = (m, delay) => new Promise(res => {
+const say = m => new Promise(res => {
   const ty = { who: 'bot', typing: true }; CH.msgs.push(ty); drawChat();
-  setTimeout(() => { CH.msgs.splice(CH.msgs.indexOf(ty), 1, m); CH.hist.push({ role: 'assistant', content: histText(m) }); drawChat(); res(); }, delay ?? 550);
+  const len = botText(m).length;
+  setTimeout(() => { CH.msgs.splice(CH.msgs.indexOf(ty), 1, m); drawChat(); res(); }, Math.min(1100, 380 + len * 3));
 });
-const findCode = x => { const mm = x.toUpperCase().match(/DC[\s-]*26[\s-]*(\d{4})/); return mm ? 'DC-26-' + mm[1] : null; };
-const detect = (x, map) => Object.keys(map).find(k => hasW(x, map[k]));
-const ruleReply = async raw => {
-  const x = nrm(raw), ctx = CH.ctx;
-  let code = findCode(raw);
-  if (!code && ctx.await === 'code') { const d = raw.match(/\b(\d{4})\b/); if (d) code = 'DC-26-' + d[1]; }
-  if (code) { ctx.await = null; CH.chips = 'main'; return say(ORD[code] ? { who: 'bot', k: 'status', code, acts: ['trackCode'] } : { who: 'bot', k: 'noCode', code }); }
-  const dev = detect(x, KDEV), prob = detect(x, KPROB);
-  const intent = (KINT.find(([, ws]) => hasW(x, ws)) || [])[0];
-  const d2 = dev || ((prob || ctx.await === 'dev' || ctx.await === 'prob') && ctx.dev), p2 = prob || ((dev || ctx.await) && ctx.prob);
-  if (prob || (dev && (intent === 'price' || ctx.await)) || (intent === 'price' && (ctx.dev || ctx.prob))) return priceFlow(d2 || null, p2 || null);
-  if (intent === 'price') return priceFlow(null, null);
-  if (intent === 'track') { ctx.await = 'code'; CH.chips = null; return say({ who: 'bot', k: 'trackAsk' }); }
-  if (intent) { ctx.await = null; CH.chips = 'main'; return say({ who: 'bot', k: intent }); }
-  if (dev) return priceFlow(dev, null);
-  CH.chips = 'main'; return say({ who: 'bot', k: 'fallback' });
-};
-const priceFlow = (dev, prob) => {
-  const ctx = CH.ctx; ctx.dev = dev; ctx.prob = prob;
-  if (!dev) { ctx.await = 'dev'; CH.chips = 'dev'; return say({ who: 'bot', k: 'priceGen' }); }
-  if (!prob) { ctx.await = 'prob'; CH.chips = 'prob'; return say({ who: 'bot', k: 'whatProb', dev }); }
-  ctx.await = null; CH.ctx = {}; CH.chips = 'main';
-  return say(probOf(prob)[2][dev] ? { who: 'bot', k: 'price', dev, prob, acts: ['bookThis', 'quote'] } : { who: 'bot', k: 'priceNA', dev, prob, acts: ['book', 'contact'] });
-};
-const kb = () => {
-  const L = { es: 'castellano', eu: 'euskera (batua)', en: 'inglés' }[LANG];
-  const prices = PROBS.map(p => `- ${p[1]} (${p[3]}): ` + Object.entries(p[2]).map(([d, r]) => `${DEVS.find(x => x[0] === d)[1]} ${r[0]}–${r[1]} €`).join(', ')).join('\n');
-  return `Eres el asistente del chat de la web de Doctor CPU, una tienda-taller de reparación de ordenadores, portátiles, móviles, tablets y consolas en Bilbao. Es un proyecto de empresa de estudiantes de ASIR del Centro de Estudios ALMI y la web es una demostración: teléfono, correo, precios y reseñas son de ejemplo.
-Responde SIEMPRE en ${L}, en texto plano sin markdown ni listas con asteriscos, breve (como mucho 90 palabras), cercano y profesional. Puedes responder a cualquier pregunta que te hagan; si es de tecnología, da consejos útiles y prácticos; si encaja, recomienda el servicio de Doctor CPU. No inventes datos de la empresa que no estén aquí; si no lo sabes, ofrece hablar con una persona. No pidas datos personales.
-Si procede, termina con una última línea exactamente así: "ACCIONES: " seguido de hasta 2 de estas palabras separadas por comas: reserva, presupuesto, seguimiento, tienda, reciclar, contacto, mapa.
-DATOS DE DOCTOR CPU
-- Dirección: Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto), cerca del metro de Deusto y Sarriko.
-- Horario: lunes a viernes 10:00–14:00 y 16:30–20:00; sábados 10:00–14:00; domingos cerrado. Ahora mismo: ${$('#openTxt').textContent}. Hoy es ${new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.
-- Contacto: teléfono y WhatsApp 944 000 000, correo hola@doctorcpu.eus, formulario de contacto en la web.
-- Diagnóstico siempre gratis y presupuesto cerrado; no se paga nada hasta aceptar el presupuesto. Si no lo aceptas, se devuelve sin coste (solo el transporte si pediste recogida).
-- Recogida y entrega a domicilio en Bilbao y alrededores (Bizkaia): 9,90 € por trayecto. Urgente: 24–48 h si hay pieza, +25 %.
-- Garantía: 3 meses en reparaciones (RD 58/1988), 3 años en productos nuevos, 1 año en segunda mano.
-- Pago: tarjeta, efectivo, Bizum o transferencia. Facturas con TicketBAI; factura en PDF descargable y justificante de cita en PDF.
-- Seguimiento online con código DC-26-0000 y avisos por SMS o correo.
-- Tienda: SSD, RAM, gráficas, fuentes, accesorios y equipos reacondicionados (ThinkPad, HP EliteDesk, iPhone 12).
-- Taller de alquiler: 10 € la hora con herramientas y un técnico cerca.
-- Reciclaje: cupón de 10 € para la próxima reparación por cada equipo viejo, válido 6 meses; borrado seguro de datos; gestor autorizado Indumetal Recycling.
-- Equipo: Alexis Montenegro (dirección y RRHH), Abdelhakim Braidiz (logística y marketing), Goizalde Martin (finanzas y compras), Renan Soto (operaciones y soporte).
-PRECIOS ORIENTATIVOS CON IVA
-${prices}`;
-};
-const AIACT = { reserva:'book', presupuesto:'quote', seguimiento:'track', tienda:'shop', reciclar:'recycle', contacto:'contact', mapa:'map' };
-const splitAi = txt => { const i = txt.search(/\n?\s*ACCIONES\s*:/i); let body = i < 0 ? txt : txt.slice(0, i); if (i < 0) body = body.replace(/\n\s*A(C(C(I(O(N(E(S)?)?)?)?)?)?)?\s*$/i, ''); const acts = i < 0 ? [] : txt.slice(i).replace(/^[\s\S]*?:/, '').split(/[,\s]+/).map(w => AIACT[nrm(w).trim()]).filter(Boolean).slice(0, 2); return [body.replace(/\*\*/g, '').trim(), acts]; };
-const aiReply = async raw => {
-  const ty = { who: 'bot', typing: true }; CH.msgs.push(ty); drawChat();
-  const m = { who: 'bot', ai: '', acts: [] };
-  const turns = [{ role: 'user', content: kb() }].concat(CH.hist.slice(-12));
-  try {
-    const { text } = await CH.ai(turns, { modelTier: 'quick', cache: false, onText: ({ text }) => {
-      if (CH.msgs.includes(ty)) { CH.msgs.splice(CH.msgs.indexOf(ty), 1, m); drawChat(); }
-      m.ai = splitAi(text)[0]; const b = chatLog.querySelector(`[data-i="${CH.msgs.indexOf(m)}"]`); if (b) { b.textContent = m.ai; chatLog.scrollTop = chatLog.scrollHeight; }
-    } });
-    const [body, acts] = splitAi(text); m.ai = body || t(RULE.fallback.t); m.acts = acts;
-    if (CH.msgs.includes(ty)) CH.msgs.splice(CH.msgs.indexOf(ty), 1, m);
-    CH.hist.push({ role: 'assistant', content: m.ai }); CH.chips = 'main'; drawChat();
-  } catch (e) {
-    if (CH.msgs.includes(ty)) CH.msgs.splice(CH.msgs.indexOf(ty), 1);
-    if (CH.msgs.includes(m) && !m.ai) CH.msgs.splice(CH.msgs.indexOf(m), 1);
-    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(e && e.code)) CH.ai = null;
-    if (e && e.code === 'cancelled') { drawChat(); return; }
-    await ruleReply(raw);
+/* --- entender el mensaje --- */
+const findCodes = raw => { const r = []; const re = /\bDC[\s\-_.]*(?:26[\s\-_.]*)?(\d{4})(?!\d)/gi; let m; while ((m = re.exec(raw))) { const c = 'DC-26-' + m[1]; if (!r.some(x => x.code === c)) r.push({ code: c, pos: m.index }); } return r; };
+const understand = raw => {
+  const x = nrm(raw), tk = toksOf(x), ctx = CH.ctx, items = [];
+  const add = (pos, m) => items.push({ pos, m });
+  // códigos de seguimiento
+  const codes = findCodes(raw);
+  if (!codes.length && ctx.await === 'code') { const d = raw.match(/\b(\d{4})\b/); if (d) codes.push({ code: 'DC-26-' + d[1], pos: 0 }); }
+  if (!codes.length && /\bdc[\s\-_.]*\d/i.test(raw)) add(0, { who: 'bot', k: 'codeBad' });
+  codes.slice(0, 2).forEach(c => add(c.pos, ORD[c.code] ? { who: 'bot', k: 'status', code: c.code, acts: ['trackCode'] } : { who: 'bot', k: 'noCode', code: c.code, acts: ['contact'] }));
+  // temas
+  const hits = {}; KINT.forEach(([k, ws]) => { const p = posOf(x, tk, ws); if (p >= 0) hits[k] = p; });
+  // equipo, modelo, averías
+  const model = findModel(x);
+  let dev = model ? model.dev : null, devPos = model ? model.pos : -1;
+  if (!dev) { let best = -1; Object.keys(KDEV).forEach(k => { const p = posOf(x, tk, KDEV[k]); if (p >= 0 && (best < 0 || p < best)) { best = p; dev = k; } }); devPos = best; }
+  if (!dev) { const p = posOf(x, tk, KBRAND.portatil); if (p >= 0) { dev = 'portatil'; devPos = p; } }
+  const generic = !dev && /( ordenador| computadora| ordenagailu| computer| equipo | pc )/.test(x);
+  const follow = ctx.await === 'dev' || (ctx.fresh && (/^ (y|and|eta|e|i|tambien|also|what about|ta) /.test(x) || tk.length <= 3));
+  const probs = []; Object.keys(KPROB).forEach(k => { const p = posOf(x, tk, KPROB[k]); if (p >= 0) probs.push([k, p]); });
+  probs.sort((a, b) => a[1] - b[1]);
+  const buying = hits.shop !== undefined || posOf(x, tk, BUYWEAK, true) >= 0;
+  // productos de la tienda
+  const prods = Object.keys(PRODKW).filter(id => posOf(x, tk, PRODKW[id], true) >= 0);
+  const strongProd = prods.filter(id => ['gpu', 'tp', 'hp', 'psu'].includes(id));
+  const faulty = /(roto|rota|no funciona|no va|falla|estropead|broken|not working|apurtu|ez dabil)/.test(x);
+  if ((buying && prods.length && !faulty) || (strongProd.length && !faulty && !probs.length)) {
+    const ids = buying ? prods : strongProd;
+    add(hits.shop ?? posOf(x, tk, BUYWEAK, true), { who: 'bot', k: 'products', ids: ids.slice(0, 4), acts: ['shop'] });
+    delete hits.shop; delete hits.price; if (ids.includes('ssd')) { const i = probs.findIndex(p => p[0] === 'ssd'); if (i >= 0) probs.splice(i, 1); }
+    if (ids.includes('ip') && model && model.name.startsWith('iPhone 12')) dev = null;
   }
+  // otras averías
+  const others = Object.keys(KOTHER).filter(k => !(k === 'teclado' && prods.includes('kb') && buying)).map(k => [k, posOf(x, tk, KOTHER[k])]).filter(o => o[1] >= 0);
+  // averías con precio
+  const ctxOk = !generic && (ctx.fresh || ctx.await === 'prob' || ctx.await === 'dev');
+  const usedDev = dev || (!generic && (probs.length || others.length) && ctxOk ? ctx.dev : null);
+  const keepModel = !model && ctx.model && usedDev === ctx.dev && (!dev || x.includes(' ' + ctx.model.split(' ')[0].toLowerCase()));
+  const usedModel = model ? model.name : keepModel ? ctx.model : null;
+  const usedTier = model ? model.tier : keepModel ? ctx.tier : null;
+  let pList = probs.map(p => p[0]);
+  if (!pList.length && dev && follow && ctx.probs && ctx.probs.length && !others.length) pList = ctx.probs;
+  const ctxOnly = !dev && usedDev;
+  if (pList.length && ctxOnly && pList.some(p => !probOf(p)[2][usedDev])) { ctx.dev = null; ctx.model = null; }
+  const devForP = pList.length && ctxOnly && pList.some(p => !probOf(p)[2][usedDev]) ? null : usedDev;
+  if (pList.length && !devForP && hits.time !== undefined) { pList.slice(0, 2).forEach((p, i) => add((probs[i] || [0, 0])[1], { who: 'bot', k: 'timeFor', prob: p })); ctx.probs = pList; ctx.fresh = true; delete hits.time; delete hits.price; pList = []; }
+  if (pList.length) {
+    if (!devForP) { ctx.probs = pList; ctx.await = 'dev'; CH.chips = 'dev'; add(probs.length ? probs[0][1] : 0, { who: 'bot', k: 'whatDev', prob: pList.length === 1 ? pList[0] : null }); }
+    else {
+      const usedDev2 = devForP;
+      ctx.dev = usedDev2; ctx.model = usedModel; ctx.tier = usedTier; ctx.probs = pList; ctx.await = null; ctx.fresh = true; CH.chips = 'after';
+      pList.slice(0, 3).forEach((p, i) => add((probs[i] || [0, 0])[1], probOf(p)[2][usedDev2] ? { who: 'bot', k: 'price', dev: usedDev2, model: usedModel, tier: usedTier, prob: p, tip: pList.length === 1, acts: ['bookThis', 'quote'] } : { who: 'bot', k: 'priceNA', dev: usedDev2, model: usedModel, prob: p, acts: ['book', 'contact'] }));
+      delete hits.price; if (hits.time !== undefined && pList.length) delete hits.time;
+    }
+  }
+  const oDev = dev || (follow ? usedDev : null), oModel = oDev ? usedModel : null;
+  others.forEach(([k, p]) => { if (k === 'agua') add(p, { who: 'bot', k: 'agua' }); else add(p, { who: 'bot', k: 'other', o: k, dev: oDev, model: oModel, acts: ['book', 'contact'] }); if (oDev) ctx.dev = oDev; });
+  if (others.length) delete hits.price;
+  // temas sueltos
+  if (hits.time !== undefined && !pList.length && ctx.probs && ctx.probs.length === 1 && ctx.fresh) { add(hits.time, { who: 'bot', k: 'timeFor', prob: ctx.probs[0] }); delete hits.time; delete hits.price; }
+  if (codes.length) { delete hits.track; delete hits.diag; delete hits.price; delete hits.time; }
+  if (hits.time !== undefined) delete hits.price;
+  if (hits.price !== undefined && !dev && !probs.length && Object.keys(hits).some(k => ['pickup','urgent','workshop','coupon','shop','diag','invoice','sell','pay','business','advice'].includes(k))) delete hits.price;
+  if (hits.address !== undefined && hits.shop !== undefined && !prods.length) delete hits.shop;
+  if (hits.norepair !== undefined) delete hits.brands;
+  if (hits.stolen !== undefined || hits.lock !== undefined) { delete hits.price; delete hits.shop; }
+  if (hits.advice !== undefined) { delete hits.shop; delete hits.pickup; }
+  if (hits.urgent !== undefined) delete hits.time;
+  if (hits.diag !== undefined) delete hits.price;
+  if (hits.business !== undefined) delete hits.invoice;
+  if (hits.backup !== undefined) delete hits.privacy;
+  if (hits.sell !== undefined) { delete hits.shop; delete hits.coupon; }
+  if (hits.cancel !== undefined) delete hits.book;
+  if (hits.finance !== undefined) { delete hits.pay; delete hits.time; }
+  if (hits.holidays !== undefined) delete hits.hours;
+  if (hits.norepair !== undefined) { delete hits.price; }
+  if (hits.brands !== undefined && dev && !pList.length) {}
+  Object.entries(hits).forEach(([k, p]) => {
+    if (k === 'price') { if (!pList.length && !others.length) { if (dev) { ctx.dev = dev; ctx.model = model ? model.name : null; ctx.tier = model ? model.tier : null; ctx.await = 'prob'; ctx.fresh = false; CH.chips = 'prob'; add(p, { who: 'bot', k: 'whatProb', dev, model: ctx.model }); } else { ctx.await = 'dev'; ctx.probs = null; CH.chips = 'dev'; add(p, { who: 'bot', k: 'whatDev' }); } } return; }
+    if (k === 'track') { ctx.await = 'code'; add(p, { who: 'bot', k: 'trackAsk' }); return; }
+    if (k === 'hours') { add(p, { who: 'bot', k: 'hours', acts: ['map'] }); return; }
+    add(p, { who: 'bot', k });
+  });
+  if ((hits.stolen !== undefined || hits.lock !== undefined) && !probs.length) { ctx.await = null; }
+  // equipo genérico ("mi ordenador") sin avería
+  if (!items.length && generic) { ctx.await = 'dev'; ctx.probs = null; CH.chips = 'dev'; add(0, { who: 'bot', k: 'genericDev' }); }
+  // solo un equipo, sin nada más
+  if (!items.length && dev) { ctx.dev = dev; ctx.model = model ? model.name : null; ctx.tier = model ? model.tier : null; ctx.await = 'prob'; ctx.fresh = false; CH.chips = 'prob'; add(devPos, { who: 'bot', k: 'whatProb', dev, model: ctx.model }); }
+  // ordenar, quitar saludos si hay más cosas, máximo 4 respuestas
+  items.sort((a, b) => a.pos - b.pos);
+  let out = items.map(i => i.m);
+  if (out.length > 1) out = out.filter(m => !['greet', 'thanks', 'bye'].includes(m.k) || out.every(o => ['greet', 'thanks', 'bye'].includes(o.k)));
+  const seen = new Set(); out = out.filter(m => { const key = m.k + (m.prob || '') + (m.code || '') + (m.o || ''); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 4);
+  if (!out.length) { CH.miss++; ctx.await = null; CH.chips = 'main'; return [{ who: 'bot', k: 'fallback' }]; }
+  CH.miss = 0;
+  if (!out.some(m => ['price', 'priceNA', 'whatDev', 'whatProb'].includes(m.k))) { ctx.fresh = false; if (!['dev', 'prob'].includes(CH.chips)) CH.chips = 'main'; if (ctx.await !== 'code' && !out.some(m => m.k === 'whatDev' || m.k === 'whatProb')) ctx.await = ctx.await === 'code' ? 'code' : null; }
+  if (out.some(m => m.k === 'trackAsk')) { ctx.await = 'code'; CH.chips = null; }
+  return out;
 };
-const send = async (raw, payload) => {
+const payload = p => {
+  const [k, v] = p.split(':'), ctx = CH.ctx;
+  if (k === 'd') { ctx.dev = v; ctx.model = null; ctx.tier = null; if (ctx.probs && ctx.probs.length) { const ps = ctx.probs; ctx.await = null; ctx.fresh = true; CH.chips = 'after'; return ps.slice(0, 3).map(pr => probOf(pr)[2][v] ? { who: 'bot', k: 'price', dev: v, prob: pr, tip: ps.length === 1, acts: ['bookThis', 'quote'] } : { who: 'bot', k: 'priceNA', dev: v, prob: pr, acts: ['book', 'contact'] }); } ctx.await = 'prob'; CH.chips = 'prob'; return [{ who: 'bot', k: 'whatProb', dev: v }]; }
+  if (k === 'p') { if (ctx.dev) { ctx.probs = [v]; ctx.await = null; ctx.fresh = true; CH.chips = 'after'; return [probOf(v)[2][ctx.dev] ? { who: 'bot', k: 'price', dev: ctx.dev, model: ctx.model, tier: ctx.tier, prob: v, tip: true, acts: ['bookThis', 'quote'] } : { who: 'bot', k: 'priceNA', dev: ctx.dev, model: ctx.model, prob: v, acts: ['book', 'contact'] }]; } ctx.probs = [v]; ctx.await = 'dev'; CH.chips = 'dev'; return [{ who: 'bot', k: 'whatDev', prob: v }]; }
+  if (k === 'x') { ctx.await = 'prob'; CH.chips = 'prob'; return [{ who: 'bot', k: 'whatProb', dev: ctx.dev, model: ctx.model }]; }
+  if (v === 'price') { ctx.probs = null; ctx.await = 'dev'; CH.chips = 'dev'; return [{ who: 'bot', k: 'whatDev' }]; }
+  if (v === 'track') { ctx.await = 'code'; CH.chips = null; return [{ who: 'bot', k: 'trackAsk' }]; }
+  if (v === 'time' && ctx.probs && ctx.probs.length === 1) return [{ who: 'bot', k: 'timeFor', prob: ctx.probs[0] }];
+  if (v === 'hours') { CH.chips = 'main'; return [{ who: 'bot', k: 'hours', acts: ['map'] }, { who: 'bot', k: 'address', acts: [] }]; }
+  CH.chips = 'main'; return [{ who: 'bot', k: v }];
+};
+const send = async (raw, pl) => {
   raw = String(raw || '').trim().slice(0, 400); if (!raw || CH.busy) return;
   CH.busy = true; $('#chatF button').disabled = true;
-  CH.msgs.push({ who: 'me', text: raw }); CH.hist.push({ role: 'user', content: raw }); drawChat();
-  try {
-    if (payload) await payloadReply(payload);
-    else if (CH.ai && !findCode(raw) && !(CH.ctx.await === 'code' && /\b\d{4}\b/.test(raw))) await aiReply(raw);
-    else await ruleReply(raw);
-  } finally { CH.busy = false; $('#chatF button').disabled = false; }
-};
-const payloadReply = p => {
-  const [k, v] = p.split(':');
-  if (k === 'd') return priceFlow(v, CH.ctx.prob || null);
-  if (k === 'p') return priceFlow(CH.ctx.dev || null, v);
-  if (v === 'price') return priceFlow(null, null);
-  if (v === 'track') { CH.ctx.await = 'code'; CH.chips = null; return say({ who: 'bot', k: 'trackAsk' }); }
-  if (v === 'hours') { CH.chips = 'main'; return say({ who: 'bot', k: 'hours', acts: ['map'] }); }
-  CH.chips = 'main'; return say({ who: 'bot', k: v });
+  CH.msgs.push({ who: 'me', text: raw }); drawChat();
+  try { const out = pl ? payload(pl) : understand(raw); for (const m of out) await say(m); }
+  finally { CH.busy = false; $('#chatF button').disabled = false; }
 };
 const openChat = () => { CH.opened = true; chatEl.hidden = false; chatFab.setAttribute('aria-expanded', 'true'); drawChat(); if (matchMedia('(pointer:fine)').matches) chatIn.focus(); else $('#chatX').focus(); };
 const closeChat = back => { chatEl.hidden = true; chatFab.setAttribute('aria-expanded', 'false'); if (back) chatFab.focus(); };
@@ -2190,6 +2374,7 @@ chatLog.addEventListener('click', e => {
   const tc = e.target.closest('[data-ct]'), bk = e.target.closest('[data-cb]'), a = e.target.closest('a[href^="#"]');
   if (tc) { track(tc.dataset.ct); go('seguimiento'); }
   if (bk) { const [d, p] = bk.dataset.cb.split('|'); bDev.value = d; fillProbs(bProb, d, p); sum(); go('reserva'); }
+  if (a && a.dataset.subj) $('#c-subj').value = a.dataset.subj;
   if ((tc || bk || a) && matchMedia('(max-width:760px)').matches) closeChat(false);
 });
 

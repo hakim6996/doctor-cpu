@@ -1,4 +1,4 @@
-const CACHE = 'dcpu-v8';
+const CACHE = 'dcpu-v9';
 const CORE = ['./', './index.html', './i18n.js', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
