@@ -305,10 +305,8 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 .rsteps b{width:44px;height:44px;border-radius:12px;border:2px solid var(--cy);color:var(--cy);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
 .rsteps strong{display:block;color:var(--ink);font-weight:600}
 .rform{display:grid;gap:14px;align-content:start}
-.rget,.rhave{display:grid;gap:14px}
-.rhave p{color:var(--mut);font-size:15px}
-.rhave .btn{justify-self:start}
-@media(max-width:600px){.rhave .btn{justify-self:stretch}}
+.btn.use{background:linear-gradient(135deg,#86efac,#22c55e);color:#052e16;box-shadow:0 10px 26px -10px rgba(34,197,94,.75)}
+.btn.use:hover{background:linear-gradient(135deg,#bbf7d0,#4ade80)}
 .wallet{display:grid;gap:10px}
 .wallet:empty{display:none}
 .wallet>p{font-size:14px;color:var(--mut)}
@@ -717,18 +715,15 @@ html{scrollbar-color:#2c3d85 #081029}
       <p class="note">Aceptamos cualquier marca, aunque no funcione. Un cupón por reparación.</p>
     </div>
     <div class="panel rform">
-      <h3 id="rc-h" hidden>Consigue tu cupón</h3><h3 id="rc-h2" hidden>Ya tienes tu cupón</h3>
-      <div class="rhave" id="rc-have" hidden><p>Tienes 10 € de descuento esperándote. Úsalo en tu próxima reparación y después podrás conseguir otro.</p><a class="btn pri" href="#reserva">Usarlo en una reparación</a></div>
-      <div class="rget" id="rc-form" hidden>
+      <h3>Consigue tu cupón</h3>
       <label for="rc-dev">¿Qué equipo vas a reciclar?<select id="rc-dev"><option value="portatil">Portátil</option><option value="sobremesa">Sobremesa</option><option value="movil">Móvil</option><option value="tablet">Tablet</option><option value="consola">Consola</option><option value="monitor">Monitor o impresora</option><option value="otro">Otro aparato electrónico</option></select></label>
       <div class="radios">
         <label class="rc" for="rc-how1"><input type="radio" name="rhow" id="rc-how1" value="tienda" checked><span>Lo llevo a la tienda<small>Lehendakari Aguirre 29</small></span></label>
         <label class="rc" for="rc-how2"><input type="radio" name="rhow" id="rc-how2" value="recogida"><span>En mi próxima recogida<small>Lo recogemos junto a tu reparación</small></span></label>
       </div>
       <button class="btn pri" type="button" id="rc-get">Generar mi cupón</button>
-      </div>
       <div id="wallet" class="wallet"></div>
-      <p class="note" style="margin:0">Web de demostración: en la tienda real el cupón se activa cuando recibimos el equipo.</p>
+      <p class="note" style="margin:0">Web de demostración: los cupones de prueba se borran al recargar la página. En la tienda real el cupón se activa cuando recibimos el equipo.</p>
     </div>
   </div>
 </section>
@@ -1114,7 +1109,7 @@ html{scrollbar-color:#2c3d85 #081029}
 <section class="band" id="cookies-s" data-page="cookies"><div class="wrap legal">
   <h2>Cookies y almacenamiento</h2>
   <p>Esta web no usa cookies de publicidad ni de seguimiento. Solo guarda en tu navegador lo necesario para que funcione:</p>
-  <ul><li><b style="color:var(--ink)">dcpu-cart</b>: los productos que has reservado en la tienda.</li><li><b style="color:var(--ink)">dcpu-orders</b>: los códigos de tus solicitudes de reparación, para que puedas seguirlas.</li><li><b style="color:var(--ink)">dcpu-coupons</b>: tus cupones de reciclaje.</li><li><b style="color:var(--ink)">dcpu-cookies</b>: que ya has visto este aviso.</li></ul>
+  <ul><li><b style="color:var(--ink)">dcpu-cart</b>: los productos que has reservado en la tienda.</li><li><b style="color:var(--ink)">dcpu-orders</b>: los códigos de tus solicitudes de reparación, para que puedas seguirlas.</li><li><b style="color:var(--ink)">dcpu-cookies</b>: que ya has visto este aviso.</li></ul>
   <p>Las tipografías se cargan desde Google Fonts. Puedes borrar todo lo guardado desde la configuración de tu navegador o con este botón.</p>
   <div><button class="btn sec" type="button" id="wipe">Borrar mis datos guardados</button></div>
 </div></section>
@@ -1213,6 +1208,7 @@ const F = {
   valid:{ es:d=>`Válido hasta el ${d}`, eu:d=>`${d} arte baliozkoa`, en:d=>`Valid until ${d}` },
   usedIn:{ es:c=>`Usado en ${c}`, eu:c=>`${c}-n erabilita`, en:c=>`Used on ${c}` },
   useCoupon:{ es:c=>`Usar cupón ${c}`, eu:c=>`${c} kupoia erabili`, en:c=>`Use coupon ${c}` },
+  couponApplied:{ es:c=>`Cupón ${c} aplicado: −10 € en tu reserva`, eu:c=>`${c} kupoia aplikatuta: −10 € zure erreserban`, en:c=>`Coupon ${c} applied: −10 € on your booking` },
   couponOk:{ es:c=>`Cupón ${c} de 10 € guardado`, eu:c=>`10 €-ko ${c} kupoia gordeta`, en:c=>`10 € coupon ${c} saved` },
   paid:{ es:x=>`${x} · pagado`, eu:x=>`${x} · ordainduta`, en:x=>`${x} · paid` },
   invT:{ es:n=>`Factura ${n}`, eu:n=>`${n} faktura`, en:n=>`Invoice ${n}` },
@@ -1416,15 +1412,22 @@ $('#r-go').addEventListener('click', () => {
 
 /* cupones de reciclaje */
 const RDEV = { portatil:'Portátil', sobremesa:'Sobremesa', movil:'Móvil', tablet:'Tablet', consola:'Consola', monitor:'Monitor o impresora', otro:'Otro aparato electrónico', visita:'Equipo reciclado en una visita' };
-const coupons = () => store.get('dcpu-coupons', []);
-const saveCoupons = c => store.set('dcpu-coupons', c);
+/* cupones de prueba: solo en memoria, se borran al recargar la página */
+let CPN = [];
+try { localStorage.removeItem('dcpu-coupons'); } catch (e) {}
+const coupons = () => CPN.map(x => Object.assign({}, x));
+const saveCoupons = c => { CPN = c; };
 const newCode = () => 'RECI-' + Math.random().toString(36).slice(2, 6).toUpperCase();
 const until = ts => { const d = new Date(ts); d.setMonth(d.getMonth() + 6); return fdate(d, false); };
 const drawWallet = () => {
-  const c = coupons(), has = c.some(x => !x.used);
-  $('#rc-form').hidden = has; $('#rc-h').hidden = has; $('#rc-have').hidden = !has; $('#rc-h2').hidden = !has;
-  $('#wallet').innerHTML = c.length ? `<p>${esc(t('Mis cupones'))}</p>` + c.slice().reverse().map(x => `<div class="coupon${x.used ? ' used' : ''}"><span class="amt">10 €</span><span><b>${esc(x.code)}</b><small>${esc(t(RDEV[x.dev] || ''))} · ${esc(f('valid', until(x.ts)))}</small></span><span class="st">${esc(x.used ? f('usedIn', x.used) : t('Disponible'))}</span></div>`).join('') : '';
+  const c = coupons(), av = c.filter(x => !x.used);
+  $('#wallet').innerHTML = c.length ? `<p>${esc(t('Mis cupones'))}</p>` + c.slice().reverse().map(x => `<div class="coupon${x.used ? ' used' : ''}"><span class="amt">10 €</span><span><b>${esc(x.code)}</b><small>${esc(t(RDEV[x.dev] || ''))} · ${esc(f('valid', until(x.ts)))}</small></span><span class="st">${esc(x.used ? f('usedIn', x.used) : t('Disponible'))}</span></div>`).join('') + (av.length ? `<button class="btn use" type="button" id="rc-use" data-code="${esc(av[av.length - 1].code)}">${ic('i-check')}${esc(t('Usar mi cupón'))}</button>` : '') : '';
 };
+$('#wallet').addEventListener('click', e => {
+  const b = e.target.closest('#rc-use'); if (!b) return;
+  discSel = 'c:' + b.dataset.code; drawDisc(); sum();
+  location.hash = '#reserva'; toast(f('couponApplied', b.dataset.code));
+});
 let discSel = '';
 const drawDisc = () => {
   const avail = coupons().filter(x => !x.used);
@@ -1434,7 +1437,7 @@ const drawDisc = () => {
 };
 $('#discOpts').addEventListener('change', e => { if (e.target.name === 'disc') { discSel = e.target.value; sum(); } });
 $('#rc-get').addEventListener('click', () => {
-  const c = coupons(); if (c.some(x => !x.used)) { drawWallet(); return; } const code = newCode();
+  const c = coupons(); const code = newCode();
   c.push({ code, dev: $('#rc-dev').value, how: val('rhow'), ts: Date.now(), used: null }); saveCoupons(c);
   drawWallet(); drawDisc(); toast(f('couponOk', code));
 });
@@ -1875,7 +1878,7 @@ $('#cookieOk').addEventListener('click', () => { store.set('dcpu-cookies', true)
 const totop = $('#totop');
 addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 900), { passive: true });
 totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-$('#wipe').addEventListener('click', () => { try { ['dcpu-cart','dcpu-orders','dcpu-cookies','dcpu-lang','dcpu-slots','dcpu-coupons'].forEach(k => localStorage.removeItem(k)); } catch (e) {} cart.length = 0; saveCart(); drawMine(); drawWallet(); drawDisc(); toast(t('Datos borrados de este navegador')); });
+$('#wipe').addEventListener('click', () => { try { ['dcpu-cart','dcpu-orders','dcpu-cookies','dcpu-lang','dcpu-slots','dcpu-coupons'].forEach(k => localStorage.removeItem(k)); } catch (e) {} cart.length = 0; saveCart(); CPN = []; discSel = ''; drawMine(); drawWallet(); drawDisc(); toast(t('Datos borrados de este navegador')); });
 
 /* app instalable (PWA) */
 let deferredPrompt = null;
