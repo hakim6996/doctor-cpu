@@ -2078,9 +2078,9 @@ const MODELS = [
 const findModel = x => { for (const [re, fn] of MODELS) { const m = x.match(re); if (m) { const [dev, name, tier] = fn(m); return { dev, name, tier, pos: m.index }; } } return null; };
 const KPROB = {
   bateria:['bateria','battery','dura poco','se descarga','descarga rapido','se apaga con','hinchada','hinchado','deskargatzen'],
-  lento:['lento','lenta','lentisim','lentitud','va fatal','virus','slow','motel','malware','tarda mucho en','se cuelga','se bloquea','se queda colgado','pantallazo azul','publicidad'],
-  noenc:['no enciende','no arranca','no se enciende','no prende','wont turn on','doesnt turn on','does not turn on','not turning on','ez da pizten','ez du pizten','ez da piztu','muerto','no da senales'],
-  ssd:['ssd','ram ','memoria ram','mas memoria','mejorar','mejora','upgrade','ampliar','hobetu'],
+  lento:['lento','lenta','antivirus','se reinicia','reinicia solo','lentisim','lentitud','va fatal','virus','slow','motel','malware','tarda mucho en','se cuelga','se bloquea','se queda colgado','pantallazo azul','publicidad'],
+  noenc:['no enciende','pitidos','pita al','hace pitidos','beeps','beeping','no arranca','no se enciende','no prende','wont turn on','doesnt turn on','does not turn on','not turning on','ez da pizten','ez du pizten','ez da piztu','muerto','no da senales'],
+  ssd:['ssd','ram ','memoria ram','mas memoria','mejorar','mejora','upgrade','ampliar','hobetu','disco duro nuevo','cambiar el disco','cambiar disco','clonar','hdd'],
   datos:['recuperar','recover','datos borrados','datos perdidos','he perdido','perdi mis','fotos borradas','archivos borrados','disco danado','disco roto','berreskura'],
   conector:['conector','puerto de carga','no carga','no cargue','charging port','not charging','wont charge','kargatu','enchufe','pin de carga'],
   limpieza:['calienta','se calienta','se apaga solo','se apaga cuando','se apaga jugando','se apaga al jugar','shuts down','itzali egiten','ruido','ventilador','limpieza','limpiar','overheat','hot ','noise','fan ','berotu','beroa','zarata','garbi','pasta termica'],
@@ -2089,26 +2089,49 @@ const KPROB = {
 };
 const KOTHER = {
   agua:['agua','mojado','mojada','se mojo','se me cayo al','liquido','cafe','water','wet','spilled','busti','ura '],
-  teclado:['teclado','teclas','keyboard','teklatu'],
+  teclado:['teclado','teclas','tecla ','keyboard','teklatu'],
   camara:['camara','camera','kamera'],
   audio:['altavoz','microfono','no se oye','no oigo','sonido','speaker','microphone','sound','bozgorailu','mikrofono','soinu','audio'],
   botones:['boton','botones','button','botoi'],
   wifi:['wifi','bluetooth','no conecta','sin internet','sare'],
   bisagra:['bisagra','hinge','tapa rota','tapa'],
+  mando:['mando','joystick','drift','controller','kontrolagailu'],
+  golpe:['se me cayo','se me ha caido','se ha caido','se cayo','golpe','caida','dropped','erori'],
   lector:['no lee','lector','ranura','cartucho','no reconoce','reader','slot','irakurgailu'],
   placa:['placa base','placa','motherboard','plaka','soldar','soldadura']
 };
 const KINT = [
-  ['greet',['hola','ayuda','help ','laguntza','necesito ayuda','buenas','buenos dias','buenas tardes','kaixo','egun on','arratsalde on','hello','hi ','hey ','good morning','good afternoon']],
-  ['thanks',['gracias','muchas gracias','eskerrik','mila esker','thank','thanks','genial','perfecto','vale gracias']],
+  ['ok',[]],
+  ['greet',['hola','buenas noches','que tal','ey ','ayuda','help ','laguntza','necesito ayuda','buenas','buenos dias','buenas tardes','kaixo','egun on','arratsalde on','hello','hi ','hey ','good morning','good afternoon']],
+  ['thanks',['gracias','muchas gracias','eskerrik','mila esker','thank','thanks','vale gracias']],
   ['bye',['adios','agur','hasta luego','bye','goodbye','ondo izan']],
+  ['bot',['eres un robot','eres una persona','eres humano','eres real','eres una ia','eres una maquina','are you a bot','are you human','are you real','robota zara','pertsona zara']],
+  ['about',['quienes sois','quien sois','desde cuando','sobre vosotros','about you','who are you','nor zarete','zuei buruz']],
+  ['jobs',['trabajo','trabajar con vosotros','empleo','curriculum','cv ','practicas','job','hiring','lan eskaintza','lanpostu']],
+  ['lang',['hablais euskera','hablais ingles','en euskera','en ingles','idioma','speak english','speak basque','euskaraz','ingelesez','language']],
+  ['lostcode',['perdido el codigo','no tengo el codigo','no se mi codigo','olvide el codigo','olvidado el codigo','sin codigo','no encuentro el codigo','lost my code','dont have the code','kodea galdu','ez dut kodea']],
+  ['alerts',['avisais','avisan','me avisa','aviso','notificacion','sms','notify','notification','abisu','jakinarazpen']],
+  ['otherPerson',['otra persona','puede recogerlo','mi hijo lo','mi pareja lo','someone else','beste norbait','beste pertsona']],
+  ['labor',['cobrais por hora','por horas','precio por hora','mano de obra','per hour','hourly','orduka','eskulana']],
+  ['vat',['iva ','con iva','sin iva','impuestos','vat ','bez ','bezarekin']],
+  ['returns',['devolver un producto','devolucion','devoluciones','desistimiento','no me gusta','return ','refund','itzulketa']],
+  ['discount',['descuento','oferta','promocion','rebaja','estudiante','jubilado','discount','offer','deskontu','eskaintza']],
+  ['maintenance',['puesta a punto','mantenimiento','revision general','repaso','tune up','maintenance','mantentze']],
+  ['build',['montar un pc','montarme un pc','montar un ordenador','pc a medida','ordenador a medida','montaje','build a pc','custom pc','muntatu']],
+  ['remote',['remoto','en remoto','asistencia remota','teamviewer','anydesk','remote','urrutiko']],
+  ['onsite',['venir a casa a','vengais a casa','venis a casa','arreglais en casa','in situ','come to my house','fix it at home','etxera etorri']],
+  ['transport',['aparcar','aparcamiento','parking','en coche','coche','dejo el coche','car ','autobus','bilbobus','bus ','car park','aparkaleku','autoz']],
+  ['transfer',['pasar los datos','pasar mis datos','pasar las fotos','pasar el whatsapp','pasar whatsapp','al movil nuevo','al ordenador nuevo','migrar','transferir','transfer my data','datuak pasatu']],
+  ['app',['app ','apps ','la app','aplicacion','application','aplikazio']],
+  ['classes',['clases','curso','cursos','ensenar a','ensenarme','aprender','lessons','course','classes','ikastaro','klase']],
+  ['reviews',['opiniones','resenas','valoraciones','reviews','iritzi']],
   ['human',['persona','humano','hablar con','llamar','llamaros','vuestro telefono','numero de telefono','whatsapp','contacto','contactar','email','correo','human','person','call you','phone number','contact','pertsona','deitu','harreman','telefono zenbaki']],
   ['cancel',['cancelar','anular','cambiar la cita','cambiar mi cita','mover la cita','cancel','reschedule','change my appointment','ezeztatu','bertan behera','aldatu hitzordu']],
   ['track',['seguimiento','seguir mi','estado de mi','estado del','donde esta mi','donde esta el','como va mi','como va el','mi reparacion','mi pedido','track','status','where is my','how is my','jarraipen','egoera','nola doa','nire konponketa']],
-  ['urgent',['urgente','urgencia','lo antes posible','rapido','hoy mismo','para manana','asap','urgent','today','presazko','premiazko','gaur bertan']],
+  ['urgent',['urgente','urgencia','lo antes posible','rapido','hoy mismo','para manana','asap','urgent','today','presazko','premiazko','gaur bertan','esperar','mientras espero','en el momento','same day','itxaron']],
   ['time',['cuanto tarda','cuanto tardais','cuanto tiempo','cuantos dias','cuando estara','cuando lo tendre','tarda','tardais','plazo de','plazo de entrega','how long','when will','how many days','zenbat denbora','zenbat egun','noiz egongo']],
   ['holidays',['domingo','festivo','festivos','vacaciones','agosto','navidad','sunday','holiday','igande','jai egun','oporr']],
-  ['hours',['horario','a que hora','abierto','abiertos','abris','abre ','abren','cerrais','cierra','cerrado','open','hours','closing','closed','ordutegi','ireki','itxi','zabalik']],
+  ['hours',['horario','a que hora','hasta que hora','que hora','estais hoy','abris hoy','abierto hoy','open today','abierto','abiertos','abris','abre ','abren','cerrais','cierra','cerrado','open','hours','closing','closed','ordutegi','ireki','itxi','zabalik']],
   ['address',['direccion','donde estais','donde esta la tienda','ubicacion','como llego','como llegar','metro','mapa','address','where are you','location','helbide','non zaudete','non dago','kokapen']],
   ['pickup',['recogida','recoger','recogeis','recogen','domicilio','a casa','a mi casa','furgoneta','envio','enviar','mensajero','pickup','pick up','collect','delivery','deliver','home','etxe','etxera','jaso','bidal']],
   ['warranty',['garantia','warranty','guarantee','berme']],
@@ -2117,7 +2140,7 @@ const KINT = [
   ['pay',['pago','pagar','pagos','paypal','apple pay','google pay','con tarjeta','tarjeta de credito','datafono','bizum','efectivo','transferencia','payment','pay ','paying','cash','ordain','txartel']],
   ['business',['empresa','empresas','autonomo','autonomos','oficina','business','company','enpresa','autonomo']],
   ['coupon',['cupon','reciclar','reciclaje','recicla','recycle','coupon','kupoi','birziklat']],
-  ['sell',['vender','vendo','comprais','compran mi','tasacion','tasar','me lo compr','sell my','buy my','trade in','saldu','tasazio']],
+  ['sell',['cuanto pagais','cuanto dais','cuanto me dais','what do you pay','how much would you pay','zenbat ordaintzen','vender','vendo','comprais','compran mi','tasacion','tasar','me lo compr','sell my','buy my','trade in','saldu','tasazio']],
   ['privacy',['privacidad','mis datos personales','mis fotos','mis archivos','mis documentos','borrado','rgpd','privacy','my files','pribatutasun','nire argazki','nire fitxategi']],
   ['backup',['copia de seguridad','backup','babeskopia']],
   ['shop',['tienda','comprar','compro','vendeis','venden','segunda mano','reacondicionado','componente','accesorio','shop','buy ','refurbished','second hand','denda','erosi','saltzen','bigarren esku']],
@@ -2127,7 +2150,7 @@ const KINT = [
   ['invoice',['factura','ticketbai','invoice','faktura','justificante','recibo','receipt']],
   ['workshop',['taller','alquilar','alquiler','montarlo yo','hacerlo yo','workshop','rent','tailer','alokatu']],
   ['book',['cita','pedir cita','reservar','reserva','necesito cita','hace falta cita','sin cita','book','appointment','hitzordu','erreserb']],
-  ['diag',['diagnostico','diagnosis','diagnostiko','revision','revisar','mirar que le pasa','presupuesto','no acepto','no lo acepto','rechazo','quote','reject','aurrekontu','onartzen ez']],
+  ['diag',['diagnostico','diagnosis','mirarlo','mirarla','echarle un vistazo','echar un vistazo','revisarlo','check it','look at it','begiratu','diagnostiko','revision','revisar','mirar que le pasa','presupuesto','no acepto','no lo acepto','rechazo','quote','reject','aurrekontu','onartzen ez']],
   ['brands',['reparais','arreglais','trabajais con','todas las marcas','que marcas','do you fix','do you repair','which brands','konpontzen','markak']],
   ['norepair',['impresora','television','televisor','tele ','tv ','lavadora','nevera','frigorifico','patinete','dron','smartwatch','reloj','apple watch','printer','fridge','washing','scooter','inprimagailu','telebista']],
   ['price',['precio','precios','cuesta','cuestan','cuanto','coste','cobrais','tarifa','price','cost','how much','prezio','zenbat','kostatu','balio']]
@@ -2146,9 +2169,9 @@ const TIP = {
   limpieza:'Mientras tanto, no lo uses encima de la cama o del sofá: tapa las rejillas.',
   so:'Guarda tus archivos antes: al reinstalar se borra el disco.'
 };
-const OTHER_NAME = { lector:'el lector', placa:'la placa base', teclado:'el teclado', camara:'la cámara', audio:'el sonido o el micrófono', botones:'los botones', wifi:'el wifi o el bluetooth', bisagra:'la bisagra o la tapa' };
+const OTHER_NAME = { mando:'el mando', golpe:'los daños del golpe', lector:'el lector', placa:'la placa base', teclado:'el teclado', camara:'la cámara', audio:'el sonido o el micrófono', botones:'los botones', wifi:'el wifi o el bluetooth', bisagra:'la bisagra o la tapa' };
 const TIERED = ['pantalla', 'bateria', 'conector'];
-const ACT = { book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], workshop:['#contacto','Reservar el taller'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
+const ACT = { more:['#mas','Instalar la app'], reviews:['#resenas','Ver opiniones'], book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], workshop:['#contacto','Reservar el taller'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
 const RULE = {
   greet:{ t:'¡Hola! Soy el asistente de Doctor CPU. ¿En qué puedo ayudarte?' },
   thanks:{ t:'¡De nada! Si te surge cualquier otra duda, aquí estoy.' },
@@ -2182,6 +2205,28 @@ const RULE = {
   advice:{ t:'Te asesoramos gratis según el uso que le vayas a dar: estudios, oficina o gaming. Para estudiar suele bastar un portátil reacondicionado como el ThinkPad T480 (289 €, con 1 año de garantía). Pásate por la tienda o escríbenos y te ayudamos a elegir.', a:['shop'] },
   lock:{ t:'Para desbloquear un equipo necesitamos comprobar que es tuyo: trae tu DNI y la factura o la caja. A veces hay que restaurarlo de fábrica y se pierden los datos, así que antes te lo explicamos. Llámanos al 944 000 000 y te decimos qué traer.', a:['contact'] },
   stolen:{ t:'Vaya, lo siento. En ese caso bloquéalo y denúncialo cuanto antes (desde tu cuenta de Apple o Google puedes localizarlo o borrarlo). Si necesitas otro mientras tanto, en la tienda tenemos móviles reacondicionados con 1 año de garantía.', a:['shop'] },
+  ok:{ t:'¡Perfecto! Si necesitas algo más, aquí estoy.' },
+  bot:{ t:'Soy el asistente automático de Doctor CPU: respondo al momento a las dudas más habituales. Si prefieres hablar con una persona, llama o escribe por WhatsApp al 944 000 000.', a:['contact'] },
+  about:{ t:'Somos Doctor CPU, un taller y tienda de informática en Deusto (Bilbao), desde 2026. Somos cuatro socios, Alexis, Abdelhakim, Goizalde y Renan, y nuestra idea es reparar antes que tirar.' },
+  jobs:{ t:'¡Gracias por el interés! Mándanos tu CV a hola@doctorcpu.eus y te contestamos.' },
+  lang:{ t:'Sí: te atendemos en castellano, euskera e inglés, en la tienda y aquí en la web (puedes cambiar el idioma arriba).' },
+  lostcode:{ t:'El código está en el SMS o correo de confirmación y en el justificante de la reserva. Si no lo encuentras, llámanos al 944 000 000 con tu nombre y teléfono y te lo damos.', a:['contact'] },
+  alerts:{ t:'Te avisamos por SMS o correo cada vez que cambia el estado de tu reparación (los activas al reservar), y en el seguimiento ves todo el historial.', a:['track'] },
+  otherPerson:{ t:'Sí, puede recogerlo otra persona: solo tiene que traer tu código de seguimiento.' },
+  labor:{ t:'No cobramos por horas: te damos un precio cerrado por reparación, con piezas y mano de obra incluidas, antes de empezar.', a:['quote'] },
+  vat:{ t:'Sí, todos los precios de la web llevan el IVA incluido.' },
+  returns:{ t:'Si compras un producto en la tienda online, tienes 14 días para devolverlo si está en perfecto estado. Los equipos de segunda mano además tienen 1 año de garantía.', a:['shop'] },
+  discount:{ t:'Ahora mismo nuestro descuento es el cupón de reciclaje: trae un equipo viejo y te descontamos 10 € en tu próxima reparación. Y el diagnóstico siempre es gratis.', a:['recycle'] },
+  maintenance:{ t:'Hacemos una puesta a punto: limpieza interna con pasta térmica nueva, revisión del disco y la batería y actualizaciones. La limpieza va desde 35 € y en 24 h lo tienes.', a:['quote'] },
+  build:{ t:'Te montamos un PC a medida: te asesoramos según el uso (hogar, gaming u oficina) para que no compres de más, lo montamos y lo probamos antes de entregarlo. El montaje cuesta 39 €.', a:['shop'] },
+  remote:{ t:'Las reparaciones las hacemos en el taller, con nuestras herramientas. Si es una duda rápida de software, llámanos al 944 000 000 y te decimos si se puede resolver por teléfono.', a:['contact'] },
+  onsite:{ t:'Reparamos en el taller, pero no hace falta que vengas: recogemos el equipo en tu casa u oficina y te lo devolvemos reparado (9,90 € por trayecto).', a:['book'] },
+  transport:{ t:'Estamos en Deusto, a pocos minutos andando del metro. Si vienes en coche, en la zona hay aparcamiento regulado en la calle (OTA).', a:['map'] },
+  transfer:{ t:'Sí, te pasamos tus datos (fotos, contactos, documentos…) del equipo viejo al nuevo. El precio depende de la cantidad de datos: lo vemos en el diagnóstico gratis.', a:['book'] },
+  app:{ t:'Sí: puedes instalar esta web como app en tu móvil. Abre el menú Más y pulsa «Instalar» (en iPhone: Compartir → Añadir a pantalla de inicio). Así sigues tus reparaciones a un toque.', a:['more'] },
+  reviews:{ t:'Puedes leer opiniones de clientes en la portada, en «Lo que dicen nuestros clientes».', a:['reviews'] },
+  classes:{ t:'Ahora mismo no damos cursos. Si necesitas que te dejemos el móvil o el ordenador configurado (correo, WhatsApp, copias, programas…), tráelo y te ayudamos.', a:['contact'] },
+  shopShip:{ t:'Los productos de la tienda los recoges gratis en la tienda o te los llevamos a casa por 4,90 €.', a:['shop'] },
   finance:{ t:'Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 944 000 000 y lo vemos contigo.', a:['contact'] },
   genericDev:{ t:'Vamos a verlo. ¿Es un portátil o un ordenador de sobremesa? Y si me cuentas qué le pasa, te doy el precio orientativo.' },
   priceGen:{ t:'Te doy el precio orientativo al momento. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.' },
@@ -2257,17 +2302,23 @@ const understand = raw => {
   if (!codes.length && /\bdc[\s\-_.]*\d/i.test(raw)) add(0, { who: 'bot', k: 'codeBad' });
   codes.slice(0, 2).forEach(c => add(c.pos, ORD[c.code] ? { who: 'bot', k: 'status', code: c.code, acts: ['trackCode'] } : { who: 'bot', k: 'noCode', code: c.code, acts: ['contact'] }));
   // temas
-  const hits = {}; KINT.forEach(([k, ws]) => { const p = posOf(x, tk, ws); if (p >= 0) hits[k] = p; });
+  const hits = {}; KINT.forEach(([k, ws]) => { if (!ws.length) return; const p = posOf(x, tk, ws); if (p >= 0) hits[k] = p; });
+  if (/^ (vale|ok|okay|okey|oki|perfecto|genial|de acuerdo|entendido|guay|estupendo|ados|primeran|bale|great|cool|got it|nice)( ya)? $/.test(x)) hits.ok = 0;
   // equipo, modelo, averías
-  const model = findModel(x);
+  let model = findModel(x);
+  if (!model && ctx.model && ctx.fresh) { const mm = x.match(/ (?:del|el|un|una|the|a) (\d{1,2})( pro max| pro| plus| mini| ultra)? /); if (mm) { const base = ctx.model.split(' ')[0].toLowerCase(); model = findModel(' ' + (base === 'galaxy' ? 'galaxy s' : base + ' ') + mm[1] + (mm[2] || '') + ' '); if (model) model.pos = mm.index; } }
   let dev = model ? model.dev : null, devPos = model ? model.pos : -1;
   if (!dev) { let best = -1; Object.keys(KDEV).forEach(k => { const p = posOf(x, tk, KDEV[k]); if (p >= 0 && (best < 0 || p < best)) { best = p; dev = k; } }); devPos = best; }
   if (!dev) { const p = posOf(x, tk, KBRAND.portatil); if (p >= 0) { dev = 'portatil'; devPos = p; } }
   const generic = !dev && /( ordenador| computadora| ordenagailu| computer| equipo | pc )/.test(x);
-  const follow = ctx.await === 'dev' || (ctx.fresh && (/^ (y|and|eta|e|i|tambien|also|what about|ta) /.test(x) || tk.length <= 3));
+  const follow = ctx.await === 'dev' || (ctx.fresh && Object.keys(hits).every(k => ['price', 'time', 'greet', 'thanks', 'ok'].includes(k)) && (/^ (y|and|eta|e|i|tambien|also|what about|ta) /.test(x) || tk.length <= 3));
   const probs = []; Object.keys(KPROB).forEach(k => { const p = posOf(x, tk, KPROB[k]); if (p >= 0) probs.push([k, p]); });
+  if (hits.lostcode !== undefined || hits.transfer !== undefined) { const i = probs.findIndex(q => q[0] === 'datos'); if (i >= 0) probs.splice(i, 1); }
+  if (hits.maintenance !== undefined) { const i = probs.findIndex(q => q[0] === 'limpieza'); if (i >= 0) probs.splice(i, 1); }
   probs.sort((a, b) => a[1] - b[1]);
-  const buying = hits.shop !== undefined || posOf(x, tk, BUYWEAK, true) >= 0;
+  const faulty0 = /(roto|rota|no funciona|no va|falla|estropead|broken|not working|apurtu|ez dabil)/.test(x);
+  const prods0 = Object.keys(PRODKW).filter(id => posOf(x, tk, PRODKW[id], true) >= 0);
+  const buying = hits.shop !== undefined || posOf(x, tk, BUYWEAK, true) >= 0 || (prods0.length && hits.pickup !== undefined && !faulty0);
   // productos de la tienda
   const prods = Object.keys(PRODKW).filter(id => posOf(x, tk, PRODKW[id], true) >= 0);
   const strongProd = prods.filter(id => ['gpu', 'tp', 'hp', 'psu'].includes(id));
@@ -2279,9 +2330,11 @@ const understand = raw => {
     if (ids.includes('ip') && model && model.name.startsWith('iPhone 12')) dev = null;
   }
   // otras averías
-  const others = Object.keys(KOTHER).filter(k => !(k === 'teclado' && prods.includes('kb') && buying)).map(k => [k, posOf(x, tk, KOTHER[k])]).filter(o => o[1] >= 0);
+  let others = Object.keys(KOTHER).filter(k => !(k === 'teclado' && prods.includes('kb') && buying)).map(k => [k, posOf(x, tk, KOTHER[k])]).filter(o => o[1] >= 0);
+  if (others.some(o => o[0] === 'agua')) others = others.filter(o => o[0] !== 'golpe');
+  if (others.some(o => o[0] === 'golpe') && probs.length) others = others.filter(o => o[0] !== 'golpe');
   // averías con precio
-  const ctxOk = !generic && (ctx.fresh || ctx.await === 'prob' || ctx.await === 'dev');
+  const ctxOk = !generic && (ctx.fresh || ctx.await === 'prob');
   const usedDev = dev || (!generic && (probs.length || others.length) && ctxOk ? ctx.dev : null);
   const keepModel = !model && ctx.model && usedDev === ctx.dev && (!dev || x.includes(' ' + ctx.model.split(' ')[0].toLowerCase()));
   const usedModel = model ? model.name : keepModel ? ctx.model : null;
@@ -2302,7 +2355,7 @@ const understand = raw => {
     }
   }
   const oDev = dev || (follow ? usedDev : null), oModel = oDev ? usedModel : null;
-  others.forEach(([k, p]) => { if (k === 'agua') add(p, { who: 'bot', k: 'agua' }); else add(p, { who: 'bot', k: 'other', o: k, dev: oDev, model: oModel, acts: ['book', 'contact'] }); if (oDev) ctx.dev = oDev; });
+  others.forEach(([k, p]) => { if (k === 'agua') add(p, { who: 'bot', k: 'agua' }); else add(p, { who: 'bot', k: 'other', o: k, dev: oDev, model: oModel, acts: ['book', 'contact'] }); if (oDev) { ctx.dev = oDev; ctx.model = oModel; ctx.tier = oModel ? usedTier : null; } });
   if (others.length) delete hits.price;
   // temas sueltos
   if (hits.time !== undefined && !pList.length && ctx.probs && ctx.probs.length === 1 && ctx.fresh) { add(hits.time, { who: 'bot', k: 'timeFor', prob: ctx.probs[0] }); delete hits.time; delete hits.price; }
@@ -2317,9 +2370,26 @@ const understand = raw => {
   if (hits.diag !== undefined) delete hits.price;
   if (hits.business !== undefined) delete hits.invoice;
   if (hits.backup !== undefined) delete hits.privacy;
-  if (hits.sell !== undefined) { delete hits.shop; delete hits.coupon; }
+  if (hits.sell !== undefined) { delete hits.shop; delete hits.coupon; delete hits.price; }
   if (hits.cancel !== undefined) delete hits.book;
   if (hits.finance !== undefined) { delete hits.pay; delete hits.time; }
+  if (hits.bot !== undefined) { delete hits.human; delete hits.about; }
+  if (hits.lostcode !== undefined) { delete hits.track; }
+  if (hits.otherPerson !== undefined) delete hits.pickup;
+  if (hits.onsite !== undefined) delete hits.pickup;
+  if (hits.transport !== undefined) delete hits.address;
+  if (hits.discount !== undefined && hits.coupon !== undefined) delete hits.discount;
+  if (hits.maintenance !== undefined) delete hits.diag;
+  if (hits.build !== undefined) { delete hits.shop; delete hits.price; }
+  if (hits.returns !== undefined && hits.diag !== undefined) delete hits.returns;
+  if (hits.labor !== undefined) { delete hits.price; delete hits.hours; delete hits.workshop; }
+  if (hits.vat !== undefined) delete hits.price;
+  if (hits.transfer !== undefined) delete hits.price;
+  if (hits.app !== undefined) delete hits.shop;
+  if (hits.pickup !== undefined && !probs.length) delete hits.time;
+  if (hits.classes !== undefined) { delete hits.price; }
+  if (hits.brands !== undefined && !probs.length) delete hits.price;
+  if ((hits.shop !== undefined || prods.length) && hits.pickup !== undefined && !probs.length && !dev) { delete hits.pickup; hits.shopShip = hits.shop ?? 0; }
   if (hits.holidays !== undefined) delete hits.hours;
   if (hits.norepair !== undefined) { delete hits.price; }
   if (hits.brands !== undefined && dev && !pList.length) {}
@@ -2333,11 +2403,12 @@ const understand = raw => {
   // equipo genérico ("mi ordenador") sin avería
   if (!items.length && generic) { ctx.await = 'dev'; ctx.probs = null; CH.chips = 'dev'; add(0, { who: 'bot', k: 'genericDev' }); }
   // solo un equipo, sin nada más
-  if (!items.length && dev) { ctx.dev = dev; ctx.model = model ? model.name : null; ctx.tier = model ? model.tier : null; ctx.await = 'prob'; ctx.fresh = false; CH.chips = 'prob'; add(devPos, { who: 'bot', k: 'whatProb', dev, model: ctx.model }); }
+  if (!items.length && dev && !Object.keys(hits).length) { ctx.dev = dev; ctx.model = model ? model.name : null; ctx.tier = model ? model.tier : null; ctx.await = 'prob'; ctx.fresh = false; CH.chips = 'prob'; add(devPos, { who: 'bot', k: 'whatProb', dev, model: ctx.model }); }
   // ordenar, quitar saludos si hay más cosas, máximo 4 respuestas
   items.sort((a, b) => a.pos - b.pos);
   let out = items.map(i => i.m);
-  if (out.length > 1) out = out.filter(m => !['greet', 'thanks', 'bye'].includes(m.k) || out.every(o => ['greet', 'thanks', 'bye'].includes(o.k)));
+  const SOC = ['greet', 'thanks', 'bye', 'ok'];
+  if (out.length > 1) out = out.filter(m => !SOC.includes(m.k) || out.every(o => SOC.includes(o.k)));
   const seen = new Set(); out = out.filter(m => { const key = m.k + (m.prob || '') + (m.code || '') + (m.o || ''); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 4);
   if (!out.length) { CH.miss++; ctx.await = null; CH.chips = 'main'; return [{ who: 'bot', k: 'fallback' }]; }
   CH.miss = 0;

@@ -2642,5 +2642,109 @@ window.I18N = {
 "¡Hola! Soy el asistente de Doctor CPU. ¿En qué puedo ayudarte?": [
 "Kaixo! Doctor CPUren laguntzailea naiz. Zertan lagun zaitzaket?",
 "Hi! I'm the Doctor CPU assistant. How can I help you?"
+],
+"el mando": [
+"kontrolagailua",
+"the controller"
+],
+"los daños del golpe": [
+"kolpearen kalteak",
+"the damage from the drop"
+],
+"Instalar la app": [
+"Instalatu aplikazioa",
+"Install the app"
+],
+"Ver opiniones": [
+"Ikusi iritziak",
+"See reviews"
+],
+"¡Perfecto! Si necesitas algo más, aquí estoy.": [
+"Primeran! Beste zerbait behar baduzu, hemen nago.",
+"Great! If you need anything else, I'm here."
+],
+"Soy el asistente automático de Doctor CPU: respondo al momento a las dudas más habituales. Si prefieres hablar con una persona, llama o escribe por WhatsApp al 944 000 000.": [
+"Doctor CPUren laguntzaile automatikoa naiz: ohiko zalantzei berehala erantzuten diet. Pertsona batekin hitz egin nahi baduzu, deitu edo idatzi WhatsAppez 944 000 000 zenbakira.",
+"I'm Doctor CPU's automatic assistant: I answer the most common questions instantly. If you'd rather talk to a person, call or WhatsApp us on 944 000 000."
+],
+"Somos Doctor CPU, un taller y tienda de informática en Deusto (Bilbao), desde 2026. Somos cuatro socios, Alexis, Abdelhakim, Goizalde y Renan, y nuestra idea es reparar antes que tirar.": [
+"Doctor CPU gara, Deustuko (Bilbo) informatika-tailer eta denda bat, 2026tik. Lau bazkide gara, Alexis, Abdelhakim, Goizalde eta Renan, eta gure ideia botatzea baino konpontzea da.",
+"We're Doctor CPU, an IT workshop and shop in Deusto (Bilbao), since 2026. We're four partners, Alexis, Abdelhakim, Goizalde and Renan, and our idea is to repair rather than throw away."
+],
+"¡Gracias por el interés! Mándanos tu CV a hola@doctorcpu.eus y te contestamos.": [
+"Eskerrik asko interesagatik! Bidali zure CVa hola@doctorcpu.eus helbidera eta erantzungo dizugu.",
+"Thanks for your interest! Send your CV to hola@doctorcpu.eus and we'll get back to you."
+],
+"Sí: te atendemos en castellano, euskera e inglés, en la tienda y aquí en la web (puedes cambiar el idioma arriba).": [
+"Bai: gaztelaniaz, euskaraz eta ingelesez artatzen zaitugu, dendan eta hemen webgunean (goian alda dezakezu hizkuntza).",
+"Yes: we serve you in Spanish, Basque and English, in the shop and here on the website (you can change the language at the top)."
+],
+"El código está en el SMS o correo de confirmación y en el justificante de la reserva. Si no lo encuentras, llámanos al 944 000 000 con tu nombre y teléfono y te lo damos.": [
+"Kodea berrespen-SMSan edo -mezuan eta erreserbaren egiaztagirian dago. Aurkitzen ez baduzu, deitu 944 000 000 zenbakira zure izenarekin eta telefonoarekin eta emango dizugu.",
+"The code is in the confirmation SMS or email and on the booking confirmation. If you can't find it, call us on 944 000 000 with your name and phone number and we'll give it to you."
+],
+"Te avisamos por SMS o correo cada vez que cambia el estado de tu reparación (los activas al reservar), y en el seguimiento ves todo el historial.": [
+"SMS edo posta bidez abisatzen dizugu zure konponketaren egoera aldatzen den bakoitzean (erreserbatzean aktibatzen dituzu), eta jarraipenean historia osoa ikusten duzu.",
+"We notify you by SMS or email every time your repair status changes (you turn them on when booking), and the tracker shows the full history."
+],
+"Sí, puede recogerlo otra persona: solo tiene que traer tu código de seguimiento.": [
+"Bai, beste pertsona batek jaso dezake: zure jarraipen-kodea ekarri besterik ez du.",
+"Yes, someone else can collect it: they just need to bring your tracking code."
+],
+"No cobramos por horas: te damos un precio cerrado por reparación, con piezas y mano de obra incluidas, antes de empezar.": [
+"Ez dugu orduka kobratzen: konponketa bakoitzeko prezio itxia ematen dizugu, piezak eta eskulana barne, hasi aurretik.",
+"We don't charge by the hour: we give you a fixed price per repair, parts and labour included, before we start."
+],
+"Sí, todos los precios de la web llevan el IVA incluido.": [
+"Bai, webguneko prezio guztiek BEZa barne dute.",
+"Yes, all prices on the website include VAT."
+],
+"Si compras un producto en la tienda online, tienes 14 días para devolverlo si está en perfecto estado. Los equipos de segunda mano además tienen 1 año de garantía.": [
+"Online dendan produktu bat erosten baduzu, 14 egun dituzu itzultzeko egoera ezin hobean badago. Bigarren eskuko gailuek, gainera, urtebeteko bermea dute.",
+"If you buy a product in the online shop, you have 14 days to return it if it is in perfect condition. Second-hand devices also have a 1-year warranty."
+],
+"Ahora mismo nuestro descuento es el cupón de reciclaje: trae un equipo viejo y te descontamos 10 € en tu próxima reparación. Y el diagnóstico siempre es gratis.": [
+"Oraintxe gure deskontua birziklatze-kupoia da: ekarri gailu zahar bat eta 10 € deskontatuko dizkizugu zure hurrengo konponketan. Eta diagnostikoa beti da doakoa.",
+"Right now our discount is the recycling coupon: bring in an old device and we'll take 10 € off your next repair. And the diagnosis is always free."
+],
+"Hacemos una puesta a punto: limpieza interna con pasta térmica nueva, revisión del disco y la batería y actualizaciones. La limpieza va desde 35 € y en 24 h lo tienes.": [
+"Puesta a punto bat egiten dugu: barne-garbiketa pasta termiko berriarekin, diskoaren eta bateriaren berrikuspena eta eguneratzeak. Garbiketa 35 €-tik aurrera da eta 24 orduan duzu prest.",
+"We do a full tune-up: internal clean with new thermal paste, disk and battery check, and updates. The clean starts at 35 € and it is ready in 24 h."
+],
+"Te montamos un PC a medida: te asesoramos según el uso (hogar, gaming u oficina) para que no compres de más, lo montamos y lo probamos antes de entregarlo. El montaje cuesta 39 €.": [
+"Neurrira egindako PC bat muntatzen dizugu: erabileraren arabera aholkatzen dizugu (etxea, gaming edo bulegoa) gehiegi ez erosteko, muntatu eta probatu egiten dugu entregatu aurretik. Muntaketak 39 € balio du.",
+"We build a custom PC for you: we advise you based on use (home, gaming or office) so you don't overspend, then build and test it before handing it over. Assembly costs 39 €."
+],
+"Las reparaciones las hacemos en el taller, con nuestras herramientas. Si es una duda rápida de software, llámanos al 944 000 000 y te decimos si se puede resolver por teléfono.": [
+"Konponketak tailerrean egiten ditugu, gure tresnekin. Software-zalantza azkar bat bada, deitu 944 000 000 zenbakira eta telefonoz konpon daitekeen esango dizugu.",
+"We do repairs in the workshop, with our tools. If it's a quick software question, call us on 944 000 000 and we'll tell you if it can be solved over the phone."
+],
+"Reparamos en el taller, pero no hace falta que vengas: recogemos el equipo en tu casa u oficina y te lo devolvemos reparado (9,90 € por trayecto).": [
+"Tailerrean konpontzen dugu, baina ez duzu etorri beharrik: gailua zure etxean edo bulegoan jasotzen dugu eta konponduta itzultzen dizugu (9,90 € bidai bakoitzeko).",
+"We repair in the workshop, but you don't need to come: we collect the device from your home or office and bring it back repaired (9.90 € per trip)."
+],
+"Estamos en Deusto, a pocos minutos andando del metro. Si vienes en coche, en la zona hay aparcamiento regulado en la calle (OTA).": [
+"Deustun gaude, metrotik oinez minutu gutxira. Autoz bazatoz, inguruan kaleko aparkaleku arautua dago (OTA).",
+"We're in Deusto, a few minutes' walk from the metro. If you come by car, there is regulated street parking (OTA) in the area."
+],
+"Sí, te pasamos tus datos (fotos, contactos, documentos…) del equipo viejo al nuevo. El precio depende de la cantidad de datos: lo vemos en el diagnóstico gratis.": [
+"Bai, zure datuak (argazkiak, kontaktuak, dokumentuak…) gailu zaharretik berrira pasatzen ditugu. Prezioa datu kopuruaren araberakoa da: doako diagnostikoan ikusiko dugu.",
+"Yes, we move your data (photos, contacts, documents…) from the old device to the new one. The price depends on the amount of data: we check it in the free diagnosis."
+],
+"Sí: puedes instalar esta web como app en tu móvil. Abre el menú Más y pulsa «Instalar» (en iPhone: Compartir → Añadir a pantalla de inicio). Así sigues tus reparaciones a un toque.": [
+"Bai: webgune hau aplikazio gisa instala dezakezu zure mugikorrean. Ireki Gehiago menua eta sakatu «Instalatu» (iPhonen: Partekatu → Gehitu hasierako pantailan). Horrela zure konponketak ukitu batean jarraituko dituzu.",
+"Yes: you can install this website as an app on your phone. Open the More menu and tap “Install” (on iPhone: Share → Add to Home Screen). That way you can follow your repairs in one tap."
+],
+"Puedes leer opiniones de clientes en la portada, en «Lo que dicen nuestros clientes».": [
+"Bezeroen iritziak hasierako orrian irakur ditzakezu, «Gure bezeroek diotena» atalean.",
+"You can read customer reviews on the home page, under “What our customers say”."
+],
+"Los productos de la tienda los recoges gratis en la tienda o te los llevamos a casa por 4,90 €.": [
+"Dendako produktuak doan jasotzen dituzu dendan, edo etxera eramaten dizkizugu 4,90 €-gatik.",
+"You can collect shop products for free in store, or we deliver them to your home for 4.90 €."
+],
+"Ahora mismo no damos cursos. Si necesitas que te dejemos el móvil o el ordenador configurado (correo, WhatsApp, copias, programas…), tráelo y te ayudamos.": [
+"Oraintxe ez dugu ikastarorik ematen. Mugikorra edo ordenagailua konfiguratuta uztea behar baduzu (posta, WhatsApp, kopiak, programak…), ekarri eta lagunduko dizugu.",
+"We don't run courses right now. If you need your phone or computer set up (email, WhatsApp, backups, programs…), bring it in and we'll help."
 ]
 };
