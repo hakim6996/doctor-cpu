@@ -2566,5 +2566,17 @@ window.I18N = {
 "Web de demostración: los cupones de prueba se borran al recargar la página. En la tienda real el cupón se activa cuando recibimos el equipo.": [
 "Erakusketa-webgunea: probako kupoiak orria berriro kargatzean ezabatzen dira. Benetako dendan kupoia gailua jasotzen dugunean aktibatzen da.",
 "Demo website: test coupons are cleared when you reload the page. In the real shop the coupon is activated when we receive the device."
+],
+"Reparación de ordenadores y móviles en Bilbao": [
+"Ordenagailu eta mugikorren konponketa Bilbon",
+"Computer and phone repair in Bilbao"
+],
+"Contacto rápido e idioma": [
+"Harreman azkarra eta hizkuntza",
+"Quick contact and language"
+],
+"Saltar al contenido": [
+"Joan edukira",
+"Skip to content"
 ]
 };

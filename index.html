@@ -11,8 +11,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Doctor CPU">
-<title>Doctor CPU</title>
+<title>Doctor CPU · Reparación de ordenadores y móviles en Bilbao</title>
 <meta name="description" content="Doctor CPU: reparación de ordenadores, móviles y consolas en Deusto, Bilbao. Recogida a domicilio, presupuesto gratis y seguimiento online.">
+<link rel="canonical" href="https://hakim6996.github.io/doctor-cpu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doctor CPU">
+<meta property="og:title" content="Doctor CPU · Tu ordenador tiene arreglo">
+<meta property="og:description" content="Reparación de ordenadores, móviles y consolas en Deusto, Bilbao. Recogida a domicilio, diagnóstico gratis y seguimiento online.">
+<meta property="og:url" content="https://hakim6996.github.io/doctor-cpu/">
+<meta property="og:image" content="https://hakim6996.github.io/doctor-cpu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,7 +39,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,44px)}
+h2,main h1{font-size:clamp(30px,4vw,44px)}
 h3{font-size:20px}
 p{margin:0}
 a{color:inherit}
@@ -212,13 +223,13 @@ input:hover,select:hover,textarea:hover{border-color:#34478f}
 .shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media(max-width:1060px){.shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.shop{gap:10px}.pimg{aspect-ratio:16/11}.pimg .ic{width:44px;height:44px}.pimg .chip{font-size:12px;padding:2px 8px;left:8px;top:8px}.pb{padding:12px;gap:4px}.pb h4{font-size:15px}.pb p{font-size:13.5px}.pf{flex-wrap:wrap}.pf .btn{width:100%}.price{font-size:19px}}
+@media(max-width:600px){.shop{gap:10px}.pimg{aspect-ratio:16/11}.pimg .ic{width:44px;height:44px}.pimg .chip{font-size:12px;padding:2px 8px;left:8px;top:8px}.pb{padding:12px;gap:4px}.pb h3{font-size:15px}.pb p{font-size:13.5px}.pf{flex-wrap:wrap}.pf .btn{width:100%}.price{font-size:19px}}
 .prod{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
 .pimg{aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#1d2f73,var(--deep));display:grid;place-items:center;position:relative;color:var(--cy)}
 .pimg .ic{width:64px;height:64px;stroke-width:1.3}
 .pimg .chip{position:absolute;left:10px;top:10px;background:var(--deep)}
 .pb{padding:16px;display:flex;flex-direction:column;gap:6px}
-.pb h4{font-size:16.5px}
+.pb h3{font-size:16.5px}
 .pb p{color:var(--mut);font-size:14px}
 .pf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
 .price{font:700 21px "Space Grotesk",sans-serif;white-space:nowrap}
@@ -300,6 +311,9 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 .toast{visibility:hidden}
 .drawer.open~.toast{bottom:120px}
 [hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--cy);color:var(--deep);border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;transition:top .15s}
+.skip:focus{top:12px}
 .rsteps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
 .rsteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;color:var(--mut);font-size:15.5px}
 .rsteps b{width:44px;height:44px;border-radius:12px;border:2px solid var(--cy);color:var(--cy);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
@@ -458,8 +472,9 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(max-width:900px){.facts div:nth-child(n+3),.facts div:nth-child(3){border:1px solid rgba(125,211,252,.16)}}
 @media(max-width:480px){.facts{margin-top:-24px;gap:10px}.facts div{border:1px solid rgba(125,211,252,.16)}}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
+.split > div > .eyebrow{display:flex;margin-bottom:12px}
 .eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--grad)}
-.head h2{max-width:22ch}
+.head h2,.head h1{max-width:22ch}
 .card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(26,40,100,.85),rgba(17,27,72,.9));transition:transform .3s,border-color .3s,box-shadow .3s}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);opacity:0;transition:opacity .3s}
 .card::after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.16),transparent 70%);pointer-events:none}
@@ -534,7 +549,8 @@ html{scrollbar-color:#2c3d85 #081029}
 .marq .trk2{display:flex;gap:12px;width:max-content;animation:marq 32s linear infinite}
 .marq:hover .trk2{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
-.rform,.res{position:relative;isolation:isolate}
+.rform{position:relative;isolation:isolate}
+.res{isolation:isolate}
 .rform::before,.res::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,#7dd3fc 70%,#f9a8d4 82%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;z-index:-1}
 .rform::before{background:conic-gradient(from var(--ang),transparent 0 55%,#4ade80 70%,#7dd3fc 82%,transparent 95%)}
 @keyframes spin{to{--ang:360deg}}
@@ -590,7 +606,9 @@ html{scrollbar-color:#2c3d85 #081029}
 </defs>
 </svg>
 
-<div class="top">
+<button class="skip" type="button" id="skip">Saltar al contenido</button>
+<div class="cookie" id="cookie" hidden role="region" aria-label="Aviso de almacenamiento"><span><b>Sin cookies de publicidad.</b> Solo guardamos en tu navegador tu reserva y tus solicitudes para que la web funcione. <a href="#cookies">Más información</a></span><div><button class="btn pri sm" type="button" id="cookieOk">Entendido</button></div></div>
+<div class="top" role="region" aria-label="Contacto rápido e idioma">
   <div class="wrap">
     <span class="addr"><svg class="ic"><use href="#i-pin"/></svg>Lehendakari Aguirre 29, Deusto · Bilbao</span>
     <span class="hide"><svg class="ic"><use href="#i-clock"/></svg>L–V 10:00–14:00 y 16:30–20:00 · S 10:00–14:00</span>
@@ -622,6 +640,7 @@ html{scrollbar-color:#2c3d85 #081029}
 </header>
 
 <main>
+<h1 class="sr" id="pgH1" hidden></h1>
 <div class="crumb" id="crumb" hidden><div class="wrap"><a href="#inicio">Inicio</a><span aria-hidden="true">›</span><b id="crumbT"></b></div></div>
 <section class="hero" id="inicio" data-page="inicio">
   <div class="wrap">
@@ -952,6 +971,7 @@ html{scrollbar-color:#2c3d85 #081029}
   <div class="wrap">
     <div class="split">
       <div>
+        <span class="eyebrow">Quiénes somos</span>
         <h2>Reparar antes que tirar</h2>
         <p class="lead" style="margin-top:14px">Alargar la vida de un ordenador es lo más sostenible que puedes hacer con él. Cuidamos cada equipo durante todo su ciclo: lo que tiene arreglo se repara, lo que funciona tiene una segunda vida con borrado seguro de datos, y lo que no, se entrega a Indumetal Recycling, gestor autorizado de residuos electrónicos en Bizkaia.</p>
       </div>
@@ -1173,7 +1193,6 @@ html{scrollbar-color:#2c3d85 #081029}
 <div class="toast" id="toast" role="status"></div>
 <div class="notif" id="notif" role="status" aria-live="polite"></div>
 <div class="lb" id="lb" hidden><img id="lbImg" alt=""><button class="x" type="button" id="lbX" aria-label="Cerrar">✕</button></div>
-<div class="cookie" id="cookie" hidden role="region" aria-label="Aviso de almacenamiento"><span><b>Sin cookies de publicidad.</b> Solo guardamos en tu navegador tu reserva y tus solicitudes para que la web funcione. <a href="#cookies">Más información</a></span><div><button class="btn pri sm" type="button" id="cookieOk">Entendido</button></div></div>
 <button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script src="i18n.js"></script>
@@ -1782,7 +1801,7 @@ const cart = store.get('dcpu-cart', []);
 const drawShop = () => {
   $('#filt').innerHTML = ['Todo','Componentes','Accesorios','Segunda mano'].map(x => `<button type="button" data-f="${x}" aria-pressed="${x===filt}">${esc(t(x))}</button>`).join('');
   $('#shop').innerHTML = PRODS.filter(p => filt === 'Todo' || p[1] === filt).map(p => `<article class="prod"><div class="pimg">${p[1]==='Segunda mano' ? `<span class="chip">${esc(t('Reacondicionado'))}</span>` : ''}${ic(p[5])}</div>
-    <div class="pb"><h4>${esc(t(p[2]))}</h4><p>${esc(t(p[3]))}</p><span class="stock ${p[6]}">${esc(t(p[6] ? 'Últimas unidades' : 'Disponible en tienda'))}</span>
+    <div class="pb"><h3>${esc(t(p[2]))}</h3><p>${esc(t(p[3]))}</p><span class="stock ${p[6]}">${esc(t(p[6] ? 'Últimas unidades' : 'Disponible en tienda'))}</span>
     <div class="pf"><span class="price">${eur(p[4])}</span><button class="btn pri sm" type="button" data-add="${p[0]}">${esc(t('Reservar'))}</button></div></div></article>`).join('');
 };
 $('#filt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filt = b.dataset.f; drawShop(); } });
@@ -1811,9 +1830,13 @@ $('#drawer').addEventListener('change', e => { if (e.target.name === 'ship') { s
 const openCart = () => { drawCart(); $('#drawer').classList.add('open'); $('#shade').classList.add('open'); $('#dClose').focus(); };
 const closeCart = () => { $('#drawer').classList.remove('open'); $('#shade').classList.remove('open'); };
 $('#cartBtn').addEventListener('click', openCart);
-$('#dClose').addEventListener('click', closeCart);
+$('#dClose').addEventListener('click', () => { closeCart(); $('.cartb').focus(); });
 $('#shade').addEventListener('click', closeCart);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('#drawer').classList.contains('open')) { closeCart(); $('.cartb').focus(); }
+  if (menu.classList.contains('open')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); }
+});
 
 /* reseñas de ejemplo */
 const REVS = [
@@ -1910,11 +1933,14 @@ const route = () => {
   menu.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const tab = ['inicio','reparaciones','seguimiento','tienda'].includes(page) ? page : 'mas';
   document.querySelectorAll('#tabbar a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('#crumb').hidden = page === 'inicio'; $('#crumbT').textContent = t(NAMES[page]);
+  $('#crumb').hidden = page === 'inicio'; $('#crumbT').textContent = t(NAMES[page]); setTitle();
   menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); closeCart();
   const first = document.querySelector(`[data-page="${page}"]`);
   if (target && target !== first) target.scrollIntoView({ behavior: 'instant', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' });
 };
+const setTitle = () => {
+  const h1 = $('#pgH1'); h1.hidden = curPage === 'inicio'; h1.textContent = t(NAMES[curPage]); document.title = curPage === 'inicio' ? 'Doctor CPU · ' + t('Reparación de ordenadores y móviles en Bilbao') : t(NAMES[curPage]) + ' · Doctor CPU'; };
+$('#skip').addEventListener('click', () => { const h = curPage === 'inicio' ? document.querySelector('.hero h1') : document.querySelector(`[data-page="${curPage}"] h2`); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); h.scrollIntoView({ block: 'center' }); } });
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
 addEventListener('hashchange', route);
@@ -1929,7 +1955,7 @@ const render = () => {
   const bp = bProb.value; fillDevs(); fillProbs(bProb, bDev.value, bp); sum(); show(step);
   if (lastCode) okText();
   drawCal(); drawThumbs(); drawWallet(); drawDisc(); track(curCode || 'DC-26-1042'); drawMine(); drawShop(); drawCart(); drawRevs(); drawThanks(); openStatus();
-  $('#crumbT').textContent = t(NAMES[curPage]);
+  $('#crumbT').textContent = t(NAMES[curPage]); setTitle();
   instState();
   walk(document.body);
 };
