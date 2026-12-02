@@ -2434,5 +2434,9 @@ window.I18N = {
 "Te hemos enviado la factura en PDF": [
 "PDF faktura bidali dizugu",
 "We have sent you the PDF invoice"
+],
+"No se ha podido descargar. Prueba desde el navegador.": [
+"Ezin izan da deskargatu. Saiatu nabigatzailetik.",
+"Couldn't download it. Try from your browser."
 ]
 };

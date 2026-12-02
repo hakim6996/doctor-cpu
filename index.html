@@ -1505,6 +1505,8 @@ const invoicePdf = (o, code) => {
   pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
   return Uint8Array.from(pdf, ch => ch.charCodeAt(0));
 };
+let DLS = null;
+try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DLS = d; }, () => {}); } catch (e) {}
 const invName = code => t('Factura') + '-' + invNo(code) + '.pdf';
 const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch (e) { return false; } })();
 const invHtml = (o, code) => `<div class="inv"><div class="invh"><span class="invi">${ic('i-doc')}</span><span><b>${esc(f('invT', invNo(code)))}</b><small>${esc(money(o.total) + ' · ' + ndate(delivDate(o)) + ' · ' + t('PAGADA').toLowerCase())}</small></span></div>
@@ -1514,7 +1516,9 @@ const invHtml = (o, code) => `<div class="inv"><div class="invh"><span class="in
 const bindInv = (o, code) => {
   const file = () => new File([invoicePdf(o, code)], invName(code), { type: 'application/pdf' });
   out.querySelector('[data-inv=pdf]').addEventListener('click', () => {
-    const u = URL.createObjectURL(file()); const a = document.createElement('a'); a.href = u; a.download = invName(code); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    const blob = new Blob([invoicePdf(o, code)], { type: 'application/pdf' });
+    if (DLS) { DLS.save({ filename: invName(code), data: blob }).then(() => toast(t('Factura descargada')), e => { if (!e || e.code !== 'declined') toast(t('No se ha podido descargar. Prueba desde el navegador.')); }); return; }
+    const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = invName(code); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
     toast(t('Factura descargada'));
   });
   const sh = out.querySelector('[data-inv=share]');
