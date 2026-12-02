@@ -2591,10 +2591,6 @@ window.I18N = {
 "Laster arte! Zure gailuak lasai utz zaitzala.",
 "See you soon! May your device behave itself."
 ],
-"¡Hola! Soy el asistente técnico de Doctor CPU. Pregúntame lo que necesites: cuánto cuesta una reparación, cómo va tu equipo con su código, recogidas, horarios… Puedes hacerme varias preguntas a la vez.": [
-"Kaixo! Doctor CPUren laguntzaile teknikoa naiz. Galdetu behar duzuna: konponketa batek zenbat balio duen, zure gailua nola doan bere kodearekin, jasotzeak, ordutegiak… Hainbat galdera batera egin ditzakezu.",
-"Hi! I'm Doctor CPU's tech assistant. Ask me whatever you need: how much a repair costs, how your device is doing with its code, pickups, opening hours… You can ask me several questions at once."
-],
 "¿Cuánto cuesta una reparación?": [
 "Zenbat balio du konponketa batek?",
 "How much is a repair?"
@@ -2642,5 +2638,9 @@ window.I18N = {
 "Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 944 000 000 y lo vemos contigo.": [
 "Hori konponketaren zenbatekoaren araberakoa da. Deitu edo idatzi WhatsAppez 944 000 000 zenbakira eta zurekin aztertuko dugu.",
 "That depends on the repair amount. Call or WhatsApp us on 944 000 000 and we'll look at it with you."
+],
+"¡Hola! Soy el asistente de Doctor CPU. ¿En qué puedo ayudarte?": [
+"Kaixo! Doctor CPUren laguntzailea naiz. Zertan lagun zaitzaket?",
+"Hi! I'm the Doctor CPU assistant. How can I help you?"
 ]
 };
