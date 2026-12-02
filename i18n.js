@@ -2495,10 +2495,6 @@ window.I18N = {
 "Bai, enpresekin eta autonomoekin lan egiten dugu: zure bulegoan jasotzen dugu, TicketBAI bidezko faktura egiten dizugu eta transferentziaz ordain dezakezu. Hainbat gailu edo mantentze-lanetarako, idatzi eta proposamen bat prestatuko dizugu.",
 "Yes, we work with businesses and freelancers: we collect from your office, invoice with TicketBAI and you can pay by bank transfer. For several devices or maintenance, write to us and we will prepare a proposal."
 ],
-"Sí: tráelo a la tienda y te lo tasamos gratis. Si funciona, te hacemos una oferta para darle una segunda vida; si no, lo reciclamos con borrado seguro y te llevas un cupón de 10 €.": [
-"Bai: ekarri dendara eta doan tasatuko dizugu. Badabil, eskaintza bat egingo dizugu bigarren bizitza bat emateko; bestela, ezabaketa seguruarekin birziklatzen dugu eta 10 €-ko kupoia eramaten duzu.",
-"Yes: bring it to the shop and we'll value it for free. If it works, we make you an offer to give it a second life; if not, we recycle it with a secure wipe and you get a 10 € coupon."
-],
 "Te doy el precio orientativo al momento. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.": [
 "Gutxi gorabeherako prezioa berehala emango dizut. Zer gailu da? Modeloa esaten badidazu (adibidez iPhone 15 edo ThinkPad), prezioa hobeto zehaztuko dut.",
 "I'll give you a guide price right away. What device is it? If you tell me the model (e.g. iPhone 15 or ThinkPad), I can narrow the price down."
@@ -2746,5 +2742,249 @@ window.I18N = {
 "Ahora mismo no damos cursos. Si necesitas que te dejemos el móvil o el ordenador configurado (correo, WhatsApp, copias, programas…), tráelo y te ayudamos.": [
 "Oraintxe ez dugu ikastarorik ematen. Mugikorra edo ordenagailua konfiguratuta uztea behar baduzu (posta, WhatsApp, kopiak, programak…), ekarri eta lagunduko dizugu.",
 "We don't run courses right now. If you need your phone or computer set up (email, WhatsApp, backups, programs…), bring it in and we'll help."
+],
+"MacBook Air M1 · 256 GB": [
+"MacBook Air M1 · 256 GB",
+"MacBook Air M1 · 256 GB"
+],
+"8 GB RAM, Apple M1. Revisado y con 1 año de garantía.": [
+"8 GB RAM, Apple M1. Berrikusia eta urtebeteko bermearekin.",
+"8 GB RAM, Apple M1. Checked, with a 1-year warranty."
+],
+"Samsung Galaxy S22 · 128 GB": [
+"Samsung Galaxy S22 · 128 GB",
+"Samsung Galaxy S22 · 128 GB"
+],
+"Pantalla 6,1\" AMOLED. Revisado y con 1 año de garantía.": [
+"6,1\"-ko AMOLED pantaila. Berrikusia eta urtebeteko bermearekin.",
+"6.1\" AMOLED screen. Checked, with a 1-year warranty."
+],
+"Excelente": [
+"Bikaina",
+"Excellent"
+],
+"Muy bueno": [
+"Oso ona",
+"Very good"
+],
+"Correcto": [
+"Zuzena",
+"Fair"
+],
+"Como nuevo, sin marcas visibles": [
+"Berria bezala, markarik gabe",
+"Like new, no visible marks"
+],
+"Marcas leves que casi no se ven": [
+"Ia ikusten ez diren marka arinak",
+"Light marks you can barely see"
+],
+"Rayas o pequeños golpes visibles": [
+"Marra edo kolpe txiki ikusgarriak",
+"Visible scratches or small dents"
+],
+"¿Qué significa el estado de los equipos de segunda mano?": [
+"Zer esan nahi du bigarren eskuko gailuen egoerak?",
+"What does the condition of second-hand devices mean?"
+],
+"Como nuevo, sin marcas visibles.": [
+"Berria bezala, markarik gabe.",
+"Like new, no visible marks."
+],
+"Marcas leves que casi no se ven a 30 cm.": [
+"30 cm-ra ia ikusten ez diren marka arinak.",
+"Light marks you can barely see from 30 cm."
+],
+"Rayas o pequeños golpes visibles. El precio más bajo.": [
+"Marra edo kolpe txiki ikusgarriak. Preziorik baxuena.",
+"Visible scratches or small dents. The lowest price."
+],
+"El estado solo habla del aspecto: todos funcionan al 100 %. Los revisamos en 25 puntos, la batería está como mínimo al 80 %, hacemos borrado seguro y tienen 1 año de garantía.": [
+"Egoerak itxurari buruz bakarrik hitz egiten du: guztiek % 100 funtzionatzen dute. 25 puntutan berrikusten ditugu, bateria gutxienez % 80an dago, ezabaketa segurua egiten dugu eta urtebeteko bermea dute.",
+"The condition only refers to appearance: they all work 100%. We check them on 25 points, the battery is at least 80%, we securely wipe them and they have a 1-year warranty."
+],
+"Tasación": [
+"Tasazioa",
+"Valuation"
+],
+"¿Cuánto vale tu equipo usado?": [
+"Zenbat balio du zure gailu erabiliak?",
+"How much is your used device worth?"
+],
+"Dinos qué tienes y en qué estado está, y te damos un precio orientativo al momento. Te lo pagamos en efectivo, por transferencia o como vale para la tienda.": [
+"Esan zer duzun eta zer egoeratan dagoen, eta berehala emango dizugu gutxi gorabeherako prezioa. Eskudirutan, transferentziaz edo dendarako bale gisa ordaintzen dizugu.",
+"Tell us what you have and what condition it's in, and we'll give you a guide price right away. We pay you in cash, by bank transfer or as shop credit."
+],
+"2. Modelo": [
+"2. Modeloa",
+"2. Model"
+],
+"3. ¿En qué estado está?": [
+"3. Zer egoeratan dago?",
+"3. What condition is it in?"
+],
+"Como nuevo, sin marcas": [
+"Berria bezala, markarik gabe",
+"Like new, no marks"
+],
+"Rayas o golpes visibles": [
+"Marra edo kolpe ikusgarriak",
+"Visible scratches or dents"
+],
+"No funciona": [
+"Ez dabil",
+"Not working"
+],
+"Roto o no enciende": [
+"Apurtuta edo ez da pizten",
+"Broken or won't turn on"
+],
+"4. Salud de la batería": [
+"4. Bateriaren osasuna",
+"4. Battery health"
+],
+"Más del 85 %": [
+"% 85etik gora",
+"Over 85%"
+],
+"Entre 70 y 85 %": [
+"% 70 eta 85 artean",
+"Between 70 and 85%"
+],
+"Menos del 70 %": [
+"% 70etik behera",
+"Under 70%"
+],
+"En iPhone lo ves en Ajustes → Batería → Estado y carga. En Android, en Ajustes → Batería.": [
+"iPhonen Ezarpenak → Bateria → Egoera eta karga atalean ikusten da. Androiden, Ezarpenak → Bateria atalean.",
+"On iPhone you can see it in Settings → Battery → Battery Health. On Android, in Settings → Battery."
+],
+"Lo entrego con su cargador original": [
+"Jatorrizko kargagailuarekin ematen dut",
+"I include the original charger"
+],
+"Tasación al momento": [
+"Berehalako tasazioa",
+"Instant valuation"
+],
+"Tasar mi equipo →": [
+"Tasatu nire gailua →",
+"Value my device →"
+],
+"Tasar mi equipo": [
+"Tasatu nire gailua",
+"Value my device"
+],
+"Otro móvil": [
+"Beste mugikor bat",
+"Other phone"
+],
+"Otro portátil": [
+"Beste eramangarri bat",
+"Other laptop"
+],
+"Otro sobremesa": [
+"Beste mahaigaineko bat",
+"Other desktop"
+],
+"Otra tablet": [
+"Beste tableta bat",
+"Other tablet"
+],
+"Otra consola": [
+"Beste kontsola bat",
+"Other console"
+],
+"Portátil gaming (RTX 3060 o superior)": [
+"Gaming eramangarria (RTX 3060 edo hobea)",
+"Gaming laptop (RTX 3060 or better)"
+],
+"PC gaming (RTX 3060 o superior)": [
+"Gaming PCa (RTX 3060 edo hobea)",
+"Gaming PC (RTX 3060 or better)"
+],
+"PC de oficina (i5 y SSD)": [
+"Bulegoko PCa (i5 eta SSD)",
+"Office PC (i5 and SSD)"
+],
+"iPad (10.ª generación)": [
+"iPad (10. belaunaldia)",
+"iPad (10th generation)"
+],
+"iPad (9.ª generación)": [
+"iPad (9. belaunaldia)",
+"iPad (9th generation)"
+],
+"No tiene valor de venta, pero sí premio:": [
+"Ez du salmenta-baliorik, baina saria bai:",
+"It has no resale value, but there's a reward:"
+],
+"en cupón por reciclarlo": [
+"kupoitan, birziklatzeagatik",
+"in a coupon for recycling it"
+],
+"Borrado de datos": [
+"Datuen ezabaketa",
+"Data wipe"
+],
+"Gratis y seguro": [
+"Doakoa eta segurua",
+"Free and secure"
+],
+"Gestor autorizado": [
+"Kudeatzaile baimendua",
+"Authorised manager"
+],
+"Reciclar y conseguir mi cupón": [
+"Birziklatu eta lortu nire kupoia",
+"Recycle and get my coupon"
+],
+"Ese modelo te lo tasamos en la tienda.": [
+"Modelo hori dendan tasatuko dizugu.",
+"We'll value that model in the shop."
+],
+"Tráelo o escríbenos con la marca, el modelo y el estado, y te decimos cuánto te damos.": [
+"Ekarri edo idatzi marka, modeloa eta egoera adierazita, eta zenbat emango dizugun esango dizugu.",
+"Bring it in or write to us with the brand, model and condition, and we'll tell you how much we'll give you."
+],
+"Pedir tasación": [
+"Eskatu tasazioa",
+"Request a valuation"
+],
+"Te pagamos hasta": [
+"Gehienez ordainduko dizuguna",
+"We pay up to"
+],
+"En efectivo o transferencia": [
+"Eskudirutan edo transferentziaz",
+"In cash or by transfer"
+],
+"Como vale para la tienda": [
+"Dendarako bale gisa",
+"As shop credit"
+],
+"Cuándo cobras": [
+"Noiz kobratzen duzu",
+"When you get paid"
+],
+"Al momento, tras revisarlo": [
+"Berehala, berrikusi ondoren",
+"Right away, after checking it"
+],
+"Pedir tasación en tienda": [
+"Eskatu tasazioa dendan",
+"Request an in-store valuation"
+],
+"Precio orientativo de demostración: la oferta final la confirmamos al revisar el equipo.": [
+"Erakusketako gutxi gorabeherako prezioa: azken eskaintza gailua berrikustean berresten dugu.",
+"Demo guide price: we confirm the final offer when we check the device."
+],
+"Sí. En la tienda online tienes la tasación al momento: eliges el modelo y el estado y te dice cuánto te damos. Luego lo revisamos y te pagamos en efectivo, por transferencia o como vale para la tienda (+10 %). Si no funciona, lo reciclamos y te llevas un cupón de 10 €.": [
+"Bai. Online dendan berehalako tasazioa duzu: modeloa eta egoera aukeratzen dituzu eta zenbat emango dizugun esaten dizu. Gero berrikusi eta eskudirutan, transferentziaz edo dendarako bale gisa (+% 10) ordaintzen dizugu. Ez badabil, birziklatu egiten dugu eta 10 €-ko kupoia eramaten duzu.",
+"Yes. In the online shop there's an instant valuation: choose the model and condition and it tells you how much we'll give you. Then we check it and pay you in cash, by transfer or as shop credit (+10%). If it doesn't work, we recycle it and you get a 10 € coupon."
+],
+"Los equipos de segunda mano funcionan al 100 % y tienen 1 año de garantía. El estado solo habla del aspecto: Excelente, como nuevo; Muy bueno, marcas leves; Correcto, rayas visibles. La batería está siempre como mínimo al 80 %.": [
+"Bigarren eskuko gailuek % 100 funtzionatzen dute eta urtebeteko bermea dute. Egoerak itxurari buruz bakarrik hitz egiten du: Bikaina, berria bezala; Oso ona, marka arinak; Zuzena, marra ikusgarriak. Bateria beti dago gutxienez % 80an.",
+"Second-hand devices work 100% and have a 1-year warranty. The condition only refers to appearance: Excellent, like new; Very good, light marks; Fair, visible scratches. The battery is always at least 80%."
 ]
 };

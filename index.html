@@ -313,7 +313,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 [hidden]{display:none!important}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--cy);color:var(--deep);border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer;transition:top .15s}
-.skip:focus{top:12px}
+.skip:focus-visible{top:12px}
 .rsteps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
 .rsteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;color:var(--mut);font-size:15.5px}
 .rsteps b{width:44px;height:44px;border-radius:12px;border:2px solid var(--cy);color:var(--cy);display:grid;place-items:center;font:700 18px "Space Grotesk",sans-serif}
@@ -612,6 +612,31 @@ html body .totop{bottom:92px}
   .bub{max-width:90%}
 }
 @media(prefers-reduced-motion:reduce){.chatfab::after,.chat,.bub.typing i{animation:none}}
+
+/* estado de segunda mano */
+.grade{display:grid;gap:5px;margin-top:2px;font-size:13px;color:var(--mut)}
+.grade b{color:var(--gc);font-weight:600}
+.grade i{display:block;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--gc) var(--b),rgba(255,255,255,.08) var(--b))}
+.g-ex{--gc:#4ade80}.g-mb{--gc:#7dd3fc}.g-co{--gc:#fbbf24}
+.grades{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:0 18px}
+.grades summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.grades summary::after{content:"+";color:var(--cy);font-size:20px;line-height:1}
+.grades[open] summary::after{content:"–"}
+.grades summary::-webkit-details-marker{display:none}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.glist div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--deep);display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.glist b{color:var(--gc)}
+.grades>p{color:var(--mut);font-size:14px;padding:14px 0 18px}
+@media(max-width:700px){.glist{grid-template-columns:minmax(0,1fr)}}
+/* tasación */
+.radios.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.radios.r3{grid-template-columns:minmax(0,1fr)}}
+.tas .devs{margin-top:4px}
+.tas .res .big small{display:block;margin-bottom:6px}
+.opt em{flex:none}
+@media(max-width:520px){.tas .res{padding:20px}.tas .rows div{flex-wrap:wrap;gap:2px 12px}.tas .rows span{max-width:none}.tas .panel{padding:16px}}
+@media(max-width:380px){.dev{font-size:12.5px;padding:12px 2px}}
+.tas .res .ko{font:600 20px "Space Grotesk",sans-serif;line-height:1.3}
 </style>
 </head>
 <body>
@@ -757,7 +782,7 @@ html body .totop{bottom:92px}
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-chip"/></svg></div><h3>Componentes y montaje a medida</h3><p>Te asesoramos según el uso real (hogar, gaming, oficina) para que no compres de más. Montamos tu PC y lo probamos antes de entregarlo.</p><div class="cf"><span class="chip">Montaje 39 €</span><a class="more" href="#tienda">Ver la tienda →</a></div></article>
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-home"/></svg></div><h3>Taller de alquiler</h3><p>¿Prefieres hacerlo tú? Alquila un puesto con herramientas profesionales por horas, con un técnico cerca para ayudarte.</p><div class="cf"><span class="chip">10 € la hora</span><a class="more" href="#contacto" data-subj="Reserva del taller">Reservar puesto →</a></div></article>
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-disk"/></svg></div><h3>Recuperación de datos</h3><p>Fotos y documentos de discos dañados, móviles o memorias USB. Primero el diagnóstico y después el presupuesto, sin sorpresas.</p><div class="cf"><span class="chip">Desde 79 €</span><a class="more" href="#presupuesto">Calcular precio →</a></div></article>
-      <article class="card"><div class="ico"><svg class="ic"><use href="#i-sell"/></svg></div><h3>Vende o recicla tu equipo</h3><p>Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.</p><div class="cf"><span class="chip">10 € por reciclar</span><a class="more" href="#reciclar">Ver cómo →</a></div></article>
+      <article class="card"><div class="ico"><svg class="ic"><use href="#i-sell"/></svg></div><h3>Vende o recicla tu equipo</h3><p>Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.</p><div class="cf"><span class="chip">Tasación al momento</span><a class="more" href="#tasacion">Tasar mi equipo →</a></div></article>
     </div>
     <div class="brands"><span>Reparamos todas las marcas</span><b>HP</b><b>Lenovo</b><b>Asus</b><b>Acer</b><b>Dell</b><b>MSI</b><b>Apple</b><b>Samsung</b><b>Xiaomi</b><b>PlayStation</b><b>Nintendo</b></div>
   </div>
@@ -995,7 +1020,48 @@ html body .totop{bottom:92px}
     </div>
     <div class="filt" id="filt"></div>
     <div class="shop" id="shop"></div>
+    <details class="grades"><summary>¿Qué significa el estado de los equipos de segunda mano?</summary>
+      <div class="glist">
+        <div class="g-ex"><b>Excelente</b><span>Como nuevo, sin marcas visibles.</span></div>
+        <div class="g-mb"><b>Muy bueno</b><span>Marcas leves que casi no se ven a 30 cm.</span></div>
+        <div class="g-co"><b>Correcto</b><span>Rayas o pequeños golpes visibles. El precio más bajo.</span></div>
+      </div>
+      <p>El estado solo habla del aspecto: todos funcionan al 100 %. Los revisamos en 25 puntos, la batería está como mínimo al 80 %, hacemos borrado seguro y tienen 1 año de garantía.</p>
+    </details>
     <p class="note">Productos y precios de ejemplo.</p>
+  </div>
+</section>
+
+<section class="band" id="tasacion" data-page="tienda">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Tasación</span>
+      <h2>¿Cuánto vale tu equipo usado?</h2>
+      <p class="lead">Dinos qué tienes y en qué estado está, y te damos un precio orientativo al momento. Te lo pagamos en efectivo, por transferencia o como vale para la tienda.</p>
+    </div>
+    <div class="calc tas">
+      <div class="panel" style="display:grid;gap:18px">
+        <div class="grp"><p>1. ¿Qué equipo es?</p><div class="devs" id="tDevs"></div></div>
+        <label for="t-model">2. Modelo<select id="t-model"></select></label>
+        <div class="grp"><p>3. ¿En qué estado está?</p>
+          <div class="radios" id="tState">
+            <label class="rc" for="ts1"><input type="radio" name="tst" id="ts1" value="ex" checked><span>Excelente<small>Como nuevo, sin marcas</small></span></label>
+            <label class="rc" for="ts2"><input type="radio" name="tst" id="ts2" value="mb"><span>Muy bueno<small>Marcas leves que casi no se ven</small></span></label>
+            <label class="rc" for="ts3"><input type="radio" name="tst" id="ts3" value="co"><span>Correcto<small>Rayas o golpes visibles</small></span></label>
+            <label class="rc" for="ts4"><input type="radio" name="tst" id="ts4" value="ko"><span>No funciona<small>Roto o no enciende</small></span></label>
+          </div>
+        </div>
+        <div class="grp" id="tBatG"><p>4. Salud de la batería</p>
+          <div class="radios r3" id="tBat">
+            <label class="rc" for="tb1"><input type="radio" name="tbat" id="tb1" value="hi" checked><span>Más del 85 %</span></label>
+            <label class="rc" for="tb2"><input type="radio" name="tbat" id="tb2" value="mid"><span>Entre 70 y 85 %</span></label>
+            <label class="rc" for="tb3"><input type="radio" name="tbat" id="tb3" value="lo"><span>Menos del 70 %</span></label>
+          </div>
+          <p class="note" style="margin:0">En iPhone lo ves en Ajustes → Batería → Estado y carga. En Android, en Ajustes → Batería.</p>
+        </div>
+        <label class="opt" for="t-chg"><span><input type="checkbox" id="t-chg">Lo entrego con su cargador original</span><em>+5 €</em></label>
+      </div>
+      <aside class="res" id="tRes" aria-live="polite"></aside>
+    </div>
   </div>
 </section>
 
@@ -1302,6 +1368,7 @@ const F = {
   chatWhatDev:{ es:wh=>`Te digo cuánto cuesta ${wh}. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.`, eu:wh=>`${cap1(wh)}: zenbat den esango dizut. Zer gailu da? Modeloa esaten badidazu (adibidez iPhone 15 edo ThinkPad), prezioa hobeto zehaztuko dut.`, en:wh=>`I'll tell you how much ${wh} costs. What device is it? If you tell me the model (e.g. iPhone 15 or ThinkPad), I can narrow the price down.` },
   chatOther:{ es:(fa,w)=>`Lo de ${fa} de ${w} lo miramos en el diagnóstico gratuito y te damos un precio cerrado antes de repararlo. Normalmente está listo en 2–4 días, según la pieza.`.replace(/ de el /g, ' del ').replace(/^Lo de el /, 'Lo del '), eu:(fa,w)=>`${cap1(w)}: ${fa} doako diagnostikoan begiratuko dugu eta prezio itxia emango dizugu konpondu aurretik. Normalean 2–4 egunean egoten da prest, piezaren arabera.`, en:(fa,w)=>`We'll check ${fa} on ${w} in the free diagnosis and give you a fixed price before repairing it. It's usually ready in 2–4 days, depending on the part.` },
   chatTimeFor:{ es:(wh,tm)=>`Para ${wh} solemos tardar ${tm} desde que tenemos el equipo. Si corre prisa, con la opción urgente lo intentamos en 24–48 h.`, eu:(wh,tm)=>`${cap1(wh)}: ${tm} behar izaten ditugu gailua jasotzen dugunetik. Presa baduzu, presazko aukerarekin 24–48 orduan saiatzen gara.`, en:(wh,tm)=>`For ${wh} it usually takes ${tm} from when we get the device. If you're in a hurry, with the urgent option we aim for 24–48 h.` },
+  bat:{ es:n=>`Batería ${n} %`, eu:n=>`Bateria % ${n}`, en:n=>`Battery ${n}%` },
   payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
 };
 const f = (k, ...a) => F[k][LANG](...a);
@@ -1860,16 +1927,20 @@ const PRODS = [
   ['kb','Accesorios','Teclado mecánico','Switches rojos, retroiluminado, distribución española.',59,'i-key',''],
   ['ms','Accesorios','Ratón inalámbrico','Silencioso, receptor USB y Bluetooth.',19,'i-mouse',''],
   ['usb','Accesorios','Cargador USB-C 65 W','Carga portátil, tablet y móvil con un solo cargador.',29,'i-plug',''],
-  ['tp','Segunda mano','Lenovo ThinkPad T480','i5, 16 GB RAM, SSD 512 GB. Revisado y con 1 año de garantía.',289,'i-lap','low'],
-  ['hp','Segunda mano','HP EliteDesk 800 G4','i5, 8 GB RAM, SSD 256 GB. Perfecto para oficina.',219,'i-desk',''],
-  ['ip','Segunda mano','iPhone 12 · 128 GB','Batería al 90 % o más. Revisado y con 1 año de garantía.',329,'i-mob','']
+  ['tp','Segunda mano','Lenovo ThinkPad T480','i5, 16 GB RAM, SSD 512 GB. Revisado y con 1 año de garantía.',289,'i-lap','low',['mb',88]],
+  ['mba','Segunda mano','MacBook Air M1 · 256 GB','8 GB RAM, Apple M1. Revisado y con 1 año de garantía.',549,'i-lap','',['mb',89]],
+  ['hp','Segunda mano','HP EliteDesk 800 G4','i5, 8 GB RAM, SSD 256 GB. Perfecto para oficina.',219,'i-desk','',['ex',null]],
+  ['ip','Segunda mano','iPhone 12 · 128 GB','Batería al 90 % o más. Revisado y con 1 año de garantía.',329,'i-mob','',['ex',91]],
+  ['s22','Segunda mano','Samsung Galaxy S22 · 128 GB','Pantalla 6,1" AMOLED. Revisado y con 1 año de garantía.',199,'i-mob','',['co',84]]
 ];
 let filt = 'Todo';
 const cart = store.get('dcpu-cart', []);
+const GRADE = { ex:['Excelente','Como nuevo, sin marcas visibles'], mb:['Muy bueno','Marcas leves que casi no se ven'], co:['Correcto','Rayas o pequeños golpes visibles'] };
+const gradeHtml = g => g ? `<div class="grade g-${g[0]}"><span><b>${esc(t(GRADE[g[0]][0]))}</b>${g[1] ? ` · ${esc(f('bat', g[1]))}` : ''}</span>${g[1] ? `<i style="--b:${g[1]}%" aria-hidden="true"></i>` : ''}</div>` : '';
 const drawShop = () => {
   $('#filt').innerHTML = ['Todo','Componentes','Accesorios','Segunda mano'].map(x => `<button type="button" data-f="${x}" aria-pressed="${x===filt}">${esc(t(x))}</button>`).join('');
   $('#shop').innerHTML = PRODS.filter(p => filt === 'Todo' || p[1] === filt).map(p => `<article class="prod"><div class="pimg">${p[1]==='Segunda mano' ? `<span class="chip">${esc(t('Reacondicionado'))}</span>` : ''}${ic(p[5])}</div>
-    <div class="pb"><h3>${esc(t(p[2]))}</h3><p>${esc(t(p[3]))}</p><span class="stock ${p[6]}">${esc(t(p[6] ? 'Últimas unidades' : 'Disponible en tienda'))}</span>
+    <div class="pb"><h3>${esc(t(p[2]))}</h3><p>${esc(t(p[3]))}</p>${gradeHtml(p[7])}<span class="stock ${p[6]}">${esc(t(p[6] ? 'Últimas unidades' : 'Disponible en tienda'))}</span>
     <div class="pf"><span class="price">${eur(p[4])}</span><button class="btn pri sm" type="button" data-add="${p[0]}">${esc(t('Reservar'))}</button></div></div></article>`).join('');
 };
 $('#filt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filt = b.dataset.f; drawShop(); } });
@@ -2015,6 +2086,44 @@ addEventListener('hashchange', route);
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('load', () => setTimeout(route, 0));
 
+/* tasación de equipos usados */
+const TMODELS = {
+  movil:[['iPhone 16 Pro',620],['iPhone 16',480],['iPhone 15 Pro',480],['iPhone 15',380],['iPhone 14',300],['iPhone 13',230],['iPhone 12',170],['iPhone 11',120],['Samsung Galaxy S24',380],['Samsung Galaxy S23',290],['Samsung Galaxy S22',200],['Samsung Galaxy A55',170],['Samsung Galaxy A54',130],['Google Pixel 8',260],['Xiaomi Redmi Note 13',90],['Otro móvil',0]],
+  portatil:[['MacBook Air M2',550],['MacBook Air M1',420],['MacBook Pro M1',520],['Lenovo ThinkPad T14',300],['Dell XPS 13',380],['HP Pavilion 15',180],['Lenovo IdeaPad 3',150],['Asus VivoBook 15',150],['Portátil gaming (RTX 3060 o superior)',450],['Otro portátil',0]],
+  sobremesa:[['iMac 24" M1',550],['PC gaming (RTX 3060 o superior)',500],['PC de oficina (i5 y SSD)',120],['Otro sobremesa',0]],
+  tablet:[['iPad Pro 11" (M2)',550],['iPad Air (M1)',330],['iPad (10.ª generación)',220],['iPad (9.ª generación)',150],['Samsung Galaxy Tab S9',380],['Samsung Galaxy Tab A8',90],['Otra tablet',0]],
+  consola:[['PlayStation 5',300],['PlayStation 5 Digital',260],['PlayStation 4 Pro',130],['PlayStation 4',90],['Xbox Series X',260],['Xbox Series S',150],['Nintendo Switch OLED',190],['Nintendo Switch',140],['Steam Deck',260],['Otra consola',0]]
+};
+let tDev = 'movil';
+const tSel = $('#t-model');
+const drawTDevs = () => { $('#tDevs').innerHTML = DEVS.map(d => `<button type="button" class="dev" data-td="${d[0]}" aria-pressed="${d[0] === tDev}">${ic(d[2])}${esc(t(d[1]))}</button>`).join(''); };
+const fillTModels = keep => { tSel.innerHTML = TMODELS[tDev].map((m, i) => `<option value="${i}">${esc(t(m[0]))}</option>`).join(''); if (keep !== undefined && TMODELS[tDev][keep]) tSel.value = keep; };
+const tasar = () => {
+  const m = TMODELS[tDev][+tSel.value || 0], st = val('tst'), bat = val('tbat'), chg = $('#t-chg').checked;
+  const hasBat = ['movil', 'portatil', 'tablet'].includes(tDev);
+  $('#tBatG').hidden = !hasBat || st === 'ko';
+  let html = `<span class="chip">${esc(t(m[0]))}</span>`;
+  if (st === 'ko') {
+    html += `<p class="ko">${esc(t('No tiene valor de venta, pero sí premio:'))}</p><div class="big">10 €<small>${esc(t('en cupón por reciclarlo'))}</small></div>
+      <div class="rows"><div><span>${esc(t('Borrado de datos'))}</span><b>${esc(t('Gratis y seguro'))}</b></div><div><span>${esc(t('Gestor autorizado'))}</span><b>Indumetal</b></div></div>
+      <a class="btn pri" href="#reciclar">${esc(t('Reciclar y conseguir mi cupón'))}</a>`;
+  } else if (!m[1]) {
+    html += `<p class="ko">${esc(t('Ese modelo te lo tasamos en la tienda.'))}</p><p style="color:var(--mut)">${esc(t('Tráelo o escríbenos con la marca, el modelo y el estado, y te decimos cuánto te damos.'))}</p>
+      <a class="btn pri" href="#contacto" data-subj="Vender o reciclar un equipo">${esc(t('Pedir tasación'))}</a>`;
+  } else {
+    const v = m[1] * { ex: 1, mb: .82, co: .62 }[st] * (hasBat ? { hi: 1, mid: .9, lo: .78 }[bat] : 1) + (chg ? 5 : 0);
+    const hi = Math.max(5, Math.floor(v / 5) * 5), lo = Math.max(5, Math.floor(v * .85 / 5) * 5), cr = Math.floor(hi * 1.1 / 5) * 5;
+    html += `<div class="big"><small>${esc(t('Te pagamos hasta'))}</small>${eur(hi)}</div>
+      <div class="rows"><div><span>${esc(t('En efectivo o transferencia'))}</span><b class="n">${lo}–${eur(hi)}</b></div><div><span>${esc(t('Como vale para la tienda'))}</span><b class="n">${eur(cr)} (+10 %)</b></div><div><span>${esc(t('Borrado de datos'))}</span><b>${esc(t('Gratis y seguro'))}</b></div><div><span>${esc(t('Cuándo cobras'))}</span><b>${esc(t('Al momento, tras revisarlo'))}</b></div></div>
+      <a class="btn pri" href="#contacto" data-subj="Vender o reciclar un equipo">${esc(t('Pedir tasación en tienda'))}</a>`;
+  }
+  html += `<p class="note" style="margin:0">${esc(t('Precio orientativo de demostración: la oferta final la confirmamos al revisar el equipo.'))}</p>`;
+  $('#tRes').innerHTML = html;
+};
+$('#tDevs').addEventListener('click', e => { const b = e.target.closest('[data-td]'); if (!b) return; tDev = b.dataset.td; drawTDevs(); fillTModels(); tasar(); });
+['#t-model', '#tState', '#tBat', '#t-chg'].forEach(sel => $(sel).addEventListener('change', tasar));
+$('#tRes').addEventListener('click', e => { const a = e.target.closest('[data-subj]'); if (a) $('#c-subj').value = a.dataset.subj; });
+
 /* chat de ayuda: asistente técnico propio de Doctor CPU (funciona sin internet y sin IA externa) */
 const chatEl = $('#chat'), chatLog = $('#chatLog'), chatIn = $('#chatIn'), chatFab = $('#chatFab');
 const CH = { msgs: [], chips: 'main', ctx: {}, busy: false, opened: false, miss: 0 };
@@ -2123,6 +2232,7 @@ const KINT = [
   ['transport',['aparcar','aparcamiento','parking','en coche','coche','dejo el coche','car ','autobus','bilbobus','bus ','car park','aparkaleku','autoz']],
   ['transfer',['pasar los datos','pasar mis datos','pasar las fotos','pasar el whatsapp','pasar whatsapp','al movil nuevo','al ordenador nuevo','migrar','transferir','transfer my data','datuak pasatu']],
   ['app',['app ','apps ','la app','aplicacion','application','aplikazio']],
+  ['grades',['que significa el estado','que significa excelente','que significa muy bueno','estado de los','estado excelente','muy bueno','grado','grados','como estan los','condition','grade','egoera ona','zer esan nahi']],
   ['classes',['clases','curso','cursos','ensenar a','ensenarme','aprender','lessons','course','classes','ikastaro','klase']],
   ['reviews',['opiniones','resenas','valoraciones','reviews','iritzi']],
   ['human',['persona','humano','hablar con','llamar','llamaros','vuestro telefono','numero de telefono','whatsapp','contacto','contactar','email','correo','human','person','call you','phone number','contact','pertsona','deitu','harreman','telefono zenbaki']],
@@ -2156,7 +2266,7 @@ const KINT = [
   ['price',['precio','precios','cuesta','cuestan','cuanto','coste','cobrais','tarifa','price','cost','how much','prezio','zenbat','kostatu','balio']]
 ];
 const BUYWEAK = ['teneis','tienen','hay stock','stock','do you have','in stock','badaukazue','baduzue','precio del','precio de la','cuanto vale el','cuanto vale la'];
-const PRODKW = { ssd:['ssd','nvme','disco solido'], ram:['ram ','memoria ram','ddr4'], gpu:['grafica','graficas','rtx','4060','gpu','tarjeta grafica','graphics'], psu:['fuente','fuentes','psu','power supply'], kb:['teclado','teclados','keyboard','teklatu'], ms:['raton','ratones','mouse','sagu'], usb:['cargador','cargadores','usb c','charger','kargagailu'], tp:['thinkpad','t480'], hp:['elitedesk','sobremesa de segunda','sobremesa reacondicionado'], ip:['iphone 12','iphone de segunda','iphone reacondicionado'] };
+const PRODKW = { ssd:['ssd','nvme','disco solido'], ram:['ram ','memoria ram','ddr4'], gpu:['grafica','graficas','rtx','4060','gpu','tarjeta grafica','graphics'], psu:['fuente','fuentes','psu','power supply'], kb:['teclado','teclados','keyboard','teklatu'], ms:['raton','ratones','mouse','sagu'], usb:['cargador','cargadores','usb c','charger','kargagailu'], tp:['thinkpad','t480'], mba:['macbook air m1','macbook de segunda','macbook reacondicionado'], s22:['galaxy s22','s22 de segunda','samsung de segunda'], hp:['elitedesk','sobremesa de segunda','sobremesa reacondicionado'], ip:['iphone 12','iphone de segunda','iphone reacondicionado'] };
 const PROB_WHAT = { pantalla:'cambiar la pantalla', bateria:'cambiar la batería', lento:'quitar virus y dejarlo rápido', noenc:'reparar el fallo de encendido', ssd:'poner un SSD o ampliar la RAM', datos:'recuperar los datos', conector:'cambiar el conector de carga', limpieza:'la limpieza interna con pasta térmica nueva', so:'instalar Windows o Linux con tus programas' };
 const TIP = {
   pantalla:'Si el táctil aún responde, haz una copia de seguridad antes de traerlo.',
@@ -2171,7 +2281,7 @@ const TIP = {
 };
 const OTHER_NAME = { mando:'el mando', golpe:'los daños del golpe', lector:'el lector', placa:'la placa base', teclado:'el teclado', camara:'la cámara', audio:'el sonido o el micrófono', botones:'los botones', wifi:'el wifi o el bluetooth', bisagra:'la bisagra o la tapa' };
 const TIERED = ['pantalla', 'bateria', 'conector'];
-const ACT = { more:['#mas','Instalar la app'], reviews:['#resenas','Ver opiniones'], book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], workshop:['#contacto','Reservar el taller'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
+const ACT = { tasacion:['#tasacion','Tasar mi equipo'], more:['#mas','Instalar la app'], reviews:['#resenas','Ver opiniones'], book:['#reserva','Pedir reparación'], quote:['#presupuesto','Calcular presupuesto'], track:['#seguimiento','Ver seguimiento'], shop:['#tienda','Ir a la tienda'], recycle:['#reciclar','Conseguir mi cupón'], contact:['#contacto','Formulario de contacto'], faq:['#faq','Preguntas frecuentes'], workshop:['#contacto','Reservar el taller'], map:['https://www.google.com/maps/search/?api=1&query=Lehendakari%20Aguirre%2029%2C%2048014%20Bilbao','Abrir en Google Maps'] };
 const RULE = {
   greet:{ t:'¡Hola! Soy el asistente de Doctor CPU. ¿En qué puedo ayudarte?' },
   thanks:{ t:'¡De nada! Si te surge cualquier otra duda, aquí estoy.' },
@@ -2187,7 +2297,8 @@ const RULE = {
   pay:{ t:'Puedes pagar con tarjeta (en tienda o al repartidor), en efectivo, por Bizum o, si eres empresa, por transferencia. Siempre al final y solo si has aceptado el presupuesto.' },
   business:{ t:'Sí, trabajamos con empresas y autónomos: recogemos en tu oficina, te hacemos factura con TicketBAI y puedes pagar por transferencia. Para varios equipos o mantenimiento, escríbenos y te preparamos una propuesta.', a:['contact'] },
   coupon:{ t:'Por cada equipo viejo que nos traigas para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Aceptamos cualquier marca, aunque no funcione, y borramos tus datos de forma segura.', a:['recycle'] },
-  sell:{ t:'Sí: tráelo a la tienda y te lo tasamos gratis. Si funciona, te hacemos una oferta para darle una segunda vida; si no, lo reciclamos con borrado seguro y te llevas un cupón de 10 €.', a:['recycle'] },
+  sell:{ t:'Sí. En la tienda online tienes la tasación al momento: eliges el modelo y el estado y te dice cuánto te damos. Luego lo revisamos y te pagamos en efectivo, por transferencia o como vale para la tienda (+10 %). Si no funciona, lo reciclamos y te llevas un cupón de 10 €.', a:['tasacion'] },
+  grades:{ t:'Los equipos de segunda mano funcionan al 100 % y tienen 1 año de garantía. El estado solo habla del aspecto: Excelente, como nuevo; Muy bueno, marcas leves; Correcto, rayas visibles. La batería está siempre como mínimo al 80 %.', a:['shop'] },
   privacy:{ t:'Tus datos están seguros. El técnico solo accede a lo necesario para la reparación, como marca el RGPD, y los equipos que se reciclan o se venden se borran de forma segura antes.' },
   backup:{ t:'Recomendamos hacer copia de seguridad antes de traerlo. Si no puedes, márcalo en la reserva y la hacemos nosotros antes de reparar. Si el disco está dañado, intentamos recuperar los datos antes de tocar nada.' },
   time:{ t:'Lo habitual es entre 24 horas y 4 días, según la avería: una limpieza o instalar Windows, unas 24 h; una batería, 1–2 días; una pantalla, 2–4 días; recuperar datos, 3–7 días.', a:['quote'] },
@@ -2386,6 +2497,7 @@ const understand = raw => {
   if (hits.vat !== undefined) delete hits.price;
   if (hits.transfer !== undefined) delete hits.price;
   if (hits.app !== undefined) delete hits.shop;
+  if (hits.grades !== undefined) { delete hits.shop; delete hits.track; }
   if (hits.pickup !== undefined && !probs.length) delete hits.time;
   if (hits.classes !== undefined) { delete hits.price; }
   if (hits.brands !== undefined && !probs.length) delete hits.price;
@@ -2456,6 +2568,7 @@ const render = () => {
   drawDevs(); fillProbs(cProb, cDev, cProb.value); calc();
   const bp = bProb.value; fillDevs(); fillProbs(bProb, bDev.value, bp); sum(); show(step);
   if (lastCode) okText();
+  drawTDevs(); fillTModels(tSel.value); tasar();
   drawCal(); drawThumbs(); drawWallet(); drawDisc(); track(curCode || 'DC-26-1042'); drawMine(); drawShop(); drawCart(); drawRevs(); drawThanks(); openStatus();
   $('#crumbT').textContent = t(NAMES[curPage]); setTitle();
   instState(); if (CH.opened) drawChat();
