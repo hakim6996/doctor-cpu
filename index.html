@@ -316,6 +316,19 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 .coupon.used{border-color:var(--line);background:var(--deep);opacity:.7}
 .coupon.used .amt,.coupon.used .st{color:var(--mut)}
 .coupon b{white-space:nowrap}
+.inv{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px;background:var(--deep)}
+.invh{display:flex;gap:12px;align-items:center}
+.invh b{display:block;font-family:"Space Grotesk",sans-serif}
+.invh small{color:var(--mut);font-size:13.5px}
+.invi{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cy) 14%,transparent);color:var(--cy)}
+.invi .ic{width:22px;height:22px}
+.invb{display:flex;flex-wrap:wrap;gap:10px}
+.invb .btn{gap:8px}
+.invb .ic{width:17px;height:17px}
+.invm{display:grid;gap:10px}
+.invm[hidden]{display:none}
+.invm .btn{justify-self:start}
+@media(max-width:600px){.invb .btn{flex:1 1 100%;justify-content:center}.invm .btn{justify-self:stretch}}
 @media(max-width:600px){.coupon{grid-template-columns:auto minmax(0,1fr);row-gap:4px}.coupon .amt{grid-row:span 2}.coupon .st{grid-column:2}}
 .tabbar,.instb{display:none}
 .mas{display:grid;gap:18px;max-width:640px}
@@ -1076,6 +1089,11 @@ const F = {
   usedIn:{ es:c=>`Usado en ${c}`, eu:c=>`${c}-n erabilita`, en:c=>`Used on ${c}` },
   useCoupon:{ es:c=>`Usar cupón ${c}`, eu:c=>`${c} kupoia erabili`, en:c=>`Use coupon ${c}` },
   couponOk:{ es:c=>`Cupón ${c} de 10 € guardado`, eu:c=>`10 €-ko ${c} kupoia gordeta`, en:c=>`10 € coupon ${c} saved` },
+  paid:{ es:x=>`${x} · pagado`, eu:x=>`${x} · ordainduta`, en:x=>`${x} · paid` },
+  invT:{ es:n=>`Factura ${n}`, eu:n=>`${n} faktura`, en:n=>`Invoice ${n}` },
+  invSent:{ es:m=>`Factura enviada a ${m}`, eu:m=>`Faktura bidalita: ${m}`, en:m=>`Invoice sent to ${m}` },
+  invMail:{ es:d=>`Te adjuntamos la factura de la reparación de tu ${d}. ¡Gracias por confiar en Doctor CPU!`, eu:d=>`Zure ${d} gailuaren konponketaren faktura erantsita doa. Eskerrik asko Doctor CPUn konfiantza izateagatik!`, en:d=>`Please find attached the invoice for the repair of your ${d}. Thank you for trusting Doctor CPU!` },
+  invWarr:{ es:d=>`Tu reparación tiene garantía hasta el ${d} (RD 58/1988). Guarda esta factura: la necesitarás si tienes que hacer cualquier reclamación.`, eu:d=>`Zure konponketak ${d} arte du bermea (58/1988 EED). Gorde faktura hau: edozein erreklamazio egiteko beharko duzu.`, en:d=>`Your repair is under warranty until ${d} (Royal Decree 58/1988). Keep this invoice: you will need it for any claim.` },
   payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
 };
 const f = (k, ...a) => F[k][LANG](...a);
@@ -1242,7 +1260,7 @@ $('#bk').addEventListener('submit', e => {
   const code = 'DC-26-' + (2000 + Math.floor(Math.random() * 7000));
   const tin = val('in') === 'casa', tout = val('out') === 'casa';
   const alerts = { sms: $('#b-a1').checked, mail: $('#b-a2').checked };
-  const o = { dev: bDev.value, model: $('#b-model').value.trim(), pk: bProb.value, cur: 0, tin, tout, pay: val('pay'), pick: tin ? { d: dateIn.value, s: $('#b-slot').value } : null, appt: tin ? null : appt, note: 'Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.', dates: [0], alerts, sms: maskTel($('#b-tel').value), mail: maskMail($('#b-mail').value.trim()), log: ['sms','mail'].filter(c => alerts[c]).map(c => ({ ch: c, ts: Date.now(), st: 0, k: STEPS[0] })), photos: photos.slice() };
+  const o = { dev: bDev.value, model: $('#b-model').value.trim(), pk: bProb.value, cur: 0, tin, tout, pay: val('pay'), pick: tin ? { d: dateIn.value, s: $('#b-slot').value } : null, appt: tin ? null : appt, note: 'Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.', dates: [0], alerts, sms: maskTel($('#b-tel').value), name: $('#b-name').value.trim(), email: $('#b-mail').value.trim(), mail: maskMail($('#b-mail').value.trim()), log: ['sms','mail'].filter(c => alerts[c]).map(c => ({ ch: c, ts: Date.now(), st: 0, k: STEPS[0] })), photos: photos.slice() };
   if (discSel) {
     const c = coupons(); let code = discSel.slice(2);
     if (discSel === 'new') { code = newCode(); c.push({ code, dev: 'visita', how: 'visita', ts: Date.now(), used: null }); }
@@ -1333,9 +1351,10 @@ const STEPS = ['Solicitud recibida','Equipo recogido','Diagnóstico gratuito','P
 const PEND = 'Presupuesto: pendiente de tu respuesta';
 const day = off => { const d = new Date(); d.setDate(d.getDate() + off); return fdate(d, false); };
 const ORD = {
-  'DC-26-1042': { dev:'portatil', model:'HP 15s', issue:'Pantalla rota', cur:4, tech:'Renan', how:'Recogida y entrega a domicilio', pay:'Tarjeta al repartidor', total:'149 € (129 € + 19,80 € de transporte)', dates:[-5,-5,-4,-4,-3], fn:'n1042' },
-  'DC-26-1043': { model:'iPhone 12', issue:'La batería no dura', cur:3, pending:true, tech:'Renan', how:'Entregado en tienda · recogida en tienda', pay:'Bizum', dates:[-2,-2,-1], quote:[['Diagnóstico',0],['Batería nueva de calidad original',69],['Mano de obra',20],['Total con IVA',89]], note:'Tu presupuesto está listo. Acéptalo y lo tendrás reparado en 24 horas.' },
-  'DC-26-1044': { model:'PlayStation 5', issue:'Se calienta o hace ruido', cur:6, tech:'Renan', how:'Recogida y entrega a domicilio', pay:'Efectivo a la entrega', total:'64,80 € (45 € + 19,80 € de transporte)', dates:[-6,-6,-5,-5,-4,-2,-1], note:'Tu consola va en la furgoneta. Llegará hoy entre las 18:30 y las 20:00. Puedes pagar en efectivo o con tarjeta al repartidor.' }
+  'DC-26-1042': { dev:'portatil', model:'HP 15s', issue:'Pantalla rota', cur:4, name:'Miren Etxeberria', lines:[['Pantalla nueva 15,6" Full HD',99],['Mano de obra',30],['Recogida a domicilio',9.9],['Entrega a domicilio',9.9]], tech:'Renan', how:'Recogida y entrega a domicilio', pay:'Tarjeta al repartidor', total:'148,80 € (129 € + 19,80 € de transporte)', dates:[-5,-5,-4,-4,-3], fn:'n1042' },
+  'DC-26-1043': { model:'iPhone 12', issue:'La batería no dura', cur:3, name:'Aitor Gómez', pending:true, tech:'Renan', how:'Entregado en tienda · recogida en tienda', pay:'Bizum', dates:[-2,-2,-1], quote:[['Diagnóstico',0],['Batería nueva de calidad original',69],['Mano de obra',20],['Total con IVA',89]], note:'Tu presupuesto está listo. Acéptalo y lo tendrás reparado en 24 horas.' },
+  'DC-26-1044': { model:'PlayStation 5', issue:'Se calienta o hace ruido', cur:6, name:'Nerea Ruiz', lines:[['Diagnóstico',0],['Limpieza interna y pasta térmica nueva',25],['Mano de obra',20],['Recogida a domicilio',9.9],['Entrega a domicilio',9.9]], tech:'Renan', how:'Recogida y entrega a domicilio', pay:'Efectivo a la entrega', total:'64,80 € (45 € + 19,80 € de transporte)', dates:[-6,-6,-5,-5,-4,-2,-1], note:'Tu consola va en la furgoneta. Llegará hoy entre las 18:30 y las 20:00. Puedes pagar en efectivo o con tarjeta al repartidor.' },
+  'DC-26-1045': { dev:'portatil', model:'Lenovo IdeaPad 3', pk:'lento', cur:7, name:'Jon Arrieta', tech:'Renan', how:'Entregado en tienda · recogida en tienda', pay:'Tarjeta', quote:[['Diagnóstico',0],['SSD de 500 GB',49],['Clonación del sistema y tus datos',20],['Mano de obra',15],['Total con IVA',84]], total:84, dates:[-9,-9,-8,-8,-7,-6,-6,-5], note:'Entregado. Gracias por confiar en Doctor CPU. Tu factura está disponible aquí abajo.' }
 };
 const dAt = (off, h) => { const d = new Date(); d.setDate(d.getDate() + off); d.setHours(h, (h * 7) % 60, 0, 0); return +d; };
 Object.entries(ORD).forEach(([c, o]) => {
@@ -1352,13 +1371,13 @@ const noteOf = o => {
   if (o.appt) return f('appt', fdate(new Date(o.appt.d + 'T12:00'), true), o.appt.h);
   return t(o.note || '');
 };
-const totalOf = o => typeof o.total === 'number' ? (o.total ? f('payAt', eur(o.total)) : eur(0)) : t(o.total || 'Tras el diagnóstico');
+const totalOf = o => typeof o.total === 'number' ? (o.total ? f(o.cur >= 7 ? 'paid' : 'payAt', eur(o.total)) : eur(0)) : t(o.total || 'Tras el diagnóstico');
 const hhmm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 const saveOrder = code => { const m = store.get('dcpu-orders', {}); if (m[code]) { m[code] = ORD[code]; store.set('dcpu-orders', m); } };
 let notifT;
-const popup = (ch, o, code, k) => {
+const popup = (ch, o, code, k, title, body) => {
   const n = $('#notif');
-  n.innerHTML = `<div class="nh"><svg aria-hidden="true"><use href="#logo"/></svg><span>${esc(ch === 'sms' ? t('Mensajes') : t('Correo'))} · ${esc(t('ahora'))}</span></div><b>${esc(ch === 'sms' ? 'Doctor CPU' : f('mailSub', code))}</b><p>${esc(f('alert', devOf(o), code, t(k)))}</p>`;
+  n.innerHTML = `<div class="nh"><svg aria-hidden="true"><use href="#logo"/></svg><span>${esc(ch === 'sms' ? t('Mensajes') : t('Correo'))} · ${esc(t('ahora'))}</span></div><b>${esc(title || (ch === 'sms' ? 'Doctor CPU' : f('mailSub', code)))}</b><p>${esc(body || f('alert', devOf(o), code, t(k)))}</p>`;
   n.classList.add('show'); clearTimeout(notifT); notifT = setTimeout(() => n.classList.remove('show'), 6000);
 };
 $('#notif').addEventListener('click', () => $('#notif').classList.remove('show'));
@@ -1370,7 +1389,7 @@ const notify = (o, code) => {
   chs.forEach(c => o.log.push({ ch: c, ts: Date.now(), st: o.cur, k }));
   popup(chs[0], o, code, k);
 };
-const NOTE = { 2:'Estamos haciendo el diagnóstico gratuito de tu equipo.', 4:'Estamos reparando tu equipo.', 5:'Tu equipo está pasando el control de calidad.', 7:'Entregado. Gracias por confiar en Doctor CPU: tu garantía de 3 meses empieza hoy.' };
+const NOTE = { 2:'Estamos haciendo el diagnóstico gratuito de tu equipo.', 4:'Estamos reparando tu equipo.', 5:'Tu equipo está pasando el control de calidad.', 7:'Entregado. Gracias por confiar en Doctor CPU: tu garantía de 3 meses empieza hoy y ya puedes descargar tu factura.' };
 const advance = (o, code) => {
   if (o.cur >= 7 || o.pending) return;
   o.cur++; (o.dates = o.dates || [0]).push(0); o.fn = null; o.pick = null; o.appt = null; if (o.cur >= 2 && !o.tech) o.tech = 'Renan';
@@ -1379,13 +1398,141 @@ const advance = (o, code) => {
   else if (o.cur === 3) {
     let p = 60; try { const [a, b] = range(o.dev || 'portatil', o.pk || 'lento', false); p = Math.round((a + b) / 2); } catch (e) {}
     const lab = Math.round(p * 0.3);
-    o.quote = [['Diagnóstico', 0], ['Piezas y material', p - lab], ['Mano de obra', lab]].concat(o.disc ? [['Cupón de reciclaje', -o.disc]] : [], [['Total con IVA', p - (o.disc || 0)]]);
+    const trs = [o.tin && ['Recogida a domicilio', 9.9], o.tout && ['Entrega a domicilio', 9.9]].filter(Boolean);
+    const tot = Math.round((p - (o.disc || 0) + trs.length * 9.9) * 100) / 100;
+    o.quote = [['Diagnóstico', 0], ['Piezas y material', p - lab], ['Mano de obra', lab]].concat(trs, o.disc ? [['Cupón de reciclaje', -o.disc]] : [], [['Total con IVA', tot]]);
     o.pending = true; o.note = 'Tu presupuesto está listo. Revísalo y acéptalo para que empecemos la reparación.';
   }
   else if (o.cur === 6) o.note = (o.tout || /domicilio/.test(o.how || '')) ? 'Tu equipo está listo y saldrá en el próximo reparto a domicilio.' : 'Tu equipo está listo. Puedes pasar a recogerlo por la tienda.';
   else o.note = NOTE[o.cur];
+  if (o.cur === 7 && typeof o.total !== 'number' && o.lines) o.total = Math.round(o.lines.reduce((a, r) => a + r[1], 0) * 100) / 100;
   notify(o, code); saveOrder(code); track(code);
 };
+/* factura en PDF */
+const HW = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 556, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500], HBW = [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 556, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+const WIN = { 8364:128, 8218:130, 402:131, 8222:132, 8230:133, 8224:134, 8225:135, 710:136, 8240:137, 352:138, 8249:139, 338:140, 381:142, 8216:145, 8217:146, 8220:147, 8221:148, 8226:149, 8211:150, 8212:151, 732:152, 8482:153, 353:154, 8250:155, 339:156, 382:158, 376:159, 8722:45, 8239:32, 8201:32 };
+const winB = s => { const r = []; for (const ch of String(s)) { const c = ch.codePointAt(0); r.push((c >= 32 && c < 127) || (c >= 160 && c < 256) ? c : WIN[c] || 63); } return r; };
+const tw = (s, sz, b) => winB(s).reduce((a, c) => a + ((b ? HBW : HW)[c - 32] || 556), 0) * sz / 1000;
+const pstr = s => '(' + String.fromCharCode(...winB(s)).replace(/[\\()]/g, '\\$&') + ')';
+const money = n => { const v = Math.abs(n).toFixed(2); return (n < 0 ? '-' : '') + (LANG === 'en' ? v : v.replace('.', ',')) + ' €'; };
+const ndate = d => { const dd = String(d.getDate()).padStart(2, '0'), mm = String(d.getMonth() + 1).padStart(2, '0'); return LANG === 'eu' ? `${d.getFullYear()}/${mm}/${dd}` : `${dd}/${mm}/${d.getFullYear()}`; };
+const hasInv = o => o.cur >= 7 && !o.declined && typeof o.total === 'number' && o.total > 0;
+const invNo = code => 'FS-26-' + code.slice(-4);
+const delivDate = o => { const d = new Date(); d.setDate(d.getDate() + ((o.dates || [])[7] ?? 0)); return d; };
+const invLines = o => o.lines ? o.lines : (o.quote || []).slice(0, -1);
+const invoicePdf = (o, code) => {
+  const H = 841.89, W = 595.28, L = 50, Rt = 545;
+  let C = '';
+  const rgb = h => [1, 3, 5].map(i => (parseInt(h.substr(i, 2), 16) / 255).toFixed(3)).join(' ');
+  const rect = (x, y, w, h, col) => { C += `${rgb(col)} rg ${x} ${(H - y - h).toFixed(2)} ${w} ${h} re f\n`; };
+  const line = (x1, y, x2, col, w) => { C += `${rgb(col)} RG ${w || 0.6} w ${x1} ${(H - y).toFixed(2)} m ${x2} ${(H - y).toFixed(2)} l S\n`; };
+  const tx = (s, x, y, sz, o2) => { o2 = o2 || {}; const w = tw(s, sz, o2.b); const xx = o2.al === 'r' ? x - w : o2.al === 'c' ? x - w / 2 : x; C += `${rgb(o2.c || '#1f2937')} rg BT /${o2.b ? 'F2' : 'F1'} ${sz} Tf ${xx.toFixed(2)} ${(H - y).toFixed(2)} Td ${pstr(s)} Tj ET\n`; };
+  const wrap = (s, max, sz, b) => { const out = []; let cur = ''; String(s).split(' ').forEach(w => { const n = cur ? cur + ' ' + w : w; if (tw(n, sz, b) > max && cur) { out.push(cur); cur = w; } else cur = n; }); if (cur) out.push(cur); return out; };
+  const circ = (cx, cy, r) => { const k = 0.5523 * r; return `${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c h `; };
+  const logo = (x, y, size) => {
+    const s = size / 400, k = 0.5523 * 6;
+    C += `q ${s} 0 0 ${-s} ${x} ${H - y} cm\n${rgb('#0f1a3d')} rg ${circ(200, 200, 195)}f\n${rgb('#7dd3fc')} RG 10 w ${circ(200, 200, 190)}S\n`;
+    C += `q 2.1 0 0 2.1 200 200 cm 1 J 1 j 1 1 1 RG 4 w -26 -32 m 26 -32 l ${26 + k} -32 32 ${-26 - k} 32 -26 c 32 26 l 32 ${26 + k} ${26 + k} 32 26 32 c -26 32 l ${-26 - k} 32 -32 ${26 + k} -32 26 c -32 -26 l -32 ${-26 - k} ${-26 - k} -32 -26 -32 c h S\n`;
+    C += `${rgb('#7dd3fc')} RG 4 w `; [-13, 0, 13].forEach(v => { C += `-32 ${v} m -45 ${v} l 32 ${v} m 45 ${v} l ${v} -32 m ${v} -45 l ${v} 32 m ${v} 45 l `; }); C += 'S\n';
+    C += '1 1 1 RG -12 5 m -12 -6 l -12 -14 -9 -18 -3 -18 c 3 -18 l 9 -18 12 -14 12 -6 c 12 5 l S\n';
+    C += `${rgb('#0f1a3d')} rg ${rgb('#f9a8d4')} RG 3.2 w ${circ(12, 10, 5)}B\n${rgb('#f9a8d4')} rg ${circ(-12, 8, 4)}f\nQ Q\n`;
+  };
+  const dd = delivDate(o), war = new Date(dd); war.setMonth(war.getMonth() + 3);
+  const total = o.total, base = Math.round(total / 1.21 * 100) / 100, iva = Math.round((total - base) * 100) / 100;
+  const GR = '#6b7280', NV = '#0b1230';
+  // cabecera
+  rect(0, 0, W, 132, NV); rect(0, 132, W, 4, '#7dd3fc');
+  logo(L, 30, 74);
+  tx('Doctor CPU', 138, 62, 24, { b: 1, c: '#ffffff' });
+  tx(t('Mantenimiento de software y hardware'), 138, 82, 10.5, { c: '#7dd3fc' });
+  tx('Lehendakari Aguirre etorbidea 29 · 48014 Bilbao', 138, 99, 9, { c: '#c7d2fe' });
+  tx(t('FACTURA SIMPLIFICADA'), Rt, 58, 12, { b: 1, c: '#ffffff', al: 'r' });
+  tx(invNo(code), Rt, 80, 15, { b: 1, c: '#7dd3fc', al: 'r' });
+  tx(t('Fecha') + ': ' + ndate(dd), Rt, 99, 9.5, { c: '#c7d2fe', al: 'r' });
+  // emisor y cliente
+  let y = 176;
+  tx(t('EMITIDA POR'), L, y, 8.5, { b: 1, c: GR }); tx(t('CLIENTE'), 315, y, 8.5, { b: 1, c: GR });
+  tx('Doctor CPU', L, y + 18, 11, { b: 1 }); tx(o.name || t('Cliente'), 315, y + 18, 11, { b: 1 });
+  [t('NIF B00000000 (ejemplo)'), 'Lehendakari Aguirre etorbidea 29', '48014 Bilbao (Bizkaia)', '944 000 000 · hola@doctorcpu.eus'].forEach((s, i) => tx(s, L, y + 34 + i * 14, 9.5, { c: '#374151' }));
+  [o.email || o.mail || '', t('Pedido') + ' ' + code, t('Forma de pago') + ': ' + t(o.pay || '')].filter(Boolean).forEach((s, i) => tx(s, 315, y + 34 + i * 14, 9.5, { c: '#374151' }));
+  // reparación
+  y = 270; line(L, y, Rt, '#e5e7eb');
+  tx(t('REPARACIÓN'), L, y + 24, 8.5, { b: 1, c: GR });
+  tx(devOf(o), L, y + 42, 12, { b: 1 });
+  tx(issueOf(o) + ' · ' + t('Técnico') + ': ' + (o.tech || 'Renan'), L, y + 58, 9.5, { c: '#374151' });
+  // conceptos
+  y = 350; rect(L, y, Rt - L, 26, '#eef2f7');
+  tx(t('Concepto'), L + 12, y + 17, 9, { b: 1, c: '#374151' }); tx(t('Importe'), Rt - 12, y + 17, 9, { b: 1, c: '#374151', al: 'r' });
+  y += 26;
+  invLines(o).forEach(r => {
+    const ls = wrap(t(r[0]), 360, 10.5);
+    ls.forEach((l, i) => tx(l, L + 12, y + 18 + i * 13, 10.5));
+    tx(r[1] === 0 ? t('Gratis') : money(r[1]), Rt - 12, y + 18, 10.5, { al: 'r', c: r[1] < 0 ? '#047857' : '#1f2937' });
+    y += 14 + ls.length * 13; line(L, y, Rt, '#e5e7eb');
+  });
+  // totales
+  y += 22; const xl = 330;
+  tx(t('Base imponible'), xl, y, 10, { c: '#374151' }); tx(money(base), Rt - 12, y, 10, { al: 'r', c: '#374151' });
+  tx(t('IVA (21 %)'), xl, y + 18, 10, { c: '#374151' }); tx(money(iva), Rt - 12, y + 18, 10, { al: 'r', c: '#374151' });
+  rect(xl - 12, y + 30, Rt - xl + 12, 36, NV);
+  tx(t('TOTAL'), xl, y + 53, 11, { b: 1, c: '#ffffff' }); tx(money(total), Rt - 12, y + 54, 15, { b: 1, c: '#7dd3fc', al: 'r' });
+  // sello pagada
+  const st = t('PAGADA'), sw = tw(st, 13, 1) + 28;
+  C += `${rgb('#047857')} RG 1.6 w ${L} ${(H - y - 58).toFixed(2)} ${sw.toFixed(2)} 32 re S\n`;
+  tx(st, L + 14, y + 47, 13, { b: 1, c: '#047857' });
+  tx(ndate(dd), L, y + 76, 9, { c: GR });
+  // garantía
+  y += 104; const gl = wrap(f('invWarr', ndate(war)), Rt - L - 28, 9.5);
+  rect(L, y, Rt - L, 34 + gl.length * 13, '#e0f2fe'); rect(L, y, 3, 34 + gl.length * 13, '#0284c7');
+  tx(t('Garantía de 3 meses'), L + 16, y + 20, 10.5, { b: 1, c: NV });
+  gl.forEach((l, i) => tx(l, L + 16, y + 36 + i * 13, 9.5, { c: '#1e3a5f' }));
+  y += 34 + gl.length * 13 + 30;
+  tx(t('Gracias por confiar en Doctor CPU.'), L, y, 11, { b: 1, c: NV });
+  // pie
+  line(L, 784, Rt, '#e5e7eb');
+  tx('Doctor CPU · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · 944 000 000 · hola@doctorcpu.eus', W / 2, 800, 8, { c: GR, al: 'c' });
+  tx(t('Documento de demostración generado por la web de Doctor CPU. Sin validez fiscal.'), W / 2, 813, 8, { c: GR, al: 'c' });
+  // montar el PDF
+  const ttl = pstr(t('Factura') + ' ' + invNo(code) + ' · Doctor CPU');
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    `<< /Length ${C.length} >>\nstream\n${C}endstream`, `<< /Title ${ttl} /Author (Doctor CPU) /Creator (doctorcpu.eus) >>`];
+  let pdf = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const off = [];
+  objs.forEach((ob, i) => { off.push(pdf.length); pdf += `${i + 1} 0 obj\n${ob}\nendobj\n`; });
+  const xr = pdf.length;
+  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
+  return Uint8Array.from(pdf, ch => ch.charCodeAt(0));
+};
+const invName = code => t('Factura') + '-' + invNo(code) + '.pdf';
+const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch (e) { return false; } })();
+const invHtml = (o, code) => `<div class="inv"><div class="invh"><span class="invi">${ic('i-doc')}</span><span><b>${esc(f('invT', invNo(code)))}</b><small>${esc(money(o.total) + ' · ' + ndate(delivDate(o)) + ' · ' + t('PAGADA').toLowerCase())}</small></span></div>
+  <div class="invb"><button class="btn pri sm" type="button" data-inv="pdf">${ic('i-doc')}${esc(t('Descargar PDF'))}</button><button class="btn sec sm" type="button" data-inv="mail" aria-expanded="false">${ic('i-mail')}${esc(t('Enviar por email'))}</button>${canShareFiles ? `<button class="btn sec sm" type="button" data-inv="share">${esc(t('Compartir'))}</button>` : ''}</div>
+  <form class="invm" id="invm" novalidate hidden><label for="inv-mail">${esc(t('¿A qué correo te la enviamos?'))}<input type="email" id="inv-mail" autocomplete="email" inputmode="email" placeholder="${esc(t('tu@correo.com'))}" value="${esc(o.email || '')}"></label><button class="btn pri sm" type="submit">${esc(t('Enviar factura'))}</button><p class="fe" id="inv-err"></p></form>
+  <p class="note" style="margin:0">${esc(t('Web de demostración: el envío por email es simulado.'))}</p></div>`;
+const bindInv = (o, code) => {
+  const file = () => new File([invoicePdf(o, code)], invName(code), { type: 'application/pdf' });
+  out.querySelector('[data-inv=pdf]').addEventListener('click', () => {
+    const u = URL.createObjectURL(file()); const a = document.createElement('a'); a.href = u; a.download = invName(code); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    toast(t('Factura descargada'));
+  });
+  const sh = out.querySelector('[data-inv=share]');
+  if (sh) sh.addEventListener('click', () => { navigator.share({ files: [file()], title: f('invT', invNo(code)) }).catch(() => {}); });
+  const mb = out.querySelector('[data-inv=mail]'), fm = out.querySelector('#invm'), inp = fm.querySelector('input'), er = fm.querySelector('#inv-err');
+  mb.addEventListener('click', () => { fm.hidden = !fm.hidden; mb.setAttribute('aria-expanded', String(!fm.hidden)); if (!fm.hidden) inp.focus(); });
+  inp.addEventListener('input', () => { er.textContent = ''; inp.removeAttribute('aria-invalid'); });
+  fm.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = inp.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { er.textContent = t('Revisa el correo electrónico.'); inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+    o.email = em; o.mail = maskMail(em); (o.log = o.log || []).push({ ch: 'mail', ts: Date.now(), st: o.cur, k: 'Te hemos enviado la factura en PDF' });
+    saveOrder(code); track(code);
+    popup('mail', o, code, '', f('invT', invNo(code)), f('invMail', devOf(o)));
+    toast(f('invSent', maskMail(em)));
+  });
+};
+
 const out = $('#t-out');
 let curCode = null;
 const track = raw => {
@@ -1408,7 +1555,7 @@ const track = raw => {
   out.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>${esc(devOf(o))}</h3><span class="chip">${esc(code)}</span></div>
     <p style="color:var(--mut);margin-top:4px">${esc(issueOf(o))}</p>
     <ol class="tl">${li}</ol>
-    <div class="msg">${esc(noteOf(o))}</div>${q}
+    <div class="msg">${esc(noteOf(o))}</div>${q}${hasInv(o) ? invHtml(o, code) : ''}
     ${o.photos && o.photos.length ? `<div class="alerts" style="border:0;margin:0;padding-top:14px"><h4>${esc(t('Fotos que nos enviaste'))}</h4><div class="thumbs">${o.photos.map((src, i) => `<div class="th"><img src="${src}" alt="${esc(t('Foto del equipo'))} ${i + 1}" data-big="1"></div>`).join('')}</div><p class="note" style="margin:0">${esc(t('El técnico las revisa antes del diagnóstico.'))}</p></div>` : ''}
     <div class="meta"><div>${esc(t('Técnico'))}<b>${esc(o.tech || t('Asignando…'))}</b></div><div>${esc(t('Transporte'))}<b>${esc(howOf(o))}</b></div><div>${esc(t('Forma de pago'))}<b>${esc(t(o.pay))}</b></div><div>${esc(t('Importe'))}<b>${esc(totalOf(o))}</b></div>${o.coupon ? `<div>${esc(t('Descuento'))}<b>${esc(o.coupon)} · −10 €</b></div>` : ''}</div>
     <div class="alerts"><h4>${esc(t('Avisos de esta reparación'))}</h4><p style="color:var(--mut);font-size:14.5px">${esc(t('Te avisamos en cuanto cambie el estado de tu equipo.'))}</p>
@@ -1417,6 +1564,7 @@ const track = raw => {
     ${o.cur < 7 && !o.pending ? `<div><button class="btn sec sm" type="button" data-act="next">${esc(t('Demo: avanzar al siguiente estado'))}</button></div>` : ''}
     <p class="note" style="margin:0">${esc(t('Botón de demostración: simula que el técnico actualiza la reparación. No se envía ningún SMS ni correo real.'))}</p></div>`;
   out.querySelectorAll('[data-big]').forEach(im => im.addEventListener('click', () => openLb(im.src)));
+  if (hasInv(o)) bindInv(o, code);
   out.querySelectorAll('[data-al]').forEach(c => c.addEventListener('change', () => { o.alerts = Object.assign({}, o.alerts, { [c.dataset.al]: c.checked }); saveOrder(code); toast(t('Avisos actualizados')); }));
   out.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.act;
@@ -1428,7 +1576,7 @@ const track = raw => {
     notify(o, code); saveOrder(code); track(code);
   }));
 };
-$('#demo').innerHTML = ['DC-26-1042','DC-26-1043','DC-26-1044'].map(c => `<button type="button">${c}</button>`).join('');
+$('#demo').innerHTML = ['DC-26-1042','DC-26-1043','DC-26-1044','DC-26-1045'].map(c => `<button type="button">${c}</button>`).join('');
 $('#demo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) track(b.textContent); });
 $('#tf').addEventListener('submit', e => { e.preventDefault(); if (!$('#t-code').value.trim()) { $('#t-err').textContent = t('Escribe tu código de seguimiento.'); return; } track($('#t-code').value); });
 $('#quick').addEventListener('submit', e => { e.preventDefault(); track($('#q-code').value || 'DC-26-1042'); go('seguimiento'); });
