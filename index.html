@@ -106,7 +106,7 @@ button{font-family:inherit}
 .card p{color:var(--mut);font-size:15.5px}
 .ico{width:50px;height:50px;border-radius:14px;background:var(--deep);border:1px solid var(--line);display:grid;place-items:center;color:var(--cy)}
 .ico .ic{width:26px;height:26px}
-.card .chip{justify-self:start}
+.card .chip,.res .chip{justify-self:start}
 @media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
 .brands{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:34px;color:var(--mut);font:600 17px "Space Grotesk",sans-serif}
@@ -328,7 +328,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 .invm{display:grid;gap:10px}
 .invm[hidden]{display:none}
 .invm .btn{justify-self:start}
-@media(max-width:600px){.invb .btn{flex:1 1 100%;justify-content:center}.invm .btn{justify-self:stretch}}
+@media(max-width:600px){#bk-ok .cta .btn{flex:1 1 100%}.invb .btn{flex:1 1 100%;justify-content:center}.invm .btn{justify-self:stretch}}
 @media(max-width:600px){.coupon{grid-template-columns:auto minmax(0,1fr);row-gap:4px}.coupon .amt{grid-row:span 2}.coupon .st{grid-column:2}}
 .tabbar,.instb{display:none}
 .mas{display:grid;gap:18px;max-width:640px}
@@ -433,6 +433,118 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .totop{position:fixed;right:16px;bottom:16px;z-index:44;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.show{opacity:1;pointer-events:auto}
 .where i.closed{background:#fcd34d}
+
+/* ===== Propuesta visual v2 ===== */
+:root{--grad:linear-gradient(120deg,#7dd3fc 0%,#a5b4fc 55%,#f9a8d4 100%);--glass:rgba(19,30,77,.62)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(640px 460px at 80% 38%,rgba(56,189,248,.30),transparent 65%),radial-gradient(520px 380px at 98% 90%,rgba(249,168,212,.16),transparent 70%),radial-gradient(620px 420px at -5% 105%,rgba(99,102,241,.22),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 62% 40%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 75% 65% at 62% 40%,#000 25%,transparent 78%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scene{filter:drop-shadow(0 30px 70px rgba(56,189,248,.28));animation:v2float 7s ease-in-out infinite}
+@keyframes v2float{50%{transform:translateY(-12px)}}
+.where{background:rgba(255,255,255,.03);backdrop-filter:blur(8px)}
+.where i{box-shadow:0 0 0 4px rgba(74,222,128,.18),0 0 12px #4ade80}
+.qt{background:var(--glass);backdrop-filter:blur(16px);border-color:rgba(125,211,252,.2);box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
+.pri{background:linear-gradient(135deg,#8fdcfd,#38bdf8);box-shadow:0 10px 26px -10px rgba(56,189,248,.75)}
+.pri:hover{background:linear-gradient(135deg,#b4e8fe,#7dd3fc);box-shadow:0 14px 32px -10px rgba(56,189,248,.9)}
+.sec{background:rgba(255,255,255,.03)}
+.sec:hover{background:rgba(125,211,252,.08)}
+.nav{background:rgba(11,18,48,.72)}
+.facts{background:transparent;border:0;gap:14px;max-width:1240px;margin:-40px auto 0;padding:0 max(5vw,16px);position:relative;z-index:2;box-sizing:content-box}
+.facts div,.facts div:first-child{border:1px solid rgba(125,211,252,.16);border-radius:18px;background:var(--glass);backdrop-filter:blur(16px);padding:18px;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.facts svg{width:44px;height:44px;padding:10px;border-radius:12px;background:linear-gradient(135deg,rgba(125,211,252,.22),rgba(165,180,252,.14));margin:0}
+@media(max-width:900px){.facts div:nth-child(n+3),.facts div:nth-child(3){border:1px solid rgba(125,211,252,.16)}}
+@media(max-width:480px){.facts{margin-top:-24px;gap:10px}.facts div{border:1px solid rgba(125,211,252,.16)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12.5px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cy)}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--grad)}
+.head h2{max-width:22ch}
+.card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(26,40,100,.85),rgba(17,27,72,.9));transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad);opacity:0;transition:opacity .3s}
+.card::after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.16),transparent 70%);pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:rgba(125,211,252,.45);box-shadow:0 28px 60px -28px rgba(56,189,248,.55)}
+.card:hover::before{opacity:1}
+.ico{background:linear-gradient(135deg,rgba(125,211,252,.24),rgba(249,168,212,.16));border-color:rgba(125,211,252,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.brands b{font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:rgba(255,255,255,.02);font-size:15px;transition:color .2s,border-color .2s}
+.brands b:hover{color:var(--ink);border-color:var(--cy)}
+.brands{gap:10px}
+#reciclar{background:radial-gradient(560px 420px at 88% 45%,rgba(74,222,128,.12),transparent 70%),radial-gradient(500px 380px at 0% 0%,rgba(125,211,252,.08),transparent 70%),var(--bg2)}
+#reciclar .chip{color:#86efac;border-color:rgba(74,222,128,.45)}
+.rsteps b{border:0;background:linear-gradient(135deg,rgba(74,222,128,.3),rgba(125,211,252,.25));color:#d1fae5;box-shadow:0 10px 24px -12px rgba(74,222,128,.7)}
+.rform{background:var(--glass);backdrop-filter:blur(16px);border-color:rgba(74,222,128,.22)}
+.steps::before{background:var(--grad);height:3px;border-radius:3px}
+.node{background:linear-gradient(135deg,#17306f,#101a46);border:1px solid rgba(125,211,252,.55);box-shadow:0 0 0 6px rgba(125,211,252,.07),0 12px 28px -10px rgba(56,189,248,.7)}
+@media(max-width:900px){.steps::before{width:3px;background:linear-gradient(180deg,#7dd3fc,#a5b4fc,#f9a8d4)}}
+.rev{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(26,40,100,.8),rgba(17,27,72,.9));transition:transform .3s,box-shadow .3s,border-color .3s}
+.rev::after{content:"\201C";position:absolute;top:-6px;right:14px;font:700 96px/1 "Space Grotesk",serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.25}
+.rev:hover{transform:translateY(-4px);border-color:rgba(252,211,77,.4);box-shadow:0 24px 50px -28px rgba(252,211,77,.45)}
+.stars{filter:drop-shadow(0 0 6px rgba(252,211,77,.45))}
+.ctab{position:relative;overflow:hidden;background:radial-gradient(500px 300px at 100% 0%,rgba(249,168,212,.35),transparent 70%),radial-gradient(500px 300px at 0% 100%,rgba(56,189,248,.35),transparent 70%),linear-gradient(120deg,#1e3a8a,#312e81);border-color:rgba(165,180,252,.35);box-shadow:0 30px 80px -30px rgba(99,102,241,.7)}
+.ctab::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:18px 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+.ctab>*{position:relative}
+.ctab .sec{border-color:rgba(255,255,255,.35)}
+.panel{box-shadow:0 24px 60px -32px rgba(0,0,0,.8)}
+footer{position:relative;border-top-color:transparent}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#7dd3fc 30%,#f9a8d4 70%,transparent)}
+#tabbar{background:rgba(8,16,41,.82)!important;backdrop-filter:blur(18px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scene{animation:none}.card,.rev{transition:none}}
+
+/* ===== v3: más impacto ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+::selection{background:rgba(249,168,212,.35);color:#fff}
+html{scrollbar-color:#2c3d85 #081029}
+.aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(60px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:46vw;height:46vw;max-width:620px;max-height:620px;left:48%;top:5%;background:radial-gradient(circle,rgba(56,189,248,.55),transparent 65%);animation:orb1 16s ease-in-out infinite}
+.aurora i:nth-child(2){width:34vw;height:34vw;max-width:460px;max-height:460px;left:70%;top:45%;background:radial-gradient(circle,rgba(249,168,212,.45),transparent 65%);animation:orb2 19s ease-in-out infinite}
+.aurora i:nth-child(3){width:40vw;height:40vw;max-width:540px;max-height:540px;left:-5%;top:55%;background:radial-gradient(circle,rgba(129,140,248,.45),transparent 65%);animation:orb3 22s ease-in-out infinite}
+@keyframes orb1{50%{transform:translate(-12%,14%) scale(1.15)}}
+@keyframes orb2{50%{transform:translate(-22%,-18%) scale(.9)}}
+@keyframes orb3{50%{transform:translate(18%,-12%) scale(1.1)}}
+.hero{--mx:70%;--my:40%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(125,211,252,.12),transparent 60%)}
+.hero .wrap>div>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>div>*:nth-child(2){animation-delay:.08s}.hero .wrap>div>*:nth-child(3){animation-delay:.16s}.hero .wrap>div>*:nth-child(4){animation-delay:.26s}.hero .wrap>div>*:nth-child(5){animation-delay:.36s}.hero .wrap>div>*:nth-child(6){animation-delay:.46s}
+.hero .scene{animation:rise 1.1s .2s cubic-bezier(.2,.7,.2,1) both,v2float 7s 1.3s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.flow{stroke:#7dd3fc;stroke-width:2.5;fill:none;stroke-dasharray:10 60;stroke-linecap:round;animation:flow 3.5s linear infinite;filter:drop-shadow(0 0 4px #7dd3fc)}
+@keyframes flow{to{stroke-dashoffset:-140}}
+.hero h1 span{background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero .pri,.ctab .pri{position:relative;overflow:hidden}
+.hero .pri::after,.ctab .pri::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}85%,100%{left:130%}}
+.nav{transition:background .3s,box-shadow .3s}
+.nav.scr{background:rgba(8,16,41,.85);box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+.links a[aria-current=page]{background:rgba(125,211,252,.1);box-shadow:inset 0 -2px 0 #7dd3fc,0 6px 16px -8px rgba(125,211,252,.7)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1240px;margin:0 auto}
+.nums div{position:relative;text-align:center;padding:26px 14px;border-radius:20px;border:1px solid rgba(125,211,252,.14);background:linear-gradient(180deg,rgba(26,40,100,.55),rgba(17,27,72,.25))}
+.nums b{display:block;font:700 clamp(38px,4.6vw,58px)/1 "Space Grotesk",sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+.nums span{display:block;color:var(--mut);font-size:14.5px;margin-top:8px}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nums div{padding:18px 10px}}
+.band.numsb{padding-top:0;padding-bottom:clamp(44px,6vw,80px)}
+.card{--mx:50%;--my:0%}
+.card .spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(125,211,252,.14),transparent 60%)}
+.card:hover .spot{opacity:1}
+.card>*:not(.spot){position:relative}
+.marq{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq .trk2{display:flex;gap:12px;width:max-content;animation:marq 32s linear infinite}
+.marq:hover .trk2{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.rform,.res{position:relative;isolation:isolate}
+.rform::before,.res::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,#7dd3fc 70%,#f9a8d4 82%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none;z-index:-1}
+.rform::before{background:conic-gradient(from var(--ang),transparent 0 55%,#4ade80 70%,#7dd3fc 82%,transparent 95%)}
+@keyframes spin{to{--ang:360deg}}
+.ctab .wm{position:absolute;right:-120px;top:50%;width:300px;height:300px;transform:translateY(-50%);opacity:.09;animation:rot 40s linear infinite;pointer-events:none}
+@keyframes rot{to{transform:translateY(-50%) rotate(360deg)}}
+.band+.band:not(.alt){position:relative}
+.alt{position:relative}
+.alt::before{content:"";position:absolute;left:10%;right:10%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.6),rgba(249,168,212,.6),transparent)}
+.tabbar a[aria-current=page]{position:relative}
+.tabbar a[aria-current=page]::before{content:"";position:absolute;top:4px;left:50%;width:44px;height:30px;transform:translateX(-50%);border-radius:12px;background:rgba(125,211,252,.14);box-shadow:0 0 18px rgba(125,211,252,.35);z-index:-1}
+.tl li.n i{box-shadow:0 0 0 6px rgba(249,168,212,.15),0 0 16px rgba(249,168,212,.6)}
+@media(prefers-reduced-motion:reduce){.aurora i,.flow,.hero h1 span,.hero .pri::after,.ctab .pri::after,.marq .trk2,.rform::before,.res::before,.ctab .wm,.hero .wrap>div>*,.hero .scene{animation:none!important}}
 </style>
 </head>
 <body>
@@ -565,7 +677,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="servicios" data-page="inicio">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Servicios</span>
       <h2>Todo para tus equipos, en un solo sitio</h2>
       <p class="lead">Desde comprar un componente hasta reciclar un ordenador viejo. Para particulares, personas mayores y pequeñas empresas de Bilbao.</p>
     </div>
@@ -581,6 +693,12 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 
+<section class="band numsb" data-page="inicio"><div class="nums">
+  <div><b data-n="3">3</b><span>meses de garantía en cada reparación</span></div>
+  <div><b data-n="0" data-suf=" €">0 €</b><span>por el diagnóstico, siempre</span></div>
+  <div><b data-n="10" data-suf=" €">10 €</b><span>de regalo por reciclar tu equipo</span></div>
+  <div><b data-n="3">3</b><span>idiomas: castellano, euskera e inglés</span></div>
+</div></section>
 <section class="band alt" id="reciclar" data-page="inicio">
   <div class="wrap split">
     <div>
@@ -610,7 +728,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="como" data-page="inicio">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Cómo funciona</span>
       <h2>Así cuidamos de tu equipo</h2>
       <p class="lead">Sin moverte de casa si no quieres, y sabiendo en todo momento en qué punto está.</p>
     </div>
@@ -626,7 +744,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="presupuesto" data-page="reparaciones">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Presupuesto</span>
       <h2>Calcula tu presupuesto en 20 segundos</h2>
       <p class="lead">Elige tu equipo y la avería. El precio final te lo confirmamos tras el diagnóstico gratuito, y nunca reparamos sin tu permiso.</p>
     </div>
@@ -661,7 +779,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band alt" id="reserva" data-page="reparaciones">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Reserva</span>
       <h2>Pide tu reparación o la recogida</h2>
       <p class="lead">Tres pasos. Al terminar te damos un código para seguir tu equipo en tiempo real.</p>
     </div>
@@ -753,7 +871,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
           <span>Solicitud registrada. Tu código de seguimiento es:</span>
           <span class="code" id="bk-code"></span>
           <p id="bk-txt" style="color:var(--mut)"></p>
-          <div class="cta" style="margin:0"><button class="btn pri" type="button" id="bk-track">Ver mi seguimiento</button><button class="btn sec" type="button" id="bk-new">Nueva solicitud</button></div>
+          <div class="cta" style="margin:0"><button class="btn pri" type="button" id="bk-track">Ver mi seguimiento</button><button class="btn sec" type="button" id="bk-pdf"><svg class="ic"><use href="#i-doc"/></svg>Descargar justificante (PDF)</button><button class="btn sec" type="button" id="bk-new">Nueva solicitud</button></div>
           <p class="note" style="margin:0">Web de demostración: la solicitud se guarda solo en este navegador y no se envía a nadie.</p>
         </div>
       </form>
@@ -779,7 +897,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="seguimiento" data-page="seguimiento">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Seguimiento</span>
       <h2>Sigue tu reparación paso a paso</h2>
       <p class="lead">Introduce tu código y verás dónde está tu equipo, el presupuesto para aceptarlo y cuándo te lo entregamos.</p>
     </div>
@@ -801,7 +919,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band alt" id="tienda" data-page="tienda">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Tienda</span>
       <h2>Tienda: componentes, accesorios y segunda mano</h2>
       <p class="lead">Resérvalo aquí y recógelo en tienda o te lo llevamos. Los equipos de segunda mano salen revisados, con borrado seguro y 1 año de garantía.</p>
     </div>
@@ -815,7 +933,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="pago" data-page="reparaciones">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Pagos</span>
       <h2>Paga como prefieras, cuando esté arreglado</h2>
       <p class="lead">El diagnóstico es gratis y no cobramos nada por adelantado. Todas las facturas cumplen TicketBAI.</p>
     </div>
@@ -857,7 +975,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="resenas" data-page="inicio">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Opiniones</span>
       <h2>Lo que dicen nuestros clientes</h2>
       <p class="lead">Reseñas de ejemplo: aquí irán las opiniones reales de Google.</p>
     </div>
@@ -871,7 +989,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band alt" id="equipo" data-page="nosotros">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Nuestro equipo</span>
       <h2>El equipo</h2>
       <p class="lead">Cuatro socios formados en sistemas y desarrollo, cada uno al frente de un área.</p>
     </div>
@@ -887,7 +1005,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 <section class="band" id="contacto" data-page="contacto">
   <div class="wrap">
-    <div class="head">
+    <div class="head"><span class="eyebrow">Contacto</span>
       <h2>Ven a vernos a Deusto</h2>
       <p class="lead">Estamos en la avenida Lehendakari Aguirre, a pocos minutos del metro. Escríbenos y te respondemos en el día.</p>
     </div>
@@ -953,7 +1071,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </section>
 <section class="band alt" id="faq" data-page="contacto">
   <div class="wrap">
-    <div class="head"><h2>Preguntas frecuentes</h2></div>
+    <div class="head"><span class="eyebrow">Ayuda</span><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
       <details open><summary>¿Cuánto cuesta el diagnóstico?</summary><p>Nada. Revisamos el equipo gratis y te enviamos un presupuesto cerrado. Si no lo aceptas, te lo devolvemos sin coste (solo el transporte si pediste recogida).</p></details>
       <details><summary>¿Hasta dónde hacéis recogidas a domicilio?</summary><p>Con nuestra furgoneta cubrimos Bilbao y alrededores. Para el resto de Bizkaia y fuera de ella enviamos un mensajero. Cada trayecto cuesta 9,90 €.</p></details>
@@ -1260,7 +1378,7 @@ $('#bk').addEventListener('submit', e => {
   const code = 'DC-26-' + (2000 + Math.floor(Math.random() * 7000));
   const tin = val('in') === 'casa', tout = val('out') === 'casa';
   const alerts = { sms: $('#b-a1').checked, mail: $('#b-a2').checked };
-  const o = { dev: bDev.value, model: $('#b-model').value.trim(), pk: bProb.value, cur: 0, tin, tout, pay: val('pay'), pick: tin ? { d: dateIn.value, s: $('#b-slot').value } : null, appt: tin ? null : appt, note: 'Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.', dates: [0], alerts, sms: maskTel($('#b-tel').value), name: $('#b-name').value.trim(), email: $('#b-mail').value.trim(), mail: maskMail($('#b-mail').value.trim()), log: ['sms','mail'].filter(c => alerts[c]).map(c => ({ ch: c, ts: Date.now(), st: 0, k: STEPS[0] })), photos: photos.slice() };
+  const o = { dev: bDev.value, model: $('#b-model').value.trim(), pk: bProb.value, cur: 0, tin, tout, pay: val('pay'), pick: tin ? { d: dateIn.value, s: $('#b-slot').value } : null, appt: tin ? null : appt, note: 'Te esperamos en la tienda de Lehendakari Aguirre 29 con tu equipo y este código.', dates: [0], alerts, sms: maskTel($('#b-tel').value), name: $('#b-name').value.trim(), email: $('#b-mail').value.trim(), created: Date.now(), addr: tin ? $('#b-addr').value.trim() + ', ' + $('#b-cp').value.trim() + ' Bizkaia' : null, mail: maskMail($('#b-mail').value.trim()), log: ['sms','mail'].filter(c => alerts[c]).map(c => ({ ch: c, ts: Date.now(), st: 0, k: STEPS[0] })), photos: photos.slice() };
   if (discSel) {
     const c = coupons(); let code = discSel.slice(2);
     if (discSel === 'new') { code = newCode(); c.push({ code, dev: 'visita', how: 'visita', ts: Date.now(), used: null }); }
@@ -1275,6 +1393,7 @@ $('#bk').addEventListener('submit', e => {
   $('#bk-ok').classList.add('show');
   drawMine();
 });
+$('#bk-pdf').addEventListener('click', () => { const o = ORD[lastCode]; if (o) saveFile(receiptPdf(o, lastCode), recName(lastCode), t('Justificante descargado')); });
 $('#bk-track').addEventListener('click', () => { if (lastCode) { track(lastCode); go('seguimiento'); } });
 $('#bk-new').addEventListener('click', () => {
   $('#bk').reset(); dateIn.value = dateIn.min; fillDevs(); bDev.value = 'portatil'; fillProbs(bProb, 'portatil');
@@ -1420,11 +1539,13 @@ const hasInv = o => o.cur >= 7 && !o.declined && typeof o.total === 'number' && 
 const invNo = code => 'FS-26-' + code.slice(-4);
 const delivDate = o => { const d = new Date(); d.setDate(d.getDate() + ((o.dates || [])[7] ?? 0)); return d; };
 const invLines = o => o.lines ? o.lines : (o.quote || []).slice(0, -1);
-const invoicePdf = (o, code) => {
-  const H = 841.89, W = 595.28, L = 50, Rt = 545;
+/* plantilla común de los PDF (factura y justificante) */
+const makePdf = (title, draw) => {
+  const H = 841.89, W = 595.28, L = 50, Rt = 545, GR = '#6b7280', NV = '#0b1230';
   let C = '';
   const rgb = h => [1, 3, 5].map(i => (parseInt(h.substr(i, 2), 16) / 255).toFixed(3)).join(' ');
   const rect = (x, y, w, h, col) => { C += `${rgb(col)} rg ${x} ${(H - y - h).toFixed(2)} ${w} ${h} re f\n`; };
+  const box = (x, y, w, h, col, lw) => { C += `${rgb(col)} RG ${lw || 1} w ${x} ${(H - y - h).toFixed(2)} ${w.toFixed(2)} ${h} re S\n`; };
   const line = (x1, y, x2, col, w) => { C += `${rgb(col)} RG ${w || 0.6} w ${x1} ${(H - y).toFixed(2)} m ${x2} ${(H - y).toFixed(2)} l S\n`; };
   const tx = (s, x, y, sz, o2) => { o2 = o2 || {}; const w = tw(s, sz, o2.b); const xx = o2.al === 'r' ? x - w : o2.al === 'c' ? x - w / 2 : x; C += `${rgb(o2.c || '#1f2937')} rg BT /${o2.b ? 'F2' : 'F1'} ${sz} Tf ${xx.toFixed(2)} ${(H - y).toFixed(2)} Td ${pstr(s)} Tj ET\n`; };
   const wrap = (s, max, sz, b) => { const out = []; let cur = ''; String(s).split(' ').forEach(w => { const n = cur ? cur + ' ' + w : w; if (tw(n, sz, b) > max && cur) { out.push(cur); cur = w; } else cur = n; }); if (cur) out.push(cur); return out; };
@@ -1437,30 +1558,49 @@ const invoicePdf = (o, code) => {
     C += '1 1 1 RG -12 5 m -12 -6 l -12 -14 -9 -18 -3 -18 c 3 -18 l 9 -18 12 -14 12 -6 c 12 5 l S\n';
     C += `${rgb('#0f1a3d')} rg ${rgb('#f9a8d4')} RG 3.2 w ${circ(12, 10, 5)}B\n${rgb('#f9a8d4')} rg ${circ(-12, 8, 4)}f\nQ Q\n`;
   };
+  const head = (kind, no, date) => {
+    rect(0, 0, W, 132, NV); rect(0, 132, W, 4, '#7dd3fc');
+    logo(L, 30, 74);
+    tx('Doctor CPU', 138, 62, 24, { b: 1, c: '#ffffff' });
+    tx(t('Mantenimiento de software y hardware'), 138, 82, 10.5, { c: '#7dd3fc' });
+    tx('Lehendakari Aguirre etorbidea 29 · 48014 Bilbao', 138, 99, 9, { c: '#c7d2fe' });
+    tx(kind, Rt, 58, 12, { b: 1, c: '#ffffff', al: 'r' });
+    tx(no, Rt, 80, 15, { b: 1, c: '#7dd3fc', al: 'r' });
+    tx(t('Fecha') + ': ' + date, Rt, 99, 9.5, { c: '#c7d2fe', al: 'r' });
+  };
+  const parties = (y, name, lines) => {
+    tx(t('EMITIDA POR'), L, y, 8.5, { b: 1, c: GR }); tx(t('CLIENTE'), 315, y, 8.5, { b: 1, c: GR });
+    tx('Doctor CPU', L, y + 18, 11, { b: 1 }); tx(name || t('Cliente'), 315, y + 18, 11, { b: 1 });
+    [t('NIF B00000000 (ejemplo)'), 'Lehendakari Aguirre etorbidea 29', '48014 Bilbao (Bizkaia)', '944 000 000 · hola@doctorcpu.eus'].forEach((x, i) => tx(x, L, y + 34 + i * 14, 9.5, { c: '#374151' }));
+    lines.filter(Boolean).forEach((x, i) => tx(x, 315, y + 34 + i * 14, 9.5, { c: '#374151' }));
+  };
+  const foot = note => {
+    line(L, 784, Rt, '#e5e7eb');
+    tx('Doctor CPU · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · 944 000 000 · hola@doctorcpu.eus', W / 2, 800, 8, { c: GR, al: 'c' });
+    tx(note, W / 2, 813, 8, { c: GR, al: 'c' });
+  };
+  draw({ H, W, L, Rt, GR, NV, rect, box, line, tx, wrap, head, parties, foot });
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    `<< /Length ${C.length} >>\nstream\n${C}endstream`, `<< /Title ${pstr(title)} /Author (Doctor CPU) /Creator (doctorcpu.eus) >>`];
+  let pdf = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const off = [];
+  objs.forEach((ob, i) => { off.push(pdf.length); pdf += `${i + 1} 0 obj\n${ob}\nendobj\n`; });
+  const xr = pdf.length;
+  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
+  return Uint8Array.from(pdf, ch => ch.charCodeAt(0));
+};
+const invoicePdf = (o, code) => makePdf(t('Factura') + ' ' + invNo(code) + ' · Doctor CPU', P => {
+  const { L, Rt, GR, NV, rect, box, line, tx, wrap } = P;
   const dd = delivDate(o), war = new Date(dd); war.setMonth(war.getMonth() + 3);
   const total = o.total, base = Math.round(total / 1.21 * 100) / 100, iva = Math.round((total - base) * 100) / 100;
-  const GR = '#6b7280', NV = '#0b1230';
-  // cabecera
-  rect(0, 0, W, 132, NV); rect(0, 132, W, 4, '#7dd3fc');
-  logo(L, 30, 74);
-  tx('Doctor CPU', 138, 62, 24, { b: 1, c: '#ffffff' });
-  tx(t('Mantenimiento de software y hardware'), 138, 82, 10.5, { c: '#7dd3fc' });
-  tx('Lehendakari Aguirre etorbidea 29 · 48014 Bilbao', 138, 99, 9, { c: '#c7d2fe' });
-  tx(t('FACTURA SIMPLIFICADA'), Rt, 58, 12, { b: 1, c: '#ffffff', al: 'r' });
-  tx(invNo(code), Rt, 80, 15, { b: 1, c: '#7dd3fc', al: 'r' });
-  tx(t('Fecha') + ': ' + ndate(dd), Rt, 99, 9.5, { c: '#c7d2fe', al: 'r' });
-  // emisor y cliente
-  let y = 176;
-  tx(t('EMITIDA POR'), L, y, 8.5, { b: 1, c: GR }); tx(t('CLIENTE'), 315, y, 8.5, { b: 1, c: GR });
-  tx('Doctor CPU', L, y + 18, 11, { b: 1 }); tx(o.name || t('Cliente'), 315, y + 18, 11, { b: 1 });
-  [t('NIF B00000000 (ejemplo)'), 'Lehendakari Aguirre etorbidea 29', '48014 Bilbao (Bizkaia)', '944 000 000 · hola@doctorcpu.eus'].forEach((s, i) => tx(s, L, y + 34 + i * 14, 9.5, { c: '#374151' }));
-  [o.email || o.mail || '', t('Pedido') + ' ' + code, t('Forma de pago') + ': ' + t(o.pay || '')].filter(Boolean).forEach((s, i) => tx(s, 315, y + 34 + i * 14, 9.5, { c: '#374151' }));
-  // reparación
-  y = 270; line(L, y, Rt, '#e5e7eb');
+  P.head(t('FACTURA SIMPLIFICADA'), invNo(code), ndate(dd));
+  P.parties(176, o.name, [o.email || o.mail || '', t('Pedido') + ' ' + code, t('Forma de pago') + ': ' + t(o.pay || '')]);
+  let y = 270; line(L, y, Rt, '#e5e7eb');
   tx(t('REPARACIÓN'), L, y + 24, 8.5, { b: 1, c: GR });
   tx(devOf(o), L, y + 42, 12, { b: 1 });
   tx(issueOf(o) + ' · ' + t('Técnico') + ': ' + (o.tech || 'Renan'), L, y + 58, 9.5, { c: '#374151' });
-  // conceptos
   y = 350; rect(L, y, Rt - L, 26, '#eef2f7');
   tx(t('Concepto'), L + 12, y + 17, 9, { b: 1, c: '#374151' }); tx(t('Importe'), Rt - 12, y + 17, 9, { b: 1, c: '#374151', al: 'r' });
   y += 26;
@@ -1470,43 +1610,71 @@ const invoicePdf = (o, code) => {
     tx(r[1] === 0 ? t('Gratis') : money(r[1]), Rt - 12, y + 18, 10.5, { al: 'r', c: r[1] < 0 ? '#047857' : '#1f2937' });
     y += 14 + ls.length * 13; line(L, y, Rt, '#e5e7eb');
   });
-  // totales
   y += 22; const xl = 330;
   tx(t('Base imponible'), xl, y, 10, { c: '#374151' }); tx(money(base), Rt - 12, y, 10, { al: 'r', c: '#374151' });
   tx(t('IVA (21 %)'), xl, y + 18, 10, { c: '#374151' }); tx(money(iva), Rt - 12, y + 18, 10, { al: 'r', c: '#374151' });
   rect(xl - 12, y + 30, Rt - xl + 12, 36, NV);
   tx(t('TOTAL'), xl, y + 53, 11, { b: 1, c: '#ffffff' }); tx(money(total), Rt - 12, y + 54, 15, { b: 1, c: '#7dd3fc', al: 'r' });
-  // sello pagada
-  const st = t('PAGADA'), sw = tw(st, 13, 1) + 28;
-  C += `${rgb('#047857')} RG 1.6 w ${L} ${(H - y - 58).toFixed(2)} ${sw.toFixed(2)} 32 re S\n`;
+  const st = t('PAGADA'); box(L, y + 26, tw(st, 13, 1) + 28, 32, '#047857', 1.6);
   tx(st, L + 14, y + 47, 13, { b: 1, c: '#047857' });
   tx(ndate(dd), L, y + 76, 9, { c: GR });
-  // garantía
   y += 104; const gl = wrap(f('invWarr', ndate(war)), Rt - L - 28, 9.5);
   rect(L, y, Rt - L, 34 + gl.length * 13, '#e0f2fe'); rect(L, y, 3, 34 + gl.length * 13, '#0284c7');
   tx(t('Garantía de 3 meses'), L + 16, y + 20, 10.5, { b: 1, c: NV });
   gl.forEach((l, i) => tx(l, L + 16, y + 36 + i * 13, 9.5, { c: '#1e3a5f' }));
   y += 34 + gl.length * 13 + 30;
   tx(t('Gracias por confiar en Doctor CPU.'), L, y, 11, { b: 1, c: NV });
-  // pie
-  line(L, 784, Rt, '#e5e7eb');
-  tx('Doctor CPU · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · 944 000 000 · hola@doctorcpu.eus', W / 2, 800, 8, { c: GR, al: 'c' });
-  tx(t('Documento de demostración generado por la web de Doctor CPU. Sin validez fiscal.'), W / 2, 813, 8, { c: GR, al: 'c' });
-  // montar el PDF
-  const ttl = pstr(t('Factura') + ' ' + invNo(code) + ' · Doctor CPU');
-  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
-    `<< /Length ${C.length} >>\nstream\n${C}endstream`, `<< /Title ${ttl} /Author (Doctor CPU) /Creator (doctorcpu.eus) >>`];
-  let pdf = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'; const off = [];
-  objs.forEach((ob, i) => { off.push(pdf.length); pdf += `${i + 1} 0 obj\n${ob}\nendobj\n`; });
-  const xr = pdf.length;
-  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
-  return Uint8Array.from(pdf, ch => ch.charCodeAt(0));
-};
+  P.foot(t('Documento de demostración generado por la web de Doctor CPU. Sin validez fiscal.'));
+});
+const cap1 = x => x ? x[0].toUpperCase() + x.slice(1) : x;
+const recName = code => t('Justificante') + '-' + code + '.pdf';
+const receiptPdf = (o, code) => makePdf(t('Justificante') + ' ' + code + ' · Doctor CPU', P => {
+  const { L, Rt, GR, NV, rect, line, tx, wrap } = P;
+  const home = !!o.tin;
+  P.head(t(home ? 'JUSTIFICANTE DE RECOGIDA' : 'JUSTIFICANTE DE CITA'), code, ndate(new Date(o.created || Date.now())));
+  P.parties(176, o.name, [o.email || o.mail || '', o.sms ? t('Teléfono') + ': ' + o.sms : '', t('Código de seguimiento') + ': ' + code]);
+  // la cita
+  let y = 272; const when = home ? (o.pick ? cap1(fdate(new Date(o.pick.d + 'T12:00'), true)) + ' · ' + o.pick.s : '') : (o.appt ? cap1(fdate(new Date(o.appt.d + 'T12:00'), true)) + ' · ' + o.appt.h : '');
+  rect(L, y, Rt - L, 92, NV); rect(L, y, 4, 92, home ? '#f9a8d4' : '#7dd3fc');
+  tx(t(home ? 'RECOGIDA A DOMICILIO' : 'CITA EN TIENDA'), L + 22, y + 26, 9, { b: 1, c: home ? '#f9a8d4' : '#7dd3fc' });
+  tx(when || t('Sin cita: pásate cuando quieras en horario de tienda'), L + 22, y + 52, when ? 19 : 13, { b: 1, c: '#ffffff' });
+  tx(home ? (o.addr || '') : 'Doctor CPU · Lehendakari Aguirre etorbidea 29, 48014 Bilbao (Deusto)', L + 22, y + 74, 10, { c: '#c7d2fe' });
+  // datos
+  y = 392; rect(L, y, Rt - L, 26, '#eef2f7');
+  tx(t('DATOS DE LA SOLICITUD'), L + 12, y + 17, 9, { b: 1, c: '#374151' });
+  y += 26;
+  let est = ''; try { const [a, b] = range(o.dev, o.pk, false); est = `${a}–${b} €`; } catch (e) {}
+  const tr = (o.tin ? 9.9 : 0) + (o.tout ? 9.9 : 0);
+  const al = ['sms', 'mail'].filter(c => o.alerts && o.alerts[c]).map(c => c === 'sms' ? 'SMS' : t('Correo'));
+  const rows = [['Equipo', devOf(o)], ['Avería', issueOf(o)], ['Llegada', t(home ? 'Recogida a domicilio' : 'Lo llevo a la tienda')], ['Devolución', t(o.tout ? 'Entrega a domicilio' : 'Recogida en tienda')], ['Transporte', tr ? money(tr) : t('Gratis')], ['Precio orientativo', est ? est + ' · ' + t('diagnóstico gratis') : t('Gratis')], ['Forma de pago', t(o.pay || '')]]
+    .concat(o.coupon ? [['Descuento', o.coupon + ' · -10,00 €']] : [], [['Avisos', al.length ? al.join(' + ') : t('Sin avisos')]]);
+  rows.forEach(r => {
+    const ls = wrap(r[1], 290, 10.5, 1);
+    tx(t(r[0]), L + 12, y + 17, 10, { c: GR });
+    ls.forEach((l, i) => tx(l, Rt - 12, y + 17 + i * 13, 10.5, { b: 1, al: 'r' }));
+    y += 12 + ls.length * 13; line(L, y, Rt, '#e5e7eb');
+  });
+  // antes de la cita
+  y += 18;
+  const tips = home ? ['Ten el equipo preparado, con su cargador, en la franja que has elegido.', 'El repartidor comprobará este código antes de llevarse el equipo.', 'No pagas nada hasta aceptar el presupuesto.', 'Si necesitas cambiar la franja, llámanos al 944 000 000.']
+    : ['Trae el equipo con su cargador y este justificante (en papel o en el móvil).', 'Si puedes, haz una copia de seguridad de tus datos.', 'No pagas nada hasta aceptar el presupuesto.', 'Si no puedes venir, llámanos al 944 000 000 y cambiamos la cita.'];
+  const tl = tips.map(x => wrap(t(x), Rt - L - 48, 9.5));
+  const hh = 34 + tl.reduce((a, l) => a + l.length * 13, 0) + 4;
+  rect(L, y, Rt - L, hh, '#e0f2fe'); rect(L, y, 3, hh, '#0284c7');
+  tx(t(home ? 'Antes de la recogida' : 'Antes de tu cita'), L + 16, y + 20, 10.5, { b: 1, c: NV });
+  let yy = y + 36; tl.forEach(ls => { tx('•', L + 18, yy, 9.5, { c: '#0284c7', b: 1 }); ls.forEach((l, i) => tx(l, L + 30, yy + i * 13, 9.5, { c: '#1e3a5f' })); yy += ls.length * 13; });
+  y += hh + 26;
+  if (y < 770) tx(t('Gracias por confiar en Doctor CPU.'), L, y, 11, { b: 1, c: NV });
+  P.foot(t('Documento de demostración generado por la web de Doctor CPU.'));
+});
 let DLS = null;
 try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DLS = d; }, () => {}); } catch (e) {}
+const saveFile = (bytes, name, ok) => {
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  if (DLS) { DLS.save({ filename: name, data: blob }).then(() => toast(ok), e => { if (!e || e.code !== 'declined') toast(t('No se ha podido descargar. Prueba desde el navegador.')); }); return; }
+  const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+  toast(ok);
+};
 const invName = code => t('Factura') + '-' + invNo(code) + '.pdf';
 const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.pdf', { type: 'application/pdf' })] })); } catch (e) { return false; } })();
 const invHtml = (o, code) => `<div class="inv"><div class="invh"><span class="invi">${ic('i-doc')}</span><span><b>${esc(f('invT', invNo(code)))}</b><small>${esc(money(o.total) + ' · ' + ndate(delivDate(o)) + ' · ' + t('PAGADA').toLowerCase())}</small></span></div>
@@ -1516,10 +1684,7 @@ const invHtml = (o, code) => `<div class="inv"><div class="invh"><span class="in
 const bindInv = (o, code) => {
   const file = () => new File([invoicePdf(o, code)], invName(code), { type: 'application/pdf' });
   out.querySelector('[data-inv=pdf]').addEventListener('click', () => {
-    const blob = new Blob([invoicePdf(o, code)], { type: 'application/pdf' });
-    if (DLS) { DLS.save({ filename: invName(code), data: blob }).then(() => toast(t('Factura descargada')), e => { if (!e || e.code !== 'declined') toast(t('No se ha podido descargar. Prueba desde el navegador.')); }); return; }
-    const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = invName(code); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
-    toast(t('Factura descargada'));
+    saveFile(invoicePdf(o, code), invName(code), t('Factura descargada'));
   });
   const sh = out.querySelector('[data-inv=share]');
   if (sh) sh.addEventListener('click', () => { navigator.share({ files: [file()], title: f('invT', invNo(code)) }).catch(() => {}); });
@@ -1559,7 +1724,7 @@ const track = raw => {
   out.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>${esc(devOf(o))}</h3><span class="chip">${esc(code)}</span></div>
     <p style="color:var(--mut);margin-top:4px">${esc(issueOf(o))}</p>
     <ol class="tl">${li}</ol>
-    <div class="msg">${esc(noteOf(o))}</div>${q}${hasInv(o) ? invHtml(o, code) : ''}
+    <div class="msg">${esc(noteOf(o))}</div>${(o.appt || o.pick) && o.cur === 0 ? `<div class="cta" style="margin-top:12px"><button class="btn sec sm" type="button" id="t-rec">${ic('i-doc')}${esc(t('Descargar justificante (PDF)'))}</button></div>` : ''}${q}${hasInv(o) ? invHtml(o, code) : ''}
     ${o.photos && o.photos.length ? `<div class="alerts" style="border:0;margin:0;padding-top:14px"><h4>${esc(t('Fotos que nos enviaste'))}</h4><div class="thumbs">${o.photos.map((src, i) => `<div class="th"><img src="${src}" alt="${esc(t('Foto del equipo'))} ${i + 1}" data-big="1"></div>`).join('')}</div><p class="note" style="margin:0">${esc(t('El técnico las revisa antes del diagnóstico.'))}</p></div>` : ''}
     <div class="meta"><div>${esc(t('Técnico'))}<b>${esc(o.tech || t('Asignando…'))}</b></div><div>${esc(t('Transporte'))}<b>${esc(howOf(o))}</b></div><div>${esc(t('Forma de pago'))}<b>${esc(t(o.pay))}</b></div><div>${esc(t('Importe'))}<b>${esc(totalOf(o))}</b></div>${o.coupon ? `<div>${esc(t('Descuento'))}<b>${esc(o.coupon)} · −10 €</b></div>` : ''}</div>
     <div class="alerts"><h4>${esc(t('Avisos de esta reparación'))}</h4><p style="color:var(--mut);font-size:14.5px">${esc(t('Te avisamos en cuanto cambie el estado de tu equipo.'))}</p>
@@ -1569,6 +1734,7 @@ const track = raw => {
     <p class="note" style="margin:0">${esc(t('Botón de demostración: simula que el técnico actualiza la reparación. No se envía ningún SMS ni correo real.'))}</p></div>`;
   out.querySelectorAll('[data-big]').forEach(im => im.addEventListener('click', () => openLb(im.src)));
   if (hasInv(o)) bindInv(o, code);
+  const rb = out.querySelector('#t-rec'); if (rb) rb.addEventListener('click', () => saveFile(receiptPdf(o, code), recName(code), t('Justificante descargado')));
   out.querySelectorAll('[data-al]').forEach(c => c.addEventListener('change', () => { o.alerts = Object.assign({}, o.alerts, { [c.dataset.al]: c.checked }); saveOrder(code); toast(t('Avisos actualizados')); }));
   out.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.act;
@@ -1759,6 +1925,29 @@ const render = () => {
 document.querySelectorAll('.lang').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; LANG = b.dataset.l; store.set('dcpu-lang', LANG); clearErr(); render(); }));
 route(); render(); saveCart();
 }
+</script>
+<script>
+/* efectos visuales */
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, IO = 'IntersectionObserver' in window;
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const au = document.createElement('div'); au.className = 'aurora'; au.setAttribute('aria-hidden', 'true'); au.innerHTML = '<i></i><i></i><i></i>'; hero.prepend(au);
+    if (matchMedia('(pointer:fine)').matches) hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    const tr = hero.querySelector('.scene path[stroke="#24326b"]'); if (tr) { const f = tr.cloneNode(); f.removeAttribute('stroke'); f.setAttribute('class', 'flow'); tr.after(f); }
+  }
+  document.querySelectorAll('.card').forEach(c => { const sp = document.createElement('span'); sp.className = 'spot'; sp.setAttribute('aria-hidden', 'true'); c.prepend(sp); c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
+  const br = document.querySelector('.brands');
+  if (br) { const bs = [...br.querySelectorAll('b')]; const m = document.createElement('div'); m.className = 'marq'; const t2 = document.createElement('div'); t2.className = 'trk2'; bs.forEach(b => t2.append(b)); bs.forEach(b => { const c = b.cloneNode(true); c.setAttribute('aria-hidden', 'true'); t2.append(c); }); m.append(t2); br.append(m); }
+  const cb = document.querySelector('.ctab');
+  if (cb) { const w = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); w.setAttribute('class', 'wm'); w.setAttribute('aria-hidden', 'true'); w.innerHTML = '<use href="#logo"/>'; cb.prepend(w); }
+  const nav = document.querySelector('.nav'); const sc = () => nav && nav.classList.toggle('scr', scrollY > 40); addEventListener('scroll', sc, { passive: true }); sc();
+  const run = b => { const n = +b.dataset.n, suf = b.dataset.suf || ''; if (RM || !n) { b.textContent = n + suf; return; } const t0 = performance.now(); const st = now => { const k = Math.min(1, (now - t0) / 1400); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
+  if (!IO || RM) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; if (el.dataset.n !== undefined) run(el); else el.classList.add('in'); io.unobserve(el); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.nums b[data-n]').forEach(b => io.observe(b));
+  document.querySelectorAll('.card,.rev,.steps li,.head,.rsteps li,.rform,.nums div').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+})();
 </script>
 </body>
 </html>
