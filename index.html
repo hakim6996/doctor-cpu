@@ -266,6 +266,14 @@ input:hover,select:hover,textarea:hover{border-color:#34478f}
 .av{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:700 21px "Space Grotesk",sans-serif;color:var(--deep);background:var(--cy);margin-bottom:10px}
 .mem small{color:var(--cy);font-size:14px}
 .mem p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.faqx{display:grid;gap:22px}
+@media(min-width:960px){.faqx{grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:30px}.faqhelp{position:sticky;top:96px}}
+.faqhelp{display:grid;gap:12px;padding:26px}
+.faqhelp .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--panel2);color:var(--cy)}
+.faqhelp h3{margin:4px 0 0}
+.faqhelp p{margin:0;color:var(--mut)}
+.faqhelp .btn{width:100%}
+@media(min-width:761px){.fbot{padding-right:78px}}
 .faq{display:grid;gap:10px;max-width:900px}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px}
 .faq summary{cursor:pointer;padding:17px 0;font:600 17px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -363,6 +371,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:48px max(
 .mas .info{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px}
 @media(max-width:760px){
 .top,.links,.burger,footer,#crumb{display:none!important}
+.totop{display:none!important}
 .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .tabbar a{display:grid;justify-items:center;align-content:center;gap:3px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:500;min-height:52px;border-radius:12px}
 .tabbar .ic{width:23px;height:23px}
@@ -447,6 +456,7 @@ html body .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .cookie{position:fixed;left:16px;bottom:16px;z-index:45;max-width:min(460px,calc(100% - 32px));background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:0 20px 40px -20px #000;font-size:14.5px;color:var(--mut)}
 .cookie b{color:var(--ink)}
 .totop{position:fixed;right:16px;bottom:16px;z-index:44;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.chat-on .totop{display:none!important}
 .totop.show{opacity:1;pointer-events:auto}
 .where i.closed{background:#fcd34d}
 
@@ -505,6 +515,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 #tabbar{background:rgba(8,16,41,.82)!important;backdrop-filter:blur(18px)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scene{animation:none}.card,.rev{transition:none}}
 
 /* ===== v3: más impacto ===== */
@@ -1103,7 +1114,7 @@ html body .totop{bottom:92px}
       </svg>
     </div>
     <div class="ods">
-      <div class="od"><b>ODS 5 · Igualdad de género</b><p>Mismo número de mujeres que de hombres en el equipo.</p></div>
+      <div class="od"><b>ODS 5 · Igualdad de género</b><p>Contrataremos a tantas mujeres como hombres, para que el sector sea más atractivo para ellas.</p></div>
       <div class="od"><b>ODS 8 · Trabajo decente</b><p>Montaje, cableado y logística con Lantegi Batuak, y empleo inclusivo con Fundación ONCE.</p></div>
       <div class="od"><b>ODS 12 · Consumo responsable</b><p>Compra a medida, segunda mano y reciclaje con gestor autorizado.</p></div>
     </div>
@@ -1209,6 +1220,7 @@ html body .totop{bottom:92px}
 <section class="band alt" id="faq" data-page="contacto">
   <div class="wrap">
     <div class="head"><span class="eyebrow">Ayuda</span><h2>Preguntas frecuentes</h2></div>
+    <div class="faqx">
     <div class="faq">
       <details open><summary>¿Cuánto cuesta el diagnóstico?</summary><p>Nada. Revisamos el equipo gratis y te enviamos un presupuesto cerrado. Si no lo aceptas, te lo devolvemos sin coste (solo el transporte si pediste recogida).</p></details>
       <details><summary>¿Hasta dónde hacéis recogidas a domicilio?</summary><p>Con nuestra furgoneta cubrimos Bilbao y alrededores. Para el resto de Bizkaia y fuera de ella enviamos un mensajero. Cada trayecto cuesta 9,90 €.</p></details>
@@ -1217,6 +1229,14 @@ html body .totop{bottom:92px}
       <details><summary>¿Cuánto tarda una reparación?</summary><p>Lo habitual es entre 24 horas y 4 días, según la pieza. Con la opción urgente lo hacemos en 24–48 h si la pieza está en stock.</p></details>
       <details><summary>¿Cómo funciona el cupón de reciclaje?</summary><p>Por cada equipo viejo que nos entregues para reciclar te damos un cupón de 10 € para tu próxima reparación, válido 6 meses. Puedes traerlo a la tienda o dárselo al repartidor en una recogida. Se aplica uno por reparación.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta (en tienda o al repartidor), en efectivo, por Bizum o, si eres empresa, por transferencia. Siempre al final y solo si has aceptado el presupuesto.</p></details>
+    </div>
+    <aside class="faqhelp card" aria-labelledby="faqH">
+      <span class="ico" aria-hidden="true"><svg class="ic"><use href="#i-chat"/></svg></span>
+      <h3 id="faqH">¿No encuentras tu respuesta?</h3>
+      <p>Pregunta a nuestro asistente: te contesta al momento sobre precios, plazos y el estado de tu reparación.</p>
+      <button class="btn pri" type="button" id="faqChat">Abrir el chat</button>
+      <a class="btn sec" href="#contacto">Escríbenos</a>
+    </aside>
     </div>
   </div>
 </section>
@@ -1368,7 +1388,7 @@ const F = {
   chatWhatDev:{ es:wh=>`Te digo cuánto cuesta ${wh}. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.`, eu:wh=>`${cap1(wh)}: zenbat den esango dizut. Zer gailu da? Modeloa esaten badidazu (adibidez iPhone 15 edo ThinkPad), prezioa hobeto zehaztuko dut.`, en:wh=>`I'll tell you how much ${wh} costs. What device is it? If you tell me the model (e.g. iPhone 15 or ThinkPad), I can narrow the price down.` },
   chatOther:{ es:(fa,w)=>`Lo de ${fa} de ${w} lo miramos en el diagnóstico gratuito y te damos un precio cerrado antes de repararlo. Normalmente está listo en 2–4 días, según la pieza.`.replace(/ de el /g, ' del ').replace(/^Lo de el /, 'Lo del '), eu:(fa,w)=>`${cap1(w)}: ${fa} doako diagnostikoan begiratuko dugu eta prezio itxia emango dizugu konpondu aurretik. Normalean 2–4 egunean egoten da prest, piezaren arabera.`, en:(fa,w)=>`We'll check ${fa} on ${w} in the free diagnosis and give you a fixed price before repairing it. It's usually ready in 2–4 days, depending on the part.` },
   chatTimeFor:{ es:(wh,tm)=>`Para ${wh} solemos tardar ${tm} desde que tenemos el equipo. Si corre prisa, con la opción urgente lo intentamos en 24–48 h.`, eu:(wh,tm)=>`${cap1(wh)}: ${tm} behar izaten ditugu gailua jasotzen dugunetik. Presa baduzu, presazko aukerarekin 24–48 orduan saiatzen gara.`, en:(wh,tm)=>`For ${wh} it usually takes ${tm} from when we get the device. If you're in a hurry, with the urgent option we aim for 24–48 h.` },
-  bat:{ es:n=>`Batería ${n} %`, eu:n=>`Bateria % ${n}`, en:n=>`Battery ${n}%` },
+  bat:{ es:n=>`Batería ${n} %`, eu:n=>`Bateria % ${n}`, en:n=>`Battery ${n}%` },
   payAt:{ es:x=>`${x} al recoger`, eu:x=>`${x} jasotzean`, en:x=>`${x} on collection` }
 };
 const f = (k, ...a) => F[k][LANG](...a);
@@ -2546,9 +2566,10 @@ const send = async (raw, pl) => {
   try { const out = pl ? payload(pl) : understand(raw); for (const m of out) await say(m); }
   finally { CH.busy = false; $('#chatF button').disabled = false; }
 };
-const openChat = () => { CH.opened = true; chatEl.hidden = false; chatFab.setAttribute('aria-expanded', 'true'); drawChat(); if (matchMedia('(pointer:fine)').matches) chatIn.focus(); else $('#chatX').focus(); };
-const closeChat = back => { chatEl.hidden = true; chatFab.setAttribute('aria-expanded', 'false'); if (back) chatFab.focus(); };
+const openChat = () => { CH.opened = true; chatEl.hidden = false; document.body.classList.add('chat-on'); chatFab.setAttribute('aria-expanded', 'true'); drawChat(); if (matchMedia('(pointer:fine)').matches) chatIn.focus(); else $('#chatX').focus(); };
+const closeChat = back => { chatEl.hidden = true; document.body.classList.remove('chat-on'); chatFab.setAttribute('aria-expanded', 'false'); if (back) chatFab.focus(); };
 chatFab.addEventListener('click', () => chatEl.hidden ? openChat() : closeChat(true));
+$('#faqChat').addEventListener('click', () => openChat());
 $('#chatX').addEventListener('click', () => closeChat(true));
 chatEl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeChat(true); } });
 $('#chatF').addEventListener('submit', e => { e.preventDefault(); const v = chatIn.value; chatIn.value = ''; send(v); });

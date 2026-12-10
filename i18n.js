@@ -1,4 +1,16 @@
 window.I18N = {
+"¿No encuentras tu respuesta?": [
+"Ez duzu erantzunik aurkitzen?",
+"Can't find your answer?"
+],
+"Pregunta a nuestro asistente: te contesta al momento sobre precios, plazos y el estado de tu reparación.": [
+"Galdetu gure laguntzaileari: berehala erantzungo dizu prezioei, epeei eta zure konponketaren egoerari buruz.",
+"Ask our assistant: it answers right away about prices, timings and the status of your repair."
+],
+"Abrir el chat": [
+"Txata ireki",
+"Open the chat"
+],
 "Lehendakari Aguirre 29, Deusto · Bilbao": [
 "Lehendakari Agirre 29, Deusto · Bilbo",
 "Lehendakari Aguirre 29, Deusto · Bilbao"
@@ -679,9 +691,9 @@ window.I18N = {
 "GJH 5 · Genero-berdintasuna",
 "SDG 5 · Gender equality"
 ],
-"Mismo número de mujeres que de hombres en el equipo.": [
-"Emakume eta gizon kopuru bera taldean.",
-"The same number of women and men on the team."
+"Contrataremos a tantas mujeres como hombres, para que el sector sea más atractivo para ellas.": [
+"Emakume eta gizon adina kontratatuko ditugu, sektorea haientzat erakargarriagoa izan dadin.",
+"We will hire as many women as men, to make the sector more attractive to them."
 ],
 "ODS 8 · Trabajo decente": [
 "GJH 8 · Lan duina",
