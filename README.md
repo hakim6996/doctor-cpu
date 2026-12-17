@@ -16,4 +16,4 @@ Web y app instalable (PWA) de **Doctor CPU**, reparación y mantenimiento de sof
 - **Android (Chrome):** abre el enlace › pestaña «Más» › «Instalar».
 - **iPhone (Safari):** abre el enlace › Compartir › «Añadir a pantalla de inicio».
 
-> Web de demostración: teléfono, correo, precios y reseñas son de ejemplo.
+> Web de demostración: correo y precios son de ejemplo. Teléfono y WhatsApp: 642 499 030.
