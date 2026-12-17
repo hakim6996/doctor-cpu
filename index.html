@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Doctor CPU">
 <title>Doctor CPU · Reparación de ordenadores y móviles en Bilbao</title>
+<meta name="claude:search" content="Web de un taller de reparación de ordenadores y móviles en modo oscuro, con portada sobre seguimiento de reparaciones en directo, calculadora de presupuesto, reserva de recogida a domicilio, tienda de segunda mano y chat de ayuda. Parecida a la web de un servicio técnico local.">
 <meta name="description" content="Doctor CPU: reparación de ordenadores, móviles y consolas en Deusto, Bilbao. Recogida a domicilio, presupuesto gratis y seguimiento online.">
 <link rel="canonical" href="https://hakim6996.github.io/doctor-cpu/">
 <meta property="og:type" content="website">
@@ -648,6 +649,25 @@ html body .totop{bottom:92px}
 @media(max-width:520px){.tas .res{padding:20px}.tas .rows div{flex-wrap:wrap;gap:2px 12px}.tas .rows span{max-width:none}.tas .panel{padding:16px}}
 @media(max-width:380px){.dev{font-size:12.5px;padding:12px 2px}}
 .tas .res .ko{font:600 20px "Space Grotesk",sans-serif;line-height:1.3}
+/* v4: seguimiento en directo en portada */
+.langs2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.langs2 b{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-radius:999px;padding:3px 11px;color:var(--cy)}
+.team.two2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+@media(max-width:560px){.team.two2{grid-template-columns:minmax(0,1fr)}}
+.wab{background:#25d366;color:#fff;border:0;box-shadow:0 10px 24px -10px rgba(37,211,102,.75)}.wab:hover{background:#3ee07a}.wab svg{width:20px;height:20px}
+@media(max-width:1180px){.wab span{display:none}.wab{width:44px;padding:0;border-radius:12px;min-height:44px}}
+.seal{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.45);color:#d1fae5;font-size:15px}
+.seal .ic{width:22px;height:22px;color:#4ade80}.seal b{color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+@media(max-width:960px){.plans{grid-template-columns:minmax(0,1fr);max-width:560px}}
+.plan{position:relative;background:linear-gradient(180deg,rgba(26,40,100,.85),rgba(17,27,72,.9));border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan.feat{border-color:rgba(125,211,252,.6);box-shadow:0 28px 60px -28px rgba(56,189,248,.6)}
+.pop{position:absolute;top:-12px;right:20px;background:var(--grad);color:#081029;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 12px}
+.psub{color:var(--mut);font-size:14.5px}
+.pp{display:flex;align-items:baseline;gap:6px;margin:4px 0}.pp b{font:700 40px/1 "Space Grotesk",sans-serif}.pp span{color:var(--mut);font-size:14.5px}
+.plan ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:9px;flex:1;align-content:start}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15px;color:var(--ink)}
+.plan li .ic{color:var(--ok);width:18px;height:18px;margin-top:3px}
+.plan .btn{width:100%}
 </style>
 </head>
 <body>
@@ -700,7 +720,7 @@ html body .totop{bottom:92px}
     <div class="r">
       <div class="lang" id="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="eu" aria-pressed="false">EU</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
       <a href="#seguimiento" class="trk-l"><svg class="ic"><use href="#i-search"/></svg>Seguir mi reparación</a>
-      <a href="#contacto"><svg class="ic"><use href="#i-phone"/></svg>944 000 000</a>
+      <a href="#contacto"><svg class="ic"><use href="#i-phone"/></svg>642 499 030</a>
     </div>
   </div>
 </div>
@@ -718,6 +738,7 @@ html body .totop{bottom:92px}
     </nav>
     <div class="acts">
       <button class="cartb" id="cartBtn" aria-label="Abrir mi reserva"><svg class="ic" style="width:21px;height:21px"><use href="#i-cart"/></svg><b id="cartN"></b></button>
+      <a class="btn sm wab" href="https://wa.me/34642499030" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 642 499 030"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
       <a class="btn pri sm" href="#reserva">Pedir recogida</a>
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -732,11 +753,13 @@ html body .totop{bottom:92px}
     <div>
       <a class="instb" href="#mas" id="instBanner"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Instala la app de Doctor CPU</b><small>Tu seguimiento, a un toque</small></span><em>Instalar</em></a>
       <span class="where"><i id="openDot"></i><span id="openTxt">Tienda y taller en Deusto</span></span>
-      <h1>Tu ordenador tiene <span>arreglo</span>.</h1>
-      <p class="lead">Somos el médico de tus dispositivos. Reparamos ordenadores, portátiles, móviles y consolas, vamos a buscarlos a tu casa y te los devolvemos con garantía. Sigues todo el proceso desde el móvil.</p>
+      <h1>Tu ordenador tiene arreglo, <span>y lo sigues en directo</span>.</h1>
+      <p class="lead">Recogemos tu equipo en casa, lo reparamos con garantía y ves cada paso desde el móvil.</p>
+      <p class="seal"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Si no se arregla, no pagas</b> la reparación</span></p>
+      <div class="langs2"><b>Castellano</b><b>Euskara</b><b>English</b></div>
       <div class="cta">
         <a class="btn pri" href="#reserva"><svg class="ic"><use href="#i-truck"/></svg>Pedir recogida a domicilio</a>
-        <a class="btn sec" href="#presupuesto">Calcular presupuesto</a>
+        <a class="btn sec" href="#seguimiento">Ver cómo funciona el seguimiento</a>
       </div>
       <form class="qt" id="quick">
         <label for="q-code">¿Ya nos has dejado tu equipo? Sigue su reparación</label>
@@ -796,6 +819,21 @@ html body .totop{bottom:92px}
       <article class="card"><div class="ico"><svg class="ic"><use href="#i-sell"/></svg></div><h3>Vende o recicla tu equipo</h3><p>Te compramos lo que aún funciona para darle una segunda vida, con borrado seguro de tus datos. Lo que no tiene arreglo va a un gestor autorizado.</p><div class="cf"><span class="chip">Tasación al momento</span><a class="more" href="#tasacion">Tasar mi equipo →</a></div></article>
     </div>
     <div class="brands"><span>Reparamos todas las marcas</span><b>HP</b><b>Lenovo</b><b>Asus</b><b>Acer</b><b>Dell</b><b>MSI</b><b>Apple</b><b>Samsung</b><b>Xiaomi</b><b>PlayStation</b><b>Nintendo</b></div>
+  </div>
+</section>
+
+<section class="band alt" id="planes" data-page="inicio">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Mantenimiento</span>
+      <h2>Que tu equipo no llegue a romperse</h2>
+      <p class="lead">Con un plan mensual cuidamos tus equipos antes de que fallen. Y si tienes un problema de software, lo resolvemos a distancia en el momento.</p>
+    </div>
+    <div class="plans">
+      <article class="plan"><div class="ico"><svg class="ic"><use href="#i-home"/></svg></div><h3>Plan Hogar</h3><p class="psub">Para casa y personas mayores</p><p class="pp"><b>9,90 €</b><span>/mes</span></p><ul><li><svg class="ic"><use href="#i-check"/></svg><span>Revisión del equipo cada 3 meses</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Antivirus y actualizaciones al día</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Copia de seguridad de tus fotos y documentos</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Asistencia remota incluida</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>10 % de descuento en reparaciones</span></li></ul><a class="btn sec" href="#contacto" data-subj="Plan de mantenimiento">Contratar Plan Hogar</a></article>
+      <article class="plan feat"><span class="pop">Más elegido por empresas</span><div class="ico"><svg class="ic"><use href="#i-build"/></svg></div><h3>Plan Pyme</h3><p class="psub">Para oficinas y pequeños negocios</p><p class="pp"><b>15 €</b><span>/mes por equipo</span></p><ul><li><svg class="ic"><use href="#i-check"/></svg><span>Revisión mensual y informe del estado</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Copias de seguridad diarias</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Soporte remoto prioritario en menos de 2 horas</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Visita a tu oficina si hace falta</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Factura TicketBAI</span></li></ul><a class="btn pri" href="#contacto" data-subj="Plan de mantenimiento">Pedir plan para mi empresa</a></article>
+      <article class="plan"><div class="ico"><svg class="ic"><use href="#i-chat"/></svg></div><h3>Asistencia remota</h3><p class="psub">Sin mover tu equipo de casa</p><p class="pp"><b>25 €</b><span>/sesión</span></p><ul><li><svg class="ic"><use href="#i-check"/></svg><span>Hasta 30 minutos con un técnico</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Virus, programas, correo, impresoras y Wi-Fi</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Te conectamos con un enlace seguro, tú lo ves todo</span></li><li><svg class="ic"><use href="#i-check"/></svg><span>Precio fijo: si no lo resolvemos, no pagas</span></li></ul><a class="btn sec" href="#contacto" data-subj="Asistencia remota">Pedir asistencia remota</a></article>
+    </div>
+    <p class="note">Precios de ejemplo con IVA incluido. Sin permanencia: te das de baja cuando quieras.</p>
   </div>
 </section>
 
@@ -1125,9 +1163,9 @@ html body .totop{bottom:92px}
   <div class="wrap">
     <div class="head"><span class="eyebrow">Opiniones</span>
       <h2>Lo que dicen nuestros clientes</h2>
-      <p class="lead">Reseñas de ejemplo: aquí irán las opiniones reales de Google.</p>
+      <p class="lead">Valoraciones de Google próximamente.</p>
     </div>
-    <div class="revs" id="revs"></div>
+    <div class="revs" id="revs" hidden></div>
   </div>
 </section>
 <section class="band alt" data-page="inicio"><div class="wrap ctab">
@@ -1139,13 +1177,11 @@ html body .totop{bottom:92px}
   <div class="wrap">
     <div class="head"><span class="eyebrow">Nuestro equipo</span>
       <h2>El equipo</h2>
-      <p class="lead">Cuatro socios formados en sistemas y desarrollo, cada uno al frente de un área.</p>
+      <p class="lead">Dos socios formados en Sistemas (2.º ASIR en ALMI), cada uno al frente de un área.</p>
     </div>
-    <div class="team">
-      <article class="mem"><div class="av">AM</div><h3>Alexis Montenegro</h3><small>Dirección general y RRHH</small><p>Estrategia, coordinación de las áreas y relación con proveedores y colaboradores.</p></article>
-      <article class="mem"><div class="av">AB</div><h3>Abdelhakim Braidiz</h3><small>Logística y marketing</small><p>Rutas de recogida y entrega, almacén, imagen de marca y redes sociales.</p></article>
-      <article class="mem"><div class="av">GM</div><h3>Goizalde Martin</h3><small>Finanzas y compras</small><p>Contabilidad, precios, ayudas y negociación con proveedores.</p></article>
-      <article class="mem"><div class="av">RS</div><h3>Renan Soto</h3><small>Operaciones y soporte</small><p>Taller técnico, atención al cliente y reservas.</p></article>
+    <div class="team two2">
+      <article class="mem"><div class="av">AI</div><h3>Anthony Ipanaque</h3><small>Dirección, finanzas y RRHH</small><p>Estrategia, contabilidad, precios, ayudas y relación con proveedores.</p></article>
+      <article class="mem"><div class="av">AB</div><h3>Abdelhakim Braidiz</h3><small>Operaciones, logística y marketing</small><p>Taller técnico, rutas de recogida y entrega, atención al cliente y redes sociales.</p></article>
     </div>
   </div>
 </section>
@@ -1162,7 +1198,7 @@ html body .totop{bottom:92px}
         <div class="info">
           <div><svg class="ic"><use href="#i-pin"/></svg><span>Dirección</span><b>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</b></div>
           <div><svg class="ic"><use href="#i-clock"/></svg><span>Horario</span><b>L–V 10:00–14:00 y 16:30–20:00<br>Sábados 10:00–14:00</b></div>
-          <div><svg class="ic"><use href="#i-phone"/></svg><span>Teléfono y WhatsApp</span><b>944 000 000</b></div>
+          <div><svg class="ic"><use href="#i-phone"/></svg><span>Teléfono y WhatsApp</span><b>642 499 030</b></div>
           <div><svg class="ic"><use href="#i-mail"/></svg><span>Correo</span><b>hola@doctorcpu.eus</b></div>
         </div>
         <div class="map">
@@ -1205,7 +1241,7 @@ html body .totop{bottom:92px}
         </div>
         <label for="c-mail">Correo electrónico *<input id="c-mail" type="email" autocomplete="email"><span class="fe"></span></label>
         <div class="two">
-          <label for="c-subj">Asunto *<select id="c-subj"><option value="">Elige un asunto</option><option value="Consulta sobre una reparación">Consulta sobre una reparación</option><option value="Estado de mi reparación">Estado de mi reparación</option><option value="Reserva del taller">Reserva del taller</option><option value="Vender o reciclar un equipo">Vender o reciclar un equipo</option><option value="Otro">Otro</option></select><span class="fe"></span></label>
+          <label for="c-subj">Asunto *<select id="c-subj"><option value="">Elige un asunto</option><option value="Consulta sobre una reparación">Consulta sobre una reparación</option><option value="Estado de mi reparación">Estado de mi reparación</option><option value="Reserva del taller">Reserva del taller</option><option value="Plan de mantenimiento">Plan de mantenimiento</option><option value="Asistencia remota">Asistencia remota</option><option value="Vender o reciclar un equipo">Vender o reciclar un equipo</option><option value="Otro">Otro</option></select><span class="fe"></span></label>
           <label for="c-pref">Prefiero que me contactéis por<select id="c-pref"><option value="Correo">Correo</option><option value="Teléfono">Teléfono</option><option value="WhatsApp">WhatsApp</option></select></label>
         </div>
         <label for="c-msg">Mensaje *<textarea id="c-msg"></textarea><span class="fe"></span></label>
@@ -1244,7 +1280,7 @@ html body .totop{bottom:92px}
   <h2>Aviso legal</h2>
   <p class="note" style="margin:0">Texto de ejemplo para la web de demostración de Doctor CPU.</p>
   <h3>Titular de la web</h3>
-  <p>Doctor CPU S.L. · NIF B00000000 (de ejemplo) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 944 000 000. Inscrita en el Registro Mercantil de Bizkaia (datos de ejemplo).</p>
+  <p>Doctor CPU S.L. · NIF B00000000 (de ejemplo) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 642 499 030. Inscrita en el Registro Mercantil de Bizkaia (datos de ejemplo).</p>
   <h3>Uso de la web</h3>
   <p>Quien navega por esta web acepta usarla de buena fe. Los precios mostrados son orientativos: el precio final de cada reparación se confirma por escrito tras el diagnóstico gratuito.</p>
   <h3>Propiedad intelectual</h3>
@@ -1286,7 +1322,7 @@ html body .totop{bottom:92px}
     <div class="panel info" style="margin:0">
       <div><svg class="ic"><use href="#i-pin"/></svg><span>Dirección</span><b>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</b></div>
       <div><svg class="ic"><use href="#i-clock"/></svg><span>Horario</span><b>L–V 10:00–14:00 y 16:30–20:00<br>Sábados 10:00–14:00</b></div>
-      <div><svg class="ic"><use href="#i-phone"/></svg><span>Teléfono y WhatsApp</span><b>944 000 000</b></div>
+      <div><svg class="ic"><use href="#i-phone"/></svg><span>Teléfono y WhatsApp</span><b>642 499 030</b></div>
       <div><svg class="ic"><use href="#i-mail"/></svg><span>Correo</span><b>hola@doctorcpu.eus</b></div>
     </div>
     <p class="note" style="margin:0">Web de demostración: teléfono, correo, precios y reseñas son de ejemplo.</p>
@@ -1310,7 +1346,7 @@ html body .totop{bottom:92px}
       </div>
       <div><h3>Servicios</h3><a href="#reparaciones">Reparaciones</a><a href="#reserva">Recogida a domicilio</a><a href="#tienda">Tienda</a></div>
       <div><h3>Ayuda</h3><a href="#seguimiento">Seguir mi reparación</a><a href="#presupuesto">Calcular presupuesto</a><a href="#pago">Formas de pago</a><a href="#faq">Preguntas frecuentes</a></div>
-      <div><h3>Contacto</h3><span>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</span><span>944 000 000</span><span>hola@doctorcpu.eus</span><span>Instagram · Facebook · WhatsApp</span></div>
+      <div><h3>Contacto</h3><span>Lehendakari Aguirre etorbidea 29, 48014 Bilbao</span><span>642 499 030</span><span>hola@doctorcpu.eus</span><span>Instagram · Facebook · WhatsApp</span></div>
     </div>
     <div class="fbot">
       <span>© 2026 Doctor CPU S.L. · <a href="#aviso-legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a> · <a href="#cookies">Cookies</a></span>
@@ -1381,7 +1417,7 @@ const F = {
   chatSt:{ es:(d,c,n,st)=>`Tu ${d} (${c}) va por el paso ${n} de 8: ${st}.`, eu:(d,c,n,st)=>`Zure ${d} (${c}) 8tik ${n}. urratsean dago: ${st}.`, en:(d,c,n,st)=>`Your ${d} (${c}) is at step ${n} of 8: ${st}.` },
   chatStQ:{ es:x=>`El presupuesto es de ${x}: acéptalo en el seguimiento y empezamos con la reparación.`, eu:x=>`Aurrekontua ${x} da: onartu jarraipenean eta konponketarekin hasiko gara.`, en:x=>`The quote is ${x}: accept it in the tracker and we'll start the repair.` },
   chatTech:{ es:n=>`Lo lleva ${n}, nuestro técnico.`, eu:n=>`${n} teknikaria arduratzen da.`, en:n=>`${n}, our technician, is on it.` },
-  chatNoCode:{ es:c=>`No encuentro ningún equipo con el código ${c}. Revisa que esté bien escrito (DC-26 y cuatro números). Si sigue sin salir, llámanos al 944 000 000 y lo miramos.`, eu:c=>`Ez dut ${c} kodea duen gailurik aurkitzen. Egiaztatu ondo idatzita dagoela (DC-26 eta lau zenbaki). Oraindik ez bada agertzen, deitu 944 000 000 zenbakira eta begiratuko dugu.`, en:c=>`I can't find any device with code ${c}. Check it is typed correctly (DC-26 and four digits). If it still doesn't show up, call us on 944 000 000 and we'll check.` },
+  chatNoCode:{ es:c=>`No encuentro ningún equipo con el código ${c}. Revisa que esté bien escrito (DC-26 y cuatro números). Si sigue sin salir, llámanos al 642 499 030 y lo miramos.`, eu:c=>`Ez dut ${c} kodea duen gailurik aurkitzen. Egiaztatu ondo idatzita dagoela (DC-26 eta lau zenbaki). Oraindik ez bada agertzen, deitu 642 499 030 zenbakira eta begiratuko dugu.`, en:c=>`I can't find any device with code ${c}. Check it is typed correctly (DC-26 and four digits). If it still doesn't show up, call us on 642 499 030 and we'll check.` },
   chatPrice:{ es:(w,wh,a,b,tm)=>`Para ${w}, ${wh} sale aproximadamente entre ${a} y ${b} € (IVA incluido) y tarda ${tm}. Lleva 3 meses de garantía y el diagnóstico es gratis: te damos el precio cerrado antes de tocar nada.`, eu:(w,wh,a,b,tm)=>`${cap1(w)}: ${wh} ${a} eta ${b} € artean da gutxi gorabehera (BEZa barne) eta ${tm} behar dira. 3 hileko bermea du eta diagnostikoa doakoa da: prezio itxia emango dizugu ezer ukitu aurretik.`, en:(w,wh,a,b,tm)=>`For ${w}, ${wh} costs roughly ${a}–${b} € (VAT included) and takes ${tm}. It comes with a 3-month warranty and the diagnosis is free: you get a fixed price before we touch anything.` },
   chatNA:{ es:(wh,w)=>`Para ${w} no tenemos un precio fijo de ${wh}. Tráelo y te lo revisamos gratis: te damos el precio cerrado antes de reparar.`, eu:(wh,w)=>`${cap1(w)}: ez dugu prezio finkorik (${wh}). Ekarri eta doan begiratuko dizugu: prezio itxia emango dizugu konpondu aurretik.`, en:(wh,w)=>`We don't have a fixed price for ${wh} on ${w}. Bring it in for a free check and we'll give you a fixed price before repairing.` },
   chatWhatProb:{ es:w=>`Vale, ${w}. ¿Qué le pasa?`, eu:w=>`Ados, ${w}. Zer gertatzen zaio?`, en:w=>`OK, ${w}. What's wrong with it?` },
@@ -1756,12 +1792,12 @@ const makePdf = (title, draw) => {
   const parties = (y, name, lines) => {
     tx(t('EMITIDA POR'), L, y, 8.5, { b: 1, c: GR }); tx(t('CLIENTE'), 315, y, 8.5, { b: 1, c: GR });
     tx('Doctor CPU', L, y + 18, 11, { b: 1 }); tx(name || t('Cliente'), 315, y + 18, 11, { b: 1 });
-    [t('NIF B00000000 (ejemplo)'), 'Lehendakari Aguirre etorbidea 29', '48014 Bilbao (Bizkaia)', '944 000 000 · hola@doctorcpu.eus'].forEach((x, i) => tx(x, L, y + 34 + i * 14, 9.5, { c: '#374151' }));
+    [t('NIF B00000000 (ejemplo)'), 'Lehendakari Aguirre etorbidea 29', '48014 Bilbao (Bizkaia)', '642 499 030 · hola@doctorcpu.eus'].forEach((x, i) => tx(x, L, y + 34 + i * 14, 9.5, { c: '#374151' }));
     lines.filter(Boolean).forEach((x, i) => tx(x, 315, y + 34 + i * 14, 9.5, { c: '#374151' }));
   };
   const foot = note => {
     line(L, 784, Rt, '#e5e7eb');
-    tx('Doctor CPU · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · 944 000 000 · hola@doctorcpu.eus', W / 2, 800, 8, { c: GR, al: 'c' });
+    tx('Doctor CPU · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · 642 499 030 · hola@doctorcpu.eus', W / 2, 800, 8, { c: GR, al: 'c' });
     tx(note, W / 2, 813, 8, { c: GR, al: 'c' });
   };
   draw({ H, W, L, Rt, GR, NV, rect, box, line, tx, wrap, head, parties, foot });
@@ -1841,8 +1877,8 @@ const receiptPdf = (o, code) => makePdf(t('Justificante') + ' ' + code + ' · Do
   });
   // antes de la cita
   y += 18;
-  const tips = home ? ['Ten el equipo preparado, con su cargador, en la franja que has elegido.', 'El repartidor comprobará este código antes de llevarse el equipo.', 'No pagas nada hasta aceptar el presupuesto.', 'Si necesitas cambiar la franja, llámanos al 944 000 000.']
-    : ['Trae el equipo con su cargador y este justificante (en papel o en el móvil).', 'Si puedes, haz una copia de seguridad de tus datos.', 'No pagas nada hasta aceptar el presupuesto.', 'Si no puedes venir, llámanos al 944 000 000 y cambiamos la cita.'];
+  const tips = home ? ['Ten el equipo preparado, con su cargador, en la franja que has elegido.', 'El repartidor comprobará este código antes de llevarse el equipo.', 'No pagas nada hasta aceptar el presupuesto.', 'Si necesitas cambiar la franja, llámanos al 642 499 030.']
+    : ['Trae el equipo con su cargador y este justificante (en papel o en el móvil).', 'Si puedes, haz una copia de seguridad de tus datos.', 'No pagas nada hasta aceptar el presupuesto.', 'Si no puedes venir, llámanos al 642 499 030 y cambiamos la cita.'];
   const tl = tips.map(x => wrap(t(x), Rt - L - 48, 9.5));
   const hh = 34 + tl.reduce((a, l) => a + l.length * 13, 0) + 4;
   rect(L, y, Rt - L, hh, '#e0f2fe'); rect(L, y, 3, hh, '#0284c7');
@@ -1894,7 +1930,7 @@ const track = raw => {
   curCode = code;
   $('#t-code').value = code; $('#t-err').textContent = '';
   const o = ORD[code];
-  if (!o) { out.innerHTML = `<div class="empty"><h3>${esc(t('No encontramos ese código'))}</h3><p>${esc(t('Revisa que tenga el formato DC-26-0000. Si acabas de pedir la reparación en otro dispositivo, llámanos al 944 000 000.'))}</p></div>`; return; }
+  if (!o) { out.innerHTML = `<div class="empty"><h3>${esc(t('No encontramos ese código'))}</h3><p>${esc(t('Revisa que tenga el formato DC-26-0000. Si acabas de pedir la reparación en otro dispositivo, llámanos al 642 499 030.'))}</p></div>`; return; }
   const dates = o.dates || [0];
   const li = STEPS.map((s, i) => {
     const cls = i < o.cur ? 'd' : i === o.cur ? 'n' : '';
@@ -2310,7 +2346,7 @@ const RULE = {
   trackAsk:{ t:'Claro. Escríbeme tu código de seguimiento, por ejemplo DC-26-1042. Lo tienes en el SMS o en el justificante de la reserva.' },
   codeBad:{ t:'Ese código no tiene el formato correcto. Los nuestros son así: DC-26 y cuatro números, por ejemplo DC-26-1042.' },
   hours:{ t:'Abrimos de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00. Los domingos cerramos.', a:['map'] },
-  holidays:{ t:'Los domingos y festivos cerramos. En fechas especiales como Navidad o agosto el horario puede cambiar: si vas a venir esos días, llámanos antes al 944 000 000.' },
+  holidays:{ t:'Los domingos y festivos cerramos. En fechas especiales como Navidad o agosto el horario puede cambiar: si vas a venir esos días, llámanos antes al 642 499 030.' },
   address:{ t:'Estamos en Lehendakari Aguirre etorbidea 29, 48014 Bilbao, en Deusto, a pocos minutos andando del metro. Si no puedes venir, pasamos nosotros a recogerlo.', a:['map'] },
   warranty:{ t:'Todas nuestras reparaciones tienen 3 meses de garantía. Los productos nuevos que vendemos tienen 3 años y los equipos de segunda mano, 1 año. Guarda la factura: la necesitarás si hay que usarla.' },
   parts:{ t:'Usamos piezas originales o de calidad equivalente, según el modelo y la disponibilidad. Te lo indicamos en el presupuesto antes de reparar, y todas llevan nuestra garantía de 3 meses.' },
@@ -2325,8 +2361,8 @@ const RULE = {
   urgent:{ t:'Si es urgente, elige la opción urgente al calcular el presupuesto: lo reparamos en 24–48 h si tenemos la pieza en stock, con un 25 % más sobre el precio.', a:['quote'] },
   shop:{ t:'En la tienda tenemos componentes (SSD, RAM, gráficas, fuentes), accesorios y equipos de segunda mano revisados con 1 año de garantía. Los reservas online y los recoges en tienda o te los llevamos.', a:['shop'] },
   invoice:{ t:'Al reservar puedes descargar el justificante de la cita en PDF. Cuando terminamos, la factura (con TicketBAI) la descargas desde el seguimiento o te la mandamos por email.', a:['track'] },
-  human:{ t:'Por supuesto. Llámanos o escríbenos por WhatsApp al 944 000 000, mándanos un correo a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.', a:['contact'] },
-  cancel:{ t:'Para cambiar o cancelar una cita, llámanos o escríbenos por WhatsApp al 944 000 000 con tu código de seguimiento y te lo movemos sin problema.', a:['contact'] },
+  human:{ t:'Por supuesto. Llámanos o escríbenos por WhatsApp al 642 499 030, mándanos un correo a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.', a:['contact'] },
+  cancel:{ t:'Para cambiar o cancelar una cita, llámanos o escríbenos por WhatsApp al 642 499 030 con tu código de seguimiento y te lo movemos sin problema.', a:['contact'] },
   workshop:{ t:'Si prefieres hacerlo tú, alquila un puesto en nuestro taller por 10 € la hora, con herramientas profesionales y un técnico cerca por si te atascas.', a:['workshop'] },
   book:{ t:'Puedes venir sin cita, pero si la pides te atendemos sin esperas. Se pide en 3 pasos: tu equipo, cómo nos llega (tienda o recogida) y tus datos. Al terminar te damos un código de seguimiento y el justificante en PDF.', a:['book'] },
   diag:{ t:'El diagnóstico es siempre gratis. Lo revisamos, te mandamos un presupuesto cerrado y solo reparamos si lo aceptas. Si no, te lo devolvemos sin coste (solo pagas el transporte si pediste recogida).', a:['book'] },
@@ -2334,14 +2370,14 @@ const RULE = {
   norepair:{ t:'Nosotros reparamos ordenadores, portátiles, móviles, tablets y consolas. Ese aparato no lo reparamos, pero si ya no lo usas te lo recogemos para reciclarlo con un gestor autorizado.', a:['recycle'] },
   agua:{ t:'Si se ha mojado: apágalo ya, no lo cargues y no lo metas en arroz. Tráelo cuanto antes: cuanto antes lo abramos y limpiemos la placa, más posibilidades hay de salvarlo. El diagnóstico es gratis.', a:['book'] },
   advice:{ t:'Te asesoramos gratis según el uso que le vayas a dar: estudios, oficina o gaming. Para estudiar suele bastar un portátil reacondicionado como el ThinkPad T480 (289 €, con 1 año de garantía). Pásate por la tienda o escríbenos y te ayudamos a elegir.', a:['shop'] },
-  lock:{ t:'Para desbloquear un equipo necesitamos comprobar que es tuyo: trae tu DNI y la factura o la caja. A veces hay que restaurarlo de fábrica y se pierden los datos, así que antes te lo explicamos. Llámanos al 944 000 000 y te decimos qué traer.', a:['contact'] },
+  lock:{ t:'Para desbloquear un equipo necesitamos comprobar que es tuyo: trae tu DNI y la factura o la caja. A veces hay que restaurarlo de fábrica y se pierden los datos, así que antes te lo explicamos. Llámanos al 642 499 030 y te decimos qué traer.', a:['contact'] },
   stolen:{ t:'Vaya, lo siento. En ese caso bloquéalo y denúncialo cuanto antes (desde tu cuenta de Apple o Google puedes localizarlo o borrarlo). Si necesitas otro mientras tanto, en la tienda tenemos móviles reacondicionados con 1 año de garantía.', a:['shop'] },
   ok:{ t:'¡Perfecto! Si necesitas algo más, aquí estoy.' },
-  bot:{ t:'Soy el asistente automático de Doctor CPU: respondo al momento a las dudas más habituales. Si prefieres hablar con una persona, llama o escribe por WhatsApp al 944 000 000.', a:['contact'] },
-  about:{ t:'Somos Doctor CPU, un taller y tienda de informática en Deusto (Bilbao), desde 2026. Somos cuatro socios, Alexis, Abdelhakim, Goizalde y Renan, y nuestra idea es reparar antes que tirar.' },
+  bot:{ t:'Soy el asistente automático de Doctor CPU: respondo al momento a las dudas más habituales. Si prefieres hablar con una persona, llama o escribe por WhatsApp al 642 499 030.', a:['contact'] },
+  about:{ t:'Somos Doctor CPU, un taller y tienda de informática en Deusto (Bilbao), desde 2026. Somos dos socios, Anthony y Abdelhakim, y nuestra idea es reparar antes que tirar.' },
   jobs:{ t:'¡Gracias por el interés! Mándanos tu CV a hola@doctorcpu.eus y te contestamos.' },
   lang:{ t:'Sí: te atendemos en castellano, euskera e inglés, en la tienda y aquí en la web (puedes cambiar el idioma arriba).' },
-  lostcode:{ t:'El código está en el SMS o correo de confirmación y en el justificante de la reserva. Si no lo encuentras, llámanos al 944 000 000 con tu nombre y teléfono y te lo damos.', a:['contact'] },
+  lostcode:{ t:'El código está en el SMS o correo de confirmación y en el justificante de la reserva. Si no lo encuentras, llámanos al 642 499 030 con tu nombre y teléfono y te lo damos.', a:['contact'] },
   alerts:{ t:'Te avisamos por SMS o correo cada vez que cambia el estado de tu reparación (los activas al reservar), y en el seguimiento ves todo el historial.', a:['track'] },
   otherPerson:{ t:'Sí, puede recogerlo otra persona: solo tiene que traer tu código de seguimiento.' },
   labor:{ t:'No cobramos por horas: te damos un precio cerrado por reparación, con piezas y mano de obra incluidas, antes de empezar.', a:['quote'] },
@@ -2350,7 +2386,7 @@ const RULE = {
   discount:{ t:'Ahora mismo nuestro descuento es el cupón de reciclaje: trae un equipo viejo y te descontamos 10 € en tu próxima reparación. Y el diagnóstico siempre es gratis.', a:['recycle'] },
   maintenance:{ t:'Hacemos una puesta a punto: limpieza interna con pasta térmica nueva, revisión del disco y la batería y actualizaciones. La limpieza va desde 35 € y en 24 h lo tienes.', a:['quote'] },
   build:{ t:'Te montamos un PC a medida: te asesoramos según el uso (hogar, gaming u oficina) para que no compres de más, lo montamos y lo probamos antes de entregarlo. El montaje cuesta 39 €.', a:['shop'] },
-  remote:{ t:'Las reparaciones las hacemos en el taller, con nuestras herramientas. Si es una duda rápida de software, llámanos al 944 000 000 y te decimos si se puede resolver por teléfono.', a:['contact'] },
+  remote:{ t:'Las reparaciones las hacemos en el taller, con nuestras herramientas. Si es una duda rápida de software, llámanos al 642 499 030 y te decimos si se puede resolver por teléfono.', a:['contact'] },
   onsite:{ t:'Reparamos en el taller, pero no hace falta que vengas: recogemos el equipo en tu casa u oficina y te lo devolvemos reparado (9,90 € por trayecto).', a:['book'] },
   transport:{ t:'Estamos en Deusto, a pocos minutos andando del metro. Si vienes en coche, en la zona hay aparcamiento regulado en la calle (OTA).', a:['map'] },
   transfer:{ t:'Sí, te pasamos tus datos (fotos, contactos, documentos…) del equipo viejo al nuevo. El precio depende de la cantidad de datos: lo vemos en el diagnóstico gratis.', a:['book'] },
@@ -2358,10 +2394,10 @@ const RULE = {
   reviews:{ t:'Puedes leer opiniones de clientes en la portada, en «Lo que dicen nuestros clientes».', a:['reviews'] },
   classes:{ t:'Ahora mismo no damos cursos. Si necesitas que te dejemos el móvil o el ordenador configurado (correo, WhatsApp, copias, programas…), tráelo y te ayudamos.', a:['contact'] },
   shopShip:{ t:'Los productos de la tienda los recoges gratis en la tienda o te los llevamos a casa por 4,90 €.', a:['shop'] },
-  finance:{ t:'Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 944 000 000 y lo vemos contigo.', a:['contact'] },
+  finance:{ t:'Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 642 499 030 y lo vemos contigo.', a:['contact'] },
   genericDev:{ t:'Vamos a verlo. ¿Es un portátil o un ordenador de sobremesa? Y si me cuentas qué le pasa, te doy el precio orientativo.' },
   priceGen:{ t:'Te doy el precio orientativo al momento. ¿Qué equipo es? Si me dices el modelo (por ejemplo iPhone 15 o ThinkPad), afino más el precio.' },
-  fallback:{ t:'Esa pregunta prefiero que te la responda directamente el equipo para no darte un dato equivocado. Llámanos o escríbenos por WhatsApp al 944 000 000 o a hola@doctorcpu.eus. Horario: de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.', a:['contact'] }
+  fallback:{ t:'Esa pregunta prefiero que te la responda directamente el equipo para no darte un dato equivocado. Llámanos o escríbenos por WhatsApp al 642 499 030 o a hola@doctorcpu.eus. Horario: de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.', a:['contact'] }
 };
 const MAINCH = [['price','¿Cuánto cuesta una reparación?'],['track','¿Cómo va mi reparación?'],['pickup','Recogida a domicilio'],['hours','Horario y dirección'],['warranty','Garantía'],['human','Hablar con una persona']];
 /* --- respuestas --- */

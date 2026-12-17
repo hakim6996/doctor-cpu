@@ -1,4 +1,63 @@
 window.I18N = {
+"Mantenimiento": ["Mantentze-lanak", "Maintenance"],
+"Que tu equipo no llegue a romperse": ["Zure gailua ez dadila hondatu", "Keep your device from breaking down"],
+"Con un plan mensual cuidamos tus equipos antes de que fallen. Y si tienes un problema de software, lo resolvemos a distancia en el momento.": ["Hileko plan batekin zure gailuak zaintzen ditugu huts egin aurretik. Eta softwarearekin arazoren bat baduzu, urrunetik konpontzen dugu berehala.", "With a monthly plan we look after your devices before they fail. And if you have a software problem, we fix it remotely right away."],
+"Plan Hogar": ["Etxeko Plana", "Home Plan"],
+"Para casa y personas mayores": ["Etxerako eta adinekoentzat", "For home users and older people"],
+"/mes": ["/hilean", "/month"],
+"Revisión del equipo cada 3 meses": ["Gailuaren berrikuspena 3 hilean behin", "Device check-up every 3 months"],
+"Antivirus y actualizaciones al día": ["Antibirusa eta eguneraketak egunean", "Antivirus and updates kept current"],
+"Copia de seguridad de tus fotos y documentos": ["Zure argazki eta dokumentuen segurtasun-kopia", "Backup of your photos and documents"],
+"Asistencia remota incluida": ["Urruneko laguntza barne", "Remote support included"],
+"10 % de descuento en reparaciones": ["% 10eko deskontua konponketetan", "10% off repairs"],
+"Contratar Plan Hogar": ["Etxeko Plana kontratatu", "Get the Home Plan"],
+"Plan Pyme": ["ETE Plana", "Business Plan"],
+"Para oficinas y pequeños negocios": ["Bulego eta negozio txikietarako", "For offices and small businesses"],
+"/mes por equipo": ["/hilean gailuko", "/month per device"],
+"Revisión mensual y informe del estado": ["Hileko berrikuspena eta egoera-txostena", "Monthly check-up and status report"],
+"Copias de seguridad diarias": ["Eguneko segurtasun-kopiak", "Daily backups"],
+"Soporte remoto prioritario en menos de 2 horas": ["Urruneko lehentasunezko laguntza 2 ordu baino gutxiagoan", "Priority remote support in under 2 hours"],
+"Visita a tu oficina si hace falta": ["Zure bulegora bisita, behar izanez gero", "On-site visit if needed"],
+"Factura TicketBAI": ["TicketBAI faktura", "TicketBAI invoice"],
+"Pedir plan para mi empresa": ["Plana eskatu nire enpresarentzat", "Request a plan for my business"],
+"Más elegido por empresas": ["Enpresek gehien aukeratua", "Most chosen by businesses"],
+"Asistencia remota": ["Urruneko laguntza", "Remote support"],
+"Sin mover tu equipo de casa": ["Zure gailua etxetik mugitu gabe", "Without your device leaving home"],
+"/sesión": ["/saioko", "/session"],
+"Hasta 30 minutos con un técnico": ["30 minutu arte teknikari batekin", "Up to 30 minutes with a technician"],
+"Virus, programas, correo, impresoras y Wi-Fi": ["Birusak, programak, posta, inprimagailuak eta Wi-Fia", "Viruses, software, email, printers and Wi-Fi"],
+"Te conectamos con un enlace seguro, tú lo ves todo": ["Esteka seguru batekin konektatzen gara, zuk dena ikusten duzu", "We connect through a secure link, you see everything"],
+"Precio fijo: si no lo resolvemos, no pagas": ["Prezio finkoa: konpontzen ez badugu, ez duzu ordaintzen", "Fixed price: if we can't solve it, you don't pay"],
+"Pedir asistencia remota": ["Urruneko laguntza eskatu", "Request remote support"],
+"Plan de mantenimiento": ["Mantentze-plana", "Maintenance plan"],
+"Precios de ejemplo con IVA incluido. Sin permanencia: te das de baja cuando quieras.": ["Adibide-prezioak, BEZa barne. Iraunkortasunik gabe: nahi duzunean eman dezakezu baja.", "Example prices including VAT. No commitment: cancel whenever you like."],
+"Valoraciones de Google próximamente.": ["Google-eko balorazioak laster.", "Google reviews coming soon."],
+"Si no se arregla, no pagas": ["Konpontzen ez bada, ez duzu ordaintzen", "If we can't fix it, you don't pay"],
+"la reparación": ["konponketa", "for the repair"],
+"Escríbenos por WhatsApp al 642 499 030": ["Idatzi WhatsApp bidez 642 499 030 zenbakira", "Message us on WhatsApp at 642 499 030"],
+"Tu ordenador tiene arreglo,": ["Zure ordenagailuak konponbidea du,", "Your computer can be fixed,"],
+"y lo sigues en directo": ["eta zuzenean jarraitzen duzu", "and you follow it live"],
+"Recogemos tu equipo en casa, lo reparamos con garantía y ves cada paso desde el móvil.": ["Zure gailua etxean jasotzen dugu, bermearekin konpontzen dugu eta urrats bakoitza mugikorretik ikusten duzu.", "We pick up your device at home, repair it with a warranty and you see every step on your phone."],
+"Ver cómo funciona el seguimiento": ["Ikusi jarraipena nola dabilen", "See how tracking works"],
+"● En directo": ["● Zuzenean", "● Live"],
+"Portátil Lenovo IdeaPad 3 · Pantalla rota": ["Lenovo IdeaPad 3 eramangarria · Pantaila hautsia", "Lenovo IdeaPad 3 laptop · Broken screen"],
+"Recogido en tu casa": ["Zure etxean jasota", "Picked up at your home"],
+"Diagnóstico gratis hecho": ["Doako diagnostikoa eginda", "Free diagnosis done"],
+"Presupuesto aceptado · 119 €": ["Aurrekontua onartuta · 119 €", "Quote accepted · €119"],
+"Reparando ahora": ["Orain konpontzen", "Repairing now"],
+"Entrega en casa": ["Etxean entregatzea", "Home delivery"],
+"Lun 10:40": ["Al 10:40", "Mon 10:40"],
+"Lun 17:15": ["Al 17:15", "Mon 17:15"],
+"Mar 09:02": ["Ar 09:02", "Tue 09:02"],
+"Mar 11:30": ["Ar 11:30", "Tue 11:30"],
+"Mié 16:30–18:30": ["Az 16:30–18:30", "Wed 16:30–18:30"],
+"Ejemplo de seguimiento": ["Jarraipen-adibidea", "Tracking example"],
+"Dos socios formados en Sistemas (2.º ASIR en ALMI), cada uno al frente de un área.": ["Sistemetan prestatutako bi bazkide (ASIR 2. maila ALMIn), bakoitza arlo baten buru.", "Two partners trained in Systems (2nd year ASIR at ALMI), each leading one area."],
+"Dirección, finanzas y RRHH": ["Zuzendaritza, finantzak eta giza baliabideak", "Management, finance and HR"],
+"Estrategia, contabilidad, precios, ayudas y relación con proveedores.": ["Estrategia, kontabilitatea, prezioak, laguntzak eta hornitzaileekiko harremana.", "Strategy, accounting, pricing, grants and supplier relations."],
+"Operaciones, logística y marketing": ["Eragiketak, logistika eta marketina", "Operations, logistics and marketing"],
+"Taller técnico, rutas de recogida y entrega, atención al cliente y redes sociales.": ["Tailer teknikoa, jasotze- eta entrega-ibilbideak, bezeroarentzako arreta eta sare sozialak.", "Technical workshop, pickup and delivery routes, customer service and social media."],
+"Somos Doctor CPU, un taller y tienda de informática en Deusto (Bilbao), desde 2026. Somos dos socios, Anthony y Abdelhakim, y nuestra idea es reparar antes que tirar.": ["Doctor CPU gara, Deustuko (Bilbo) informatika-tailer eta denda bat, 2026tik. Bi bazkide gara, Anthony eta Abdelhakim, eta gure ideia botatzea baino konpontzea da.", "We're Doctor CPU, an IT workshop and shop in Deusto (Bilbao), since 2026. We're two partners, Anthony and Abdelhakim, and our idea is to repair rather than throw away."],
 "¿No encuentras tu respuesta?": [
 "Ez duzu erantzunik aurkitzen?",
 "Can't find your answer?"
@@ -927,9 +986,9 @@ window.I18N = {
 "Webgunearen titularra",
 "Website owner"
 ],
-"Doctor CPU S.L. · NIF B00000000 (de ejemplo) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 944 000 000. Inscrita en el Registro Mercantil de Bizkaia (datos de ejemplo).": [
-"Doctor CPU S.L. · IFZ B00000000 (adibidezkoa) · Lehendakari Agirre etorbidea 29, 48014 Bilbo · hola@doctorcpu.eus · 944 000 000. Bizkaiko Merkataritza Erregistroan inskribatua (adibidezko datuak).",
-"Doctor CPU S.L. · Tax ID B00000000 (sample) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 944 000 000. Registered in the Bizkaia Companies Register (sample details)."
+"Doctor CPU S.L. · NIF B00000000 (de ejemplo) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 642 499 030. Inscrita en el Registro Mercantil de Bizkaia (datos de ejemplo).": [
+"Doctor CPU S.L. · IFZ B00000000 (adibidezkoa) · Lehendakari Agirre etorbidea 29, 48014 Bilbo · hola@doctorcpu.eus · 642 499 030. Bizkaiko Merkataritza Erregistroan inskribatua (adibidezko datuak).",
+"Doctor CPU S.L. · Tax ID B00000000 (sample) · Lehendakari Aguirre etorbidea 29, 48014 Bilbao · hola@doctorcpu.eus · 642 499 030. Registered in the Bizkaia Companies Register (sample details)."
 ],
 "Uso de la web": [
 "Webgunearen erabilera",
@@ -1303,9 +1362,9 @@ window.I18N = {
 "Ez dugu kode hori aurkitu",
 "We can't find that code"
 ],
-"Revisa que tenga el formato DC-26-0000. Si acabas de pedir la reparación en otro dispositivo, llámanos al 944 000 000.": [
-"Egiaztatu DC-26-0000 formatua duela. Konponketa beste gailu batetik eskatu berri baduzu, deitu 944 000 000 zenbakira.",
-"Check it follows the format DC-26-0000. If you just requested the repair from another device, call us on 944 000 000."
+"Revisa que tenga el formato DC-26-0000. Si acabas de pedir la reparación en otro dispositivo, llámanos al 642 499 030.": [
+"Egiaztatu DC-26-0000 formatua duela. Konponketa beste gailu batetik eskatu berri baduzu, deitu 642 499 030 zenbakira.",
+"Check it follows the format DC-26-0000. If you just requested the repair from another device, call us on 642 499 030."
 ],
 "Presupuesto: pendiente de tu respuesta": [
 "Aurrekontua: zure erantzunaren zain",
@@ -2235,9 +2294,9 @@ window.I18N = {
 "Ez duzu ezer ordainduko aurrekontua onartu arte.",
 "You pay nothing until you accept the quote."
 ],
-"Si necesitas cambiar la franja, llámanos al 944 000 000.": [
-"Tartea aldatu behar baduzu, deitu 944 000 000 zenbakira.",
-"If you need to change the slot, call us on 944 000 000."
+"Si necesitas cambiar la franja, llámanos al 642 499 030.": [
+"Tartea aldatu behar baduzu, deitu 642 499 030 zenbakira.",
+"If you need to change the slot, call us on 642 499 030."
 ],
 "Trae el equipo con su cargador y este justificante (en papel o en el móvil).": [
 "Ekarri gailua kargagailuarekin eta egiaztagiri hau (paperean edo mugikorrean).",
@@ -2247,9 +2306,9 @@ window.I18N = {
 "Ahal baduzu, egin zure datuen babeskopia.",
 "If you can, back up your data."
 ],
-"Si no puedes venir, llámanos al 944 000 000 y cambiamos la cita.": [
-"Ezin baduzu etorri, deitu 944 000 000 zenbakira eta hitzordua aldatuko dugu.",
-"If you can't come, call us on 944 000 000 and we'll change the appointment."
+"Si no puedes venir, llámanos al 642 499 030 y cambiamos la cita.": [
+"Ezin baduzu etorri, deitu 642 499 030 zenbakira eta hitzordua aldatuko dugu.",
+"If you can't come, call us on 642 499 030 and we'll change the appointment."
 ],
 "Antes de la recogida": [
 "Jaso aurretik",
@@ -2387,9 +2446,9 @@ window.I18N = {
 "Talde teknikoa · berehala erantzuten du",
 "Tech team · replies instantly"
 ],
-"Esa pregunta prefiero que te la responda directamente el equipo para no darte un dato equivocado. Llámanos o escríbenos por WhatsApp al 944 000 000 o a hola@doctorcpu.eus. Horario: de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.": [
-"Galdera horri taldeak zuzenean erantzutea nahiago dut, datu okerrik ez emateko. Deitu edo idatzi WhatsAppez 944 000 000 zenbakira edo hola@doctorcpu.eus helbidera. Ordutegia: astelehenetik ostiralera 10:00–14:00 eta 16:30–20:00, eta larunbatetan 10:00–14:00.",
-"I'd rather the team answer that one directly so I don't give you the wrong information. Call or WhatsApp us on 944 000 000 or email hola@doctorcpu.eus. Hours: Monday to Friday 10:00–14:00 and 16:30–20:00, Saturdays 10:00–14:00."
+"Esa pregunta prefiero que te la responda directamente el equipo para no darte un dato equivocado. Llámanos o escríbenos por WhatsApp al 642 499 030 o a hola@doctorcpu.eus. Horario: de lunes a viernes de 10:00 a 14:00 y de 16:30 a 20:00, y los sábados de 10:00 a 14:00.": [
+"Galdera horri taldeak zuzenean erantzutea nahiago dut, datu okerrik ez emateko. Deitu edo idatzi WhatsAppez 642 499 030 zenbakira edo hola@doctorcpu.eus helbidera. Ordutegia: astelehenetik ostiralera 10:00–14:00 eta 16:30–20:00, eta larunbatetan 10:00–14:00.",
+"I'd rather the team answer that one directly so I don't give you the wrong information. Call or WhatsApp us on 642 499 030 or email hola@doctorcpu.eus. Hours: Monday to Friday 10:00–14:00 and 16:30–20:00, Saturdays 10:00–14:00."
 ],
 "Ese código no tiene el formato correcto. Los nuestros son así: DC-26 y cuatro números, por ejemplo DC-26-1042.": [
 "Kode horrek ez du formatu zuzena. Gureak horrela dira: DC-26 eta lau zenbaki, adibidez DC-26-1042.",
@@ -2411,9 +2470,9 @@ window.I18N = {
 "Ohikoa 24 ordu eta 4 egun artean da, matxuraren arabera: garbiketa bat edo Windows instalatzea, 24 h inguru; bateria bat, 1–2 egun; pantaila bat, 2–4 egun; datuak berreskuratzea, 3–7 egun.",
 "It usually takes between 24 hours and 4 days, depending on the fault: a clean-up or installing Windows, about 24 h; a battery, 1–2 days; a screen, 2–4 days; data recovery, 3–7 days."
 ],
-"Los domingos y festivos cerramos. En fechas especiales como Navidad o agosto el horario puede cambiar: si vas a venir esos días, llámanos antes al 944 000 000.": [
-"Igandeetan eta jaiegunetan itxita dago. Egun berezietan, Gabonetan edo abuztuan adibidez, ordutegia alda daiteke: egun horietan etorri behar baduzu, deitu aurretik 944 000 000 zenbakira.",
-"We're closed on Sundays and public holidays. At special times like Christmas or August hours may change: if you're coming then, call us first on 944 000 000."
+"Los domingos y festivos cerramos. En fechas especiales como Navidad o agosto el horario puede cambiar: si vas a venir esos días, llámanos antes al 642 499 030.": [
+"Igandeetan eta jaiegunetan itxita dago. Egun berezietan, Gabonetan edo abuztuan adibidez, ordutegia alda daiteke: egun horietan etorri behar baduzu, deitu aurretik 642 499 030 zenbakira.",
+"We're closed on Sundays and public holidays. At special times like Christmas or August hours may change: if you're coming then, call us first on 642 499 030."
 ],
 "Mientras tanto, no lo uses encima de la cama o del sofá: tapa las rejillas.": [
 "Bitartean, ez erabili ohe edo sofa gainean: aireztagailuak estaltzen ditu.",
@@ -2435,9 +2494,9 @@ window.I18N = {
 "Beste matxura bat",
 "Another fault"
 ],
-"Para cambiar o cancelar una cita, llámanos o escríbenos por WhatsApp al 944 000 000 con tu código de seguimiento y te lo movemos sin problema.": [
-"Hitzordua aldatu edo bertan behera uzteko, deitu edo idatzi WhatsAppez 944 000 000 zenbakira zure jarraipen-kodearekin eta arazorik gabe aldatuko dugu.",
-"To change or cancel an appointment, call or WhatsApp us on 944 000 000 with your tracking code and we'll move it for you."
+"Para cambiar o cancelar una cita, llámanos o escríbenos por WhatsApp al 642 499 030 con tu código de seguimiento y te lo movemos sin problema.": [
+"Hitzordua aldatu edo bertan behera uzteko, deitu edo idatzi WhatsAppez 642 499 030 zenbakira zure jarraipen-kodearekin eta arazorik gabe aldatuko dugu.",
+"To change or cancel an appointment, call or WhatsApp us on 642 499 030 with your tracking code and we'll move it for you."
 ],
 "Pasar de disco duro a SSD es la mejora que más se nota en un equipo viejo.": [
 "Disko gogorretik SSDra pasatzea da gailu zahar batean gehien nabaritzen den hobekuntza.",
@@ -2447,9 +2506,9 @@ window.I18N = {
 "Birziklatzeko ekartzen diguzun gailu zahar bakoitzeko 10 €-ko kupoia ematen dizugu zure hurrengo konponketarako, 6 hilabeterako baliozkoa. Edozein marka onartzen dugu, ez badabil ere, eta zure datuak modu seguruan ezabatzen ditugu.",
 "For every old device you bring us to recycle we give you a 10 € coupon for your next repair, valid for 6 months. Any brand accepted, even if it doesn't work, and we securely wipe your data."
 ],
-"Por supuesto. Llámanos o escríbenos por WhatsApp al 944 000 000, mándanos un correo a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.": [
-"Noski. Deitu edo idatzi WhatsAppez 944 000 000 zenbakira, bidali mezu bat hola@doctorcpu.eus helbidera edo erabili harremanetarako formularioa. Egun berean erantzuten dugu.",
-"Of course. Call or WhatsApp us on 944 000 000, email hola@doctorcpu.eus or use the contact form. We reply the same day."
+"Por supuesto. Llámanos o escríbenos por WhatsApp al 642 499 030, mándanos un correo a hola@doctorcpu.eus o usa el formulario de contacto. Respondemos en el día.": [
+"Noski. Deitu edo idatzi WhatsAppez 642 499 030 zenbakira, bidali mezu bat hola@doctorcpu.eus helbidera edo erabili harremanetarako formularioa. Egun berean erantzuten dugu.",
+"Of course. Call or WhatsApp us on 642 499 030, email hola@doctorcpu.eus or use the contact form. We reply the same day."
 ],
 "Prueba con otro cargador y mantén pulsado el botón de encendido 30 segundos; si sigue igual, tráelo.": [
 "Probatu beste kargagailu batekin eta eutsi pizteko botoia 30 segundoz; berdin jarraitzen badu, ekarri.",
@@ -2627,9 +2686,9 @@ window.I18N = {
 "Doan aholkatzen dizugu erabileraren arabera: ikasketak, bulegoa edo gaming. Ikasteko nahikoa izaten da ThinkPad T480 bezalako eramangarri berritu bat (289 €, urtebeteko bermearekin). Pasa zaitez dendatik edo idatzi eta aukeratzen lagunduko dizugu.",
 "We'll advise you for free depending on what you'll use it for: studies, office or gaming. For studying a refurbished laptop like the ThinkPad T480 is usually enough (289 €, with a 1-year warranty). Drop by the shop or write to us and we'll help you choose."
 ],
-"Para desbloquear un equipo necesitamos comprobar que es tuyo: trae tu DNI y la factura o la caja. A veces hay que restaurarlo de fábrica y se pierden los datos, así que antes te lo explicamos. Llámanos al 944 000 000 y te decimos qué traer.": [
-"Gailu bat desblokeatzeko zurea dela egiaztatu behar dugu: ekarri zure NANa eta faktura edo kutxa. Batzuetan fabrikako ezarpenetara itzuli behar da eta datuak galtzen dira, beraz aurretik azalduko dizugu. Deitu 944 000 000 zenbakira eta zer ekarri esango dizugu.",
-"To unlock a device we need to check it's yours: bring your ID and the invoice or box. Sometimes it has to be factory reset and the data is lost, so we'll explain beforehand. Call us on 944 000 000 and we'll tell you what to bring."
+"Para desbloquear un equipo necesitamos comprobar que es tuyo: trae tu DNI y la factura o la caja. A veces hay que restaurarlo de fábrica y se pierden los datos, así que antes te lo explicamos. Llámanos al 642 499 030 y te decimos qué traer.": [
+"Gailu bat desblokeatzeko zurea dela egiaztatu behar dugu: ekarri zure NANa eta faktura edo kutxa. Batzuetan fabrikako ezarpenetara itzuli behar da eta datuak galtzen dira, beraz aurretik azalduko dizugu. Deitu 642 499 030 zenbakira eta zer ekarri esango dizugu.",
+"To unlock a device we need to check it's yours: bring your ID and the invoice or box. Sometimes it has to be factory reset and the data is lost, so we'll explain beforehand. Call us on 642 499 030 and we'll tell you what to bring."
 ],
 "Vaya, lo siento. En ese caso bloquéalo y denúncialo cuanto antes (desde tu cuenta de Apple o Google puedes localizarlo o borrarlo). Si necesitas otro mientras tanto, en la tienda tenemos móviles reacondicionados con 1 año de garantía.": [
 "A ze pena. Kasu horretan, blokeatu eta salatu lehenbailehen (zure Apple edo Google kontutik kokatu edo ezaba dezakezu). Bitartean beste bat behar baduzu, dendan urtebeteko bermea duten mugikor berrituak ditugu.",
@@ -2643,9 +2702,9 @@ window.I18N = {
 "irakurgailua",
 "the reader"
 ],
-"Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 944 000 000 y lo vemos contigo.": [
-"Hori konponketaren zenbatekoaren araberakoa da. Deitu edo idatzi WhatsAppez 944 000 000 zenbakira eta zurekin aztertuko dugu.",
-"That depends on the repair amount. Call or WhatsApp us on 944 000 000 and we'll look at it with you."
+"Eso depende del importe de la reparación. Llámanos o escríbenos por WhatsApp al 642 499 030 y lo vemos contigo.": [
+"Hori konponketaren zenbatekoaren araberakoa da. Deitu edo idatzi WhatsAppez 642 499 030 zenbakira eta zurekin aztertuko dugu.",
+"That depends on the repair amount. Call or WhatsApp us on 642 499 030 and we'll look at it with you."
 ],
 "¡Hola! Soy el asistente de Doctor CPU. ¿En qué puedo ayudarte?": [
 "Kaixo! Doctor CPUren laguntzailea naiz. Zertan lagun zaitzaket?",
@@ -2671,9 +2730,9 @@ window.I18N = {
 "Primeran! Beste zerbait behar baduzu, hemen nago.",
 "Great! If you need anything else, I'm here."
 ],
-"Soy el asistente automático de Doctor CPU: respondo al momento a las dudas más habituales. Si prefieres hablar con una persona, llama o escribe por WhatsApp al 944 000 000.": [
-"Doctor CPUren laguntzaile automatikoa naiz: ohiko zalantzei berehala erantzuten diet. Pertsona batekin hitz egin nahi baduzu, deitu edo idatzi WhatsAppez 944 000 000 zenbakira.",
-"I'm Doctor CPU's automatic assistant: I answer the most common questions instantly. If you'd rather talk to a person, call or WhatsApp us on 944 000 000."
+"Soy el asistente automático de Doctor CPU: respondo al momento a las dudas más habituales. Si prefieres hablar con una persona, llama o escribe por WhatsApp al 642 499 030.": [
+"Doctor CPUren laguntzaile automatikoa naiz: ohiko zalantzei berehala erantzuten diet. Pertsona batekin hitz egin nahi baduzu, deitu edo idatzi WhatsAppez 642 499 030 zenbakira.",
+"I'm Doctor CPU's automatic assistant: I answer the most common questions instantly. If you'd rather talk to a person, call or WhatsApp us on 642 499 030."
 ],
 "Somos Doctor CPU, un taller y tienda de informática en Deusto (Bilbao), desde 2026. Somos cuatro socios, Alexis, Abdelhakim, Goizalde y Renan, y nuestra idea es reparar antes que tirar.": [
 "Doctor CPU gara, Deustuko (Bilbo) informatika-tailer eta denda bat, 2026tik. Lau bazkide gara, Alexis, Abdelhakim, Goizalde eta Renan, eta gure ideia botatzea baino konpontzea da.",
@@ -2687,9 +2746,9 @@ window.I18N = {
 "Bai: gaztelaniaz, euskaraz eta ingelesez artatzen zaitugu, dendan eta hemen webgunean (goian alda dezakezu hizkuntza).",
 "Yes: we serve you in Spanish, Basque and English, in the shop and here on the website (you can change the language at the top)."
 ],
-"El código está en el SMS o correo de confirmación y en el justificante de la reserva. Si no lo encuentras, llámanos al 944 000 000 con tu nombre y teléfono y te lo damos.": [
-"Kodea berrespen-SMSan edo -mezuan eta erreserbaren egiaztagirian dago. Aurkitzen ez baduzu, deitu 944 000 000 zenbakira zure izenarekin eta telefonoarekin eta emango dizugu.",
-"The code is in the confirmation SMS or email and on the booking confirmation. If you can't find it, call us on 944 000 000 with your name and phone number and we'll give it to you."
+"El código está en el SMS o correo de confirmación y en el justificante de la reserva. Si no lo encuentras, llámanos al 642 499 030 con tu nombre y teléfono y te lo damos.": [
+"Kodea berrespen-SMSan edo -mezuan eta erreserbaren egiaztagirian dago. Aurkitzen ez baduzu, deitu 642 499 030 zenbakira zure izenarekin eta telefonoarekin eta emango dizugu.",
+"The code is in the confirmation SMS or email and on the booking confirmation. If you can't find it, call us on 642 499 030 with your name and phone number and we'll give it to you."
 ],
 "Te avisamos por SMS o correo cada vez que cambia el estado de tu reparación (los activas al reservar), y en el seguimiento ves todo el historial.": [
 "SMS edo posta bidez abisatzen dizugu zure konponketaren egoera aldatzen den bakoitzean (erreserbatzean aktibatzen dituzu), eta jarraipenean historia osoa ikusten duzu.",
@@ -2723,9 +2782,9 @@ window.I18N = {
 "Neurrira egindako PC bat muntatzen dizugu: erabileraren arabera aholkatzen dizugu (etxea, gaming edo bulegoa) gehiegi ez erosteko, muntatu eta probatu egiten dugu entregatu aurretik. Muntaketak 39 € balio du.",
 "We build a custom PC for you: we advise you based on use (home, gaming or office) so you don't overspend, then build and test it before handing it over. Assembly costs 39 €."
 ],
-"Las reparaciones las hacemos en el taller, con nuestras herramientas. Si es una duda rápida de software, llámanos al 944 000 000 y te decimos si se puede resolver por teléfono.": [
-"Konponketak tailerrean egiten ditugu, gure tresnekin. Software-zalantza azkar bat bada, deitu 944 000 000 zenbakira eta telefonoz konpon daitekeen esango dizugu.",
-"We do repairs in the workshop, with our tools. If it's a quick software question, call us on 944 000 000 and we'll tell you if it can be solved over the phone."
+"Las reparaciones las hacemos en el taller, con nuestras herramientas. Si es una duda rápida de software, llámanos al 642 499 030 y te decimos si se puede resolver por teléfono.": [
+"Konponketak tailerrean egiten ditugu, gure tresnekin. Software-zalantza azkar bat bada, deitu 642 499 030 zenbakira eta telefonoz konpon daitekeen esango dizugu.",
+"We do repairs in the workshop, with our tools. If it's a quick software question, call us on 642 499 030 and we'll tell you if it can be solved over the phone."
 ],
 "Reparamos en el taller, pero no hace falta que vengas: recogemos el equipo en tu casa u oficina y te lo devolvemos reparado (9,90 € por trayecto).": [
 "Tailerrean konpontzen dugu, baina ez duzu etorri beharrik: gailua zure etxean edo bulegoan jasotzen dugu eta konponduta itzultzen dizugu (9,90 € bidai bakoitzeko).",
